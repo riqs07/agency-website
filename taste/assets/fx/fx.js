@@ -6,7 +6,9 @@
 
   Switches, on <html>: data-fx="smooth curve reveal wind" (the default is all four; "off" is none).
     smooth  eased, weighted scrolling (Lenis; wheel and keyboard only, touch keeps native scrolling)
-    curve   one thick line drawn down the page as it scrolls, weaving between the sections
+    curve   a short thick stroke that sweeps across behind a heading and turns one loop, drawn as it scrolls
+            into view. Two by default (first section after the hero, last section); mark elements
+            data-fx-line to choose the places yourself.
     reveal  every h2 rises line by line from behind its own edge when it comes into view
     wind    photographs come in warped, corners trailing as if blown, and settle flat;
             scrolling fast ruffles them again. Add data-fx-wind to any other box (a video too).
@@ -77,105 +79,90 @@ function start() {
     }), 4000);
   }
 
+  /* ------------------------------------------------------------ rise */
+  // (always on with the rest: the children of any [data-fx-rise] come up one after another, once)
+  const risers = [...document.querySelectorAll('[data-fx-rise]')];
+  if (risers.length) {
+    risers.forEach(r => [...r.children].forEach((c, i) => c.style.setProperty('--fx-i', i)));
+    html.classList.add('fx-rise');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -18% 0px', threshold: 0.15 });
+    risers.forEach(r => io.observe(r));
+    setTimeout(() => risers.forEach(r => { const b = r.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) r.classList.add('is-in'); }), 4000);
+  }
+
   /* ------------------------------------------------------------ curve */
   if (on('curve')) {
     main.classList.add('fx-main');
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'fx-curve'); svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(NS, 'path');
-    svg.append(path); main.prepend(svg);
+    main.prepend(svg);
 
-    let table = [];                 // [length, deepest y so far] along the path
-    let total = 0, drawn = 0, mainTop = 0;
+    /*
+      Not one line down the whole page: a short stroke behind a heading, where the text carries the page.
+      Each stroke comes in from one edge above the heading, turns one loop behind it and leaves by the other
+      edge below, drawn as that part of the page scrolls into view. By default there are two, behind the
+      heading of the first section after the hero (the way in) and of the last section (the way out).
+      To choose the places yourself, mark any elements data-fx-line; those are used instead.
+    */
+    const f = n => n.toFixed(1);
+    const ease = x => { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+    let strokes = [], mainTop = 0;
 
-    // a smooth line through the points (Catmull-Rom as cubic Beziers)
-    const spline = pts => {
-      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-        d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-      }
-      return d;
+    const targets = () => {
+      const marked = [...main.querySelectorAll('[data-fx-line]')];
+      if (marked.length) return marked;
+      const secs = [...main.children].filter(s => s.matches('section'));
+      return [secs[1], secs[secs.length - 1]].filter((s, i, all) => s && all.indexOf(s) === i).map(s => s.querySelector('h2') || s);
     };
-    // a full turn around (cx, cy), entered and left at its top
-    const loop = (cx, cy, r, dir) => [[cx, cy - r], [cx + dir * r, cy], [cx, cy + r], [cx - dir * r, cy], [cx, cy - r * 0.96]];
 
     const build = () => {
       const mr = main.getBoundingClientRect();
       const W = mr.width, H = main.offsetHeight;
       mainTop = mr.top + scrollY;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const wide = W >= 900;
-      const secs = [...main.children].filter(s => s.matches('section')).map(s => {
-        const r = s.getBoundingClientRect();
-        return { el: s, top: r.top - mr.top, bottom: r.bottom - mr.top, h: r.height, pinned: s.matches('[data-moment]') };
-      });
-      if (!secs.length) return;
-      const edgeL = wide ? -0.03 * W : -0.08 * W, edgeR = wide ? 1.03 * W : 1.08 * W;
-      const mid = wide ? 0.495 * W : 0.86 * W;       // the empty column between text and picture
-      const runs = [];                                // each run is one unbroken stroke
-      let pts = [];
-      let side = -1;                                  // which edge the line swings out to next
-
-      // it leaves from under the hero picture
-      const hero = secs[0];
-      const pic = hero.el.querySelector('.hero__media');
-      const pr = pic ? pic.getBoundingClientRect() : null;
-      const sx = pr ? pr.left - mr.left + pr.width * 0.35 : W * 0.7;
-      const sy = pr ? pr.bottom - mr.top - pr.height * 0.25 : hero.bottom - 80;
-      pts.push([sx, sy], [sx - W * 0.04, hero.bottom - 10]);
-
-      secs.slice(1).forEach((s, i) => {
-        if (s.pinned) {                               // a section that holds the screen: the line stops, and starts again below
-          pts.push([side < 0 ? edgeL : edgeR, s.top + 40]);
-          runs.push(pts); pts = [[side < 0 ? edgeL : edgeR, s.bottom - 60]];
-          return;
+      const was = strokes;
+      svg.replaceChildren();
+      strokes = targets().map((el, i) => {
+        const hr = el.getBoundingClientRect();
+        const cy = (hr.top + hr.bottom) / 2 - mr.top;
+        const span = clamp(innerHeight * 0.42, 220, 380);       // how far above and below the heading the stroke runs
+        const from = i % 2 ? -1 : 1, off = W * 0.08;            // the edge it comes in from; they alternate
+        const a = [from > 0 ? W + off : -off, cy - span], b = [from > 0 ? -off : W + off, cy + span];
+        const path = document.createElementNS(NS, 'path');
+        // one S from edge to edge, upright where it leaves and arrives
+        path.setAttribute('d', `M${f(a[0])} ${f(a[1])}C${f(a[0])} ${f(a[1] + span * 1.2)} ${f(b[0])} ${f(b[1] - span * 1.2)} ${f(b[0])} ${f(b[1])}`);
+        svg.append(path);
+        // then one loop turned into its middle: a full circle added to the line as it passes, eased in and out
+        const L = path.getTotalLength(), mid = L / 2, r = clamp(W * 0.1, 46, 120), half = r * 1.7;
+        const p = path.getPointAtLength(mid - 2), q = path.getPointAtLength(mid + 2), m = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+        const T = [(q.x - p.x) / m, (q.y - p.y) / m], N = [-T[1] * from, T[0] * from];
+        const P = [];
+        for (let l = 0; l <= L; l += Math.abs(l - mid) < half ? 1 : 6) {
+          const base = path.getPointAtLength(l);
+          const turn = Math.PI * 2 * ease((l - mid + half) / (half * 2)), s = Math.sin(turn) * r, v = (1 - Math.cos(turn)) * r;
+          P.push([base.x + s * T[0] + v * N[0], base.y + s * T[1] + v * N[1]]);
         }
-        const out = side < 0 ? edgeL : edgeR;
-        const r = clamp(s.h * 0.16, 60, wide ? 150 : 80);
-        if (i === 0 && wide) {
-          // one loop on the way in, the way a ribbon turns over
-          pts.push(...loop(W * 0.2, s.top + r * 0.2, r, 1));
-        }
-        pts.push([out, s.top + s.h * 0.2]);           // swing out to the edge
-        pts.push([mid, s.top + s.h * 0.52]);          // come back through the gap
-        if (i % 3 === 2 && wide) pts.push(...loop(mid + side * W * 0.1, s.top + s.h * 0.72, r * 0.8, -side));
-        side = -side;
-        pts.push([side < 0 ? W * 0.18 : W * 0.82, s.bottom - 6]);
+        let d = `M${f(P[0][0])} ${f(P[0][1])}`;
+        for (let k = 1; k < P.length - 1; k++) d += `Q${f(P[k][0])} ${f(P[k][1])} ${f((P[k][0] + P[k + 1][0]) / 2)} ${f((P[k][1] + P[k + 1][1]) / 2)}`;
+        path.setAttribute('d', d + `L${f(b[0])} ${f(b[1])}`);
+        const total = path.getTotalLength();
+        path.style.strokeDasharray = `${total} ${total}`;
+        path.style.strokeDashoffset = total;
+        return { path, total, top: a[1], bottom: b[1], drawn: was[i] ? Math.min(was[i].drawn, 1) : 0 };
       });
-      const last = secs[secs.length - 1];
-      pts.push([W * 0.5, last.bottom + 40]);
-      runs.push(pts);
-
-      path.setAttribute('d', runs.filter(r => r.length > 1).map(spline).join(''));
-      total = path.getTotalLength();
-      path.style.strokeDasharray = `${total} ${total}`;
-      // how far along the line is, for every depth of the page
-      table = [];
-      const step = Math.max(8, total / 1200);
-      let deep = -Infinity;
-      for (let l = 0; l <= total; l += step) {
-        deep = Math.max(deep, path.getPointAtLength(l).y);
-        table.push([l, deep]);
-      }
-      drawn = Math.min(drawn, total);
-    };
-    const lengthAt = y => {
-      let lo = 0, hi = table.length - 1;
-      if (!table.length || y <= table[0][1]) return 0;
-      while (lo < hi) { const m = (lo + hi + 1) >> 1; table[m][1] <= y ? lo = m : hi = m - 1; }
-      return table[lo][0];
     };
     measures.push(build);
     ticks.push((t, y) => {
-      // the tip of the line stays about three quarters of the way down the screen
-      const aim = lengthAt(y - mainTop + innerHeight * 0.78);
-      drawn += (aim - drawn) * 0.12;
-      if (Math.abs(aim - drawn) < 0.5) drawn = aim;
-      path.style.strokeDashoffset = (total - drawn).toFixed(1);
+      strokes.forEach(s => {
+        // it starts as its top comes into view and is finished by the time its end is two thirds of the way up the screen
+        const aim = clamp((y - mainTop + innerHeight * 0.9 - s.top) / (s.bottom - s.top + innerHeight * 0.25), 0, 1);
+        s.drawn += (aim - s.drawn) * 0.12;
+        if (Math.abs(aim - s.drawn) < 0.0005) s.drawn = aim;
+        s.path.style.strokeDashoffset = (s.total * (1 - s.drawn)).toFixed(1);
+      });
     });
   }
 

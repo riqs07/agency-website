@@ -6,7 +6,7 @@
   the same with scripts off, under prefers-reduced-motion and in print.
 */
 :root {
-  --fx-line: #4a6cf7;                       /* the scroll-drawn curve */
+  --fx-line: var(--p-accent, #4a6cf7);                      /* the scroll-drawn curve */
   --fx-line-w: clamp(10px, 2.1vw, 30px);
   --fx-ease: cubic-bezier(.19, .84, .22, 1);
 }
@@ -27,6 +27,10 @@ html.lenis, html.lenis body { height: auto; }
 html.fx-reveal .fx-h:not(.is-in) .fx-w > span { transform: translateY(112%); }
 html.fx-reveal .fx-h.is-in .fx-w > span { transform: none; transition: transform 1s var(--fx-ease); transition-delay: calc(var(--fx-l, 0) * 110ms); }
 
+/* ---- rise: the children of [data-fx-rise] come up into place one after another when it scrolls into view ---- */
+html.fx-rise [data-fx-rise] > * { opacity: 0; transform: translateY(48px); }
+html.fx-rise [data-fx-rise].is-in > * { opacity: 1; transform: none; transition: opacity .5s ease, transform .9s var(--fx-ease); transition-delay: calc(var(--fx-i, 0) * 140ms); }
+
 /* ---- wind: media arrives warped, as if blown, and settles flat ---- */
 .fx-wind { transform-origin: 0 0; will-change: transform; backface-visibility: hidden; }
 
@@ -36,6 +40,7 @@ html.fx-reveal .fx-h.is-in .fx-w > span { transform: none; transition: transform
   .fx-wind { transform: none !important; }
 }
 @media print {
+  html.fx-rise [data-fx-rise] > * { opacity: 1 !important; transform: none !important; }
   .fx-curve { display: none; }
   html.fx-reveal .fx-h .fx-w > span { transform: none !important; }
   .fx-wind { transform: none !important; }

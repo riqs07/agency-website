@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Use AI to explain a CMA to sellers in plain English | Steele Software</title>
+<meta name="description" content="Turn your comparative market analysis into a one-page summary sellers understand, with a copyable prompt, a before and after example and what to check.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use AI to explain a CMA to sellers in plain English">
+<meta property="og:description" content="Turn your comparative market analysis into a one-page summary sellers understand, with a copyable prompt, a before and after example and what to check.">
+<meta property="og:image" content="../share.jpg">
+<meta property="article:published_time" content="2026-11-21">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[your domain]/blog/explain-a-cma-with-ai.html"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/theme.css">
+<script src="../assets/ui/theme.js"></script>
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/ui/prompt.css">
+<link rel="stylesheet" href="../assets/ui/learn.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.038em;
+}
+.post { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.post .wrap > * { max-width: 68ch; }
+.post h1 { font: var(--display-weight) clamp(36px, 4vw, 56px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-4) 0 var(--s-5); }
+.post h2 { font: var(--display-weight) clamp(24px, 2.2vw, 30px)/1.2 var(--font-display); letter-spacing: -0.02em; margin: var(--s-8) 0 var(--s-4); }
+.post h3 { font: 500 20px/1.3 var(--font-display); margin: var(--s-6) 0 var(--s-2); }
+.post p, .post li { font-size: 18px; line-height: 1.7; }
+.post p + p { margin-top: var(--s-4); }
+.post ol { list-style: decimal; } .post ul { list-style: disc; }
+.post ul, .post ol { padding-left: 1.2em; display: grid; gap: var(--s-2); margin: var(--s-4) 0; }
+.post .lead { font-size: 21px; line-height: 1.55; }
+.post .meta { font-size: 14px; color: var(--muted, #666662); }
+.post pre { white-space: pre-wrap; background: var(--p-surface); border-radius: 12px; padding: var(--s-5); font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: var(--s-5) 0; max-width: 68ch; }
+.post .note { border-top: 1px solid rgb(0 0 0 / .12); padding-top: var(--s-5); margin-top: var(--s-8); }
+.post .cta { margin-top: var(--s-7); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Use AI to explain a CMA to sellers in plain English", "description": "Turn your comparative market analysis into a one-page summary sellers understand, with a copyable prompt, a before and after example and what to check.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "en", "author": {"@type": "Person", "name": "T"}, "publisher": {"@type": "Organization", "name": "Steele Software"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can AI do my CMA for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Choosing comps, making adjustments and pricing a home take your local knowledge, your MLS data and your judgment. Use AI to explain the CMA you prepared, not to produce one."}}, {"@type": "Question", "name": "Is it safe to paste a CMA into ChatGPT or Claude?", "acceptedAnswer": {"@type": "Answer", "text": "Remove the seller’s name, the property address and any personal details first. Comp sales data is usually public record, but check your MLS rules and your brokerage’s AI policy about pasting MLS data into outside tools."}}, {"@type": "Question", "name": "What if the AI summary has a wrong number?", "acceptedAnswer": {"@type": "Answer", "text": "Fix it before you send it, and tell the AI which number was wrong so the rest of the draft stays consistent. Asking it to list every number it used at the end makes these mistakes easy to catch."}}, {"@type": "Question", "name": "Should I send the summary by email or bring it to the appointment?", "acceptedAnswer": {"@type": "Answer", "text": "Either works. Many agents bring a printed one-page summary to the listing appointment and email the same page afterward, so the seller can reread it on their own time."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<article class="post">
+<div class="wrap">
+<p class="meta"><a class="link" href="../real-estate.html">Real estate guides</a></p>
+<h1>Use AI to explain a CMA to sellers in plain English</h1>
+<p class="meta">By T, Steele Software, Raleigh. Updated <time datetime="2026-11-21">November 21, 2026</time>.</p>
+<p class="lead">Paste your CMA notes into AI, remove anything that identifies the seller, and ask for a one-page explanation in plain English: what comps are, how each one compares to their home, and why you recommend the price you do. You set the price. AI helps you explain it.</p>
+<p>Most sellers never read a 20-page CMA. They flip to the last page, see a number and compare it to what they hoped for. A short, clear summary gives them the reasoning behind the number, which makes the pricing conversation calmer and quicker.</p>
+<h2>What the seller needs to understand</h2>
+<p>A good summary covers four things, in this order:</p>
+<ul>
+<li><strong>What comps are.</strong> Recent sales of homes near theirs that are similar in size, age and condition. One sentence is enough.</li>
+<li><strong>How each comp differs.</strong> A bigger kitchen, one fewer bathroom, a one-car garage. Sellers understand “this one had an updated kitchen and yours doesn’t” far better than a grid of numbers.</li>
+<li><strong>Why price per square foot isn’t the whole story.</strong> Sellers often divide a neighbor’s sale price by its size and multiply by their own. Larger homes usually sell for less per square foot, and features and condition change the value too. That is why you adjust each sale instead.</li>
+<li><strong>The range and your recommendation.</strong> Where the adjusted sales cluster, the price you suggest within that range, and your reason for it.</li>
+</ul>
+<h2>Before and after</h2>
+<p>Here are example CMA notes the way many agents write them, and the seller-friendly version AI can turn them into. Switch between the tabs.</p>
+<div class="lr cp" data-compare>
+<script type="application/json">{"tabs": [{"label": "The CMA as written", "prompt": "Example agent notes (made-up numbers):", "answer": "CMA, subject: 3/2, 1,850 SF, built 1998, 0.22 ac, orig kitchen, 2-car gar. Cary.\n\nC1: 3/2.5, 1,920 SF, SP $455K ($237/SF), DOM 6. Updated kit (−$12K), +½ BA (−$5K). Adj $438K.\nC2: 3/2, 1,780 SF, SP $430K ($242/SF), DOM 21. 1-car gar (+$8K), GLA (+$7K). Adj $445K.\nC3: 4/2.5, 2,050 SF, SP $470K ($229/SF), DOM 4. GLA (−$15K), 4th BR (−$5K). Adj $450K.\n\nActive: 3/2, 1,870 SF, LP $475K, DOM 38, 1 reduction.\n\nAvg adj $444K. Range $440–450K. Rec list $449,900 (under $450K search break).", "note": "Clear to you. To most sellers it’s a page of abbreviations."}, {"label": "Plain-English version", "prompt": "Rewrite my CMA notes as a short email a seller can understand. Use only the numbers in my notes.", "answer": "Here’s how I arrived at a suggested price for your home.\n\nWhat I compared it to\nI looked at three homes near you in Cary that sold recently and are similar in size and age. These are called “comparables,” or comps.\n\n• Home A sold for $455,000. It has an updated kitchen and an extra half bath, which yours doesn’t. Adjusting for those, it points to about $438,000 for your home.\n• Home B sold for $430,000. It’s a little smaller and has a one-car garage. Adjusting for those, it points to about $445,000.\n• Home C sold for $470,000. It’s bigger, with a fourth bedroom. Adjusting for that, it points to about $450,000.\n\nWhy not just use price per square foot?\nHome C sold for the least per square foot ($229) but the highest price. Larger homes usually sell for less per square foot, and things like a kitchen update or a second garage space matter too. So I adjust each sale for its differences instead of using one average.\n\nWhat’s for sale now\nOne similar home is listed at $475,000. It has been on the market 38 days and has already cut its price once, which tells us buyers see that price as high.\n\nMy suggestion\nThe adjusted sales point to a range of $440,000 to $450,000. I recommend listing at $449,900. That’s inside the range, and it keeps your home in front of buyers who search up to $450,000.\n\nHappy to walk through any of this in person.", "note": "Example numbers, made up to show the idea. Check every number in a rewrite against your CMA."}]}</script>
+<div class="cp__tabs" role="tablist"></div>
+<div class="cp__body"></div>
+</div>
+<p>Notice what the rewrite does. It drops the abbreviations, explains each comp in one or two lines, and uses Home C to show why price per square foot can mislead. It doesn’t add any new numbers.</p>
+<h2>The prompt</h2>
+<p>Copy this and paste your own notes at the bottom. It works in ChatGPT, Claude or Gemini.</p>
+<pre>I’m a real estate agent. Below are my CMA notes for a seller. Rewrite them as a one-page email the seller can understand.
+
+Explain:
+- what comps are, in one sentence
+- each comp in one or two lines: what it sold for, how it differs from their home, and what it points to after my adjustments
+- why price per square foot alone isn’t the whole story
+- the range and the list price I recommend, with my reasons
+
+Rules:
+- Use only the numbers in my notes. Don’t calculate new numbers or round differently.
+- Don’t add opinions about the market that aren’t in my notes.
+- Plain English, short paragraphs, no abbreviations like GLA, DOM or SP. If you need a term, explain it.
+- Calm, friendly tone. Under 350 words.
+- At the end, list every number you used so I can check it against my CMA.
+
+My notes:
+[paste your CMA notes, with the seller’s name and address removed]</pre>
+<p>The last rule matters most. A list of every number at the bottom makes checking quick: you go down the list with your CMA open and tick each one off. Delete the list before you send the email.</p>
+<h2>AI explains the price. It doesn’t set it.</h2>
+<p>Your list price comes from your judgment: the comps you chose, the adjustments you made, what you saw walking through the house, and what you know about the street. AI hasn’t seen any of that. Don’t ask it what the home is worth, and don’t let it change your range.</p>
+<p>AI can also get numbers wrong. Language models predict words, and a number is just another word to them, so they can round a figure, swap two comps, redo an average and get it wrong, or add a market trend that sounds right. It reads as confident either way. That is why <a class="link" href="why-ai-makes-things-up.html">AI makes things up</a>, and why every number in the summary needs to match your CMA before the seller sees it. Check these in particular:</p>
+<ul>
+<li>Each sale price and the adjusted value next to it.</li>
+<li>Square footage, beds and baths for each comp.</li>
+<li>The range and the recommended price.</li>
+<li>Any sentence about the market that wasn’t in your notes. Delete it unless you can back it up.</li>
+</ul>
+<h2>What to remove before you paste</h2>
+<p>AI doesn’t need to know whose house this is. Take out the seller’s name, the property address, and anything personal you know about why they are selling or what they owe on the home. Comp addresses are usually public record, but you can call them Home A, B and C as in the example. Writing “Cary” or the neighborhood name is enough for the summary to read naturally. For more on this, see <a class="link" href="what-not-to-paste-into-ai.html">what not to paste into AI</a>, and check whether your brokerage has a policy on using AI tools with client information.</p>
+<h2>When the seller expects a higher price</h2>
+<p>This is where a clear summary helps most. A seller who saw an online estimate, or heard a neighbor got more, often has a number in mind before you arrive. AI can help you prepare a calm explanation built on the data, so you aren’t searching for words in the moment.</p>
+<pre>My seller expects to list at [their number]. My CMA supports [your range], and I recommend [your price].
+Their reason for the higher number: [for example, an online estimate, or a neighbor’s sale].
+
+Using only the facts in my notes below, help me:
+1. Explain in plain words why the comps point to my range.
+2. Answer their specific reason respectfully, without dismissing it.
+3. Describe what may happen if we list well above the range, using only what’s in my notes.
+4. Suggest two or three questions I can ask to understand what matters most to them.
+
+Keep the tone calm and respectful. No pressure tactics.
+
+My notes:
+[paste your CMA notes, with names and addresses removed]</pre>
+<p>Use the result to prepare, not as a script to read. The conversation is still yours to have, face to face or on the phone, and the decision about the list price is the seller’s. AI can help you find clear words. It can’t read the room, and it doesn’t know this seller the way you do.</p>
+<h2>Make it reusable</h2>
+<p>If you write CMA summaries often, set this up once. In ChatGPT that is a custom GPT or a project, and in Claude it is a project. Put the prompt rules in the instructions, and add one summary you were happy with as an example of the tone and length you want. Next time, you open the project, paste your notes and get a first draft in your format. See <a class="link" href="claude-projects-and-custom-gpts.html">Claude projects and custom GPTs</a> for how to set one up.</p>
+<p>Two things to keep in the instructions for good: use only the numbers in my notes, and list every number at the end. Those two lines prevent most of the mistakes that matter.</p>
+<p class="meta">This is general guidance, not legal advice. For a specific question, ask your broker or a real estate attorney.</p>
+<h2>Common questions</h2>
+<h3>Can AI do my CMA for me?</h3>
+<p>No. Choosing comps, making adjustments and pricing a home take your local knowledge, your MLS data and your judgment. Use AI to explain the CMA you prepared, not to produce one.</p>
+<h3>Is it safe to paste a CMA into ChatGPT or Claude?</h3>
+<p>Remove the seller’s name, the property address and any personal details first. Comp sales data is usually public record, but check your MLS rules and your brokerage’s AI policy about pasting MLS data into outside tools.</p>
+<h3>What if the AI summary has a wrong number?</h3>
+<p>Fix it before you send it, and tell the AI which number was wrong so the rest of the draft stays consistent. Asking it to list every number it used at the end makes these mistakes easy to catch.</p>
+<h3>Should I send the summary by email or bring it to the appointment?</h3>
+<p>Either works. Many agents bring a printed one-page summary to the listing appointment and email the same page afterward, so the seller can reread it on their own time.</p>
+<h2>Keep reading</h2>
+<ul>
+<li><a class="link" href="why-ai-makes-things-up.html">Why does AI make things up?</a></li>
+<li><a class="link" href="claude-projects-and-custom-gpts.html">Claude Projects and custom GPTs: set up AI once, reuse it every day</a></li>
+<li><a class="link" href="daily-ai-routine-for-agents.html">A daily AI routine for real estate agents</a></li>
+</ul>
+<p class="note">Want this set up in your own accounts? The 30-minute AI Workflow Audit for agents is free, in person across the Triangle or on Zoom.</p>
+<p class="cta"><a class="btn btn--primary" href="../../index.html#book">Book a free audit</a></p>
+</div>
+</article>
+</main>
+<footer class="footer" style="padding: var(--s-6) 0; border-top: 1px solid rgb(0 0 0 / .12)">
+  <div class="wrap"><p class="t-small">&copy; 2026 Steele Software, Raleigh. Product names are trademarks of their owners.</p></div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/ui/prompt.js"></script>
+<script type="module" src="../assets/ui/learn.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

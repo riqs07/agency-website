@@ -1,0 +1,36 @@
+/* The live prompt in the hero, drawn like the Claude app: cream page, the question in a beige bubble, the answer in a
+   serif face, and the white message box with the orange send button. It keeps the Claude colours on purpose, so it
+   does not follow the site's own palette. prompt-demo.js runs it. */
+.pd { --c-bg: #faf9f5; --c-ink: #141413; --c-muted: #73726c; --c-bubble: #f0eee6; --c-box: #fff; --c-line: rgba(31, 30, 29, .15); --c-orange: #d97757;
+  width: 100%; align-self: center; background: var(--c-bg); color: var(--c-ink); border-radius: 20px; box-shadow: 0 30px 70px -36px rgba(0, 0, 0, .4), 0 0 0 1px var(--c-line); overflow: hidden; font-size: 16px; line-height: 1.5; text-align: left; }
+html[data-theme="dark"] .pd { --c-bg: #262624; --c-ink: #faf9f5; --c-muted: #9c9a92; --c-bubble: #141413; --c-box: #30302e; --c-line: rgba(222, 220, 209, .15); box-shadow: 0 30px 70px -36px rgba(0, 0, 0, .9), 0 0 0 1px var(--c-line); }
+.pd__chat { display: flex; flex-direction: column; gap: 16px; height: 21rem; padding: 24px 24px 0; overflow: hidden; }
+.pd__ask { align-self: flex-end; max-width: 85%; background: var(--c-bubble); border-radius: 14px; padding: 10px 16px; transition: opacity .25s, transform .25s; }
+.pd__ask:empty { opacity: 0; transform: translateY(8px); }
+.pd__ans { font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 17px; line-height: 1.6; white-space: pre-line; }
+.pd__spark { width: 26px; height: 26px; opacity: 0; transition: opacity .2s; }
+.pd.is-answering .pd__spark { opacity: 1; }
+.pd.is-streaming .pd__spark { animation: pd-spin 2.4s linear infinite; }
+@keyframes pd-spin { to { rotate: 360deg; } }
+.pd__box { margin: 16px 16px 12px; background: var(--c-box); border: 1px solid var(--c-line); border-radius: 18px; padding: 14px 14px 12px 16px; box-shadow: 0 4px 20px -8px rgba(0, 0, 0, .12); }
+.pd__type { min-height: 3em; margin: 0; }
+.pd__type:empty::before { content: "Reply to Claude"; color: var(--c-muted); }
+.pd__type:not(:empty)::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -.15em; background: var(--c-ink); animation: pd-blink 1s steps(1) infinite; }
+@keyframes pd-blink { 50% { opacity: 0; } }
+.pd__row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.pd__plus, .pd__send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; }
+.pd__plus { border: 1px solid var(--c-line); color: var(--c-muted); }
+.pd__send { background: var(--c-orange); color: #fff; transition: scale .15s, opacity .2s; opacity: .45; }
+.pd.is-typing .pd__send { opacity: 1; }
+.pd.is-sending .pd__send { scale: .86; }
+.pd__row svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pd__try { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+.pd__try button { font: inherit; font-size: 14px; color: var(--c-ink); background: none; border: 1px solid var(--c-line); border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: background .15s, border-color .15s; }
+.pd__try button:hover, .pd__try button.is-on { background: var(--c-bubble); border-color: transparent; }
+.pd__try button:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 2px; }
+/* in the hero the window stands on its own: no grey image box behind it, centred, slightly tilted */
+.hero__media:has(> .pd) { background: none; overflow: visible; border-radius: 0; display: grid; align-content: center; padding: var(--s-5); }
+.hero__media > .pd { rotate: 1.2deg; }
+@media (max-width: 899px) { .hero--split .hero__media:has(> .pd) { padding: 0; flex: none; min-height: 0; margin-top: var(--s-6); margin-bottom: var(--s-6); } .hero__media > .pd { rotate: none; } }
+@media (max-width: 639px) { .pd { font-size: 15px; } .pd__chat { height: 21rem; padding: 16px 16px 0; gap: 14px; } .pd__ans { font-size: 16px; } .pd__box { margin: 12px; } }
+@media (prefers-reduced-motion: reduce) { .pd__type::after, .pd__spark { animation: none !important; } }

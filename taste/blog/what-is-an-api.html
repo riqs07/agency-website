@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is an API? A plain-English guide for small businesses | Steele Software</title>
+<meta name="description" content="An API is how one piece of software asks another for information or to do a job. A plain-English explanation with everyday examples, and what APIs have to do with AI.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is an API? A plain-English guide for small businesses">
+<meta property="og:description" content="An API is how one piece of software asks another for information or to do a job. A plain-English explanation with everyday examples, and what APIs have to do with AI.">
+<meta property="og:image" content="../share.jpg">
+<meta property="article:published_time" content="2026-11-17">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[your domain]/blog/what-is-an-api.html"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/theme.css">
+<script src="../assets/ui/theme.js"></script>
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/ui/prompt.css">
+<link rel="stylesheet" href="../assets/ui/learn.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.038em;
+}
+.post { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.post .wrap > * { max-width: 68ch; }
+.post h1 { font: var(--display-weight) clamp(36px, 4vw, 56px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-4) 0 var(--s-5); }
+.post h2 { font: var(--display-weight) clamp(24px, 2.2vw, 30px)/1.2 var(--font-display); letter-spacing: -0.02em; margin: var(--s-8) 0 var(--s-4); }
+.post h3 { font: 500 20px/1.3 var(--font-display); margin: var(--s-6) 0 var(--s-2); }
+.post p, .post li { font-size: 18px; line-height: 1.7; }
+.post p + p { margin-top: var(--s-4); }
+.post ol { list-style: decimal; } .post ul { list-style: disc; }
+.post ul, .post ol { padding-left: 1.2em; display: grid; gap: var(--s-2); margin: var(--s-4) 0; }
+.post .lead { font-size: 21px; line-height: 1.55; }
+.post .meta { font-size: 14px; color: var(--muted, #666662); }
+.post pre { white-space: pre-wrap; background: var(--p-surface); border-radius: 12px; padding: var(--s-5); font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: var(--s-5) 0; max-width: 68ch; }
+.post .note { border-top: 1px solid rgb(0 0 0 / .12); padding-top: var(--s-5); margin-top: var(--s-8); }
+.post .cta { margin-top: var(--s-7); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is an API? A plain-English guide for small businesses", "description": "An API is how one piece of software asks another for information or to do a job. A plain-English explanation with everyday examples, and what APIs have to do with AI.", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "inLanguage": "en", "author": {"@type": "Person", "name": "T"}, "publisher": {"@type": "Organization", "name": "Steele Software"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is an API the same as an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. An app is what a person uses. An API is what other software uses. Many products have both, and they reach the same service underneath."}}, {"@type": "Question", "name": "Do I need to know how to code to use an API?", "acceptedAnswer": {"@type": "Answer", "text": "Not for most small-business needs. Connector tools and no-code automation tools use APIs for you. Code is only needed when no ready-made connection exists."}}, {"@type": "Question", "name": "Is the ChatGPT API included in ChatGPT Plus?", "acceptedAnswer": {"@type": "Answer", "text": "No. A ChatGPT or Claude subscription covers the app. API use is a separate account and is billed by how much you use."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<article class="post">
+<div class="wrap">
+<p class="meta"><a class="link" href="../resources.html">Free guides</a></p>
+<h1>What is an API?</h1>
+<p class="meta">By T, Steele Software, Raleigh. Updated <time datetime="2026-11-17">November 17, 2026</time>.</p>
+<p class="lead">An API is a way for one piece of software to ask another for information or to do a job. It is how your booking tool puts an appointment on your Google Calendar without you copying it over.</p>
+<p>API stands for application programming interface. You do not need to remember that. The idea is what matters: an API is a door a software company leaves open, on purpose, so other software can use its product.</p>
+<h2>An everyday example</h2>
+<p>A customer taps a card at your register. Your register does not know how to move money between banks. It sends the amount to the payment company through that company’s API and gets one of two answers back: approved or declined.</p>
+<p>Every API works the same way. One program sends a request, the request has to follow the other program’s rules, and a response comes back.</p>
+<h2>Where you already use APIs</h2>
+<ul>
+<li>Taking a card payment online or in person.</li>
+<li>A booking page that adds appointments to your calendar.</li>
+<li>Live shipping rates at checkout.</li>
+<li>“Sign in with Google” on a site that is not Google.</li>
+<li>A website contact form that drops new leads into your customer list.</li>
+</ul>
+<h2>What APIs have to do with AI</h2>
+<p>ChatGPT and Claude each come in two forms. There is the app, where you type and it answers. And there is the API, which lets other software send questions to the same AI models.</p>
+<p>The API is how AI ends up inside other tools: the chat box on a website, the “summarize” button in your customer software, the assistant in your phone system. It is also billed differently. The app is a monthly subscription. The API charges for the amount you use.</p>
+<h2 id="api-key">What is an API key?</h2>
+<p>An API key is a password for software. It is a long string of letters and numbers that tells a service which account is asking. Treat it like a password:</p>
+<ul>
+<li>Do not paste it into a chat, an email or a shared document.</li>
+<li>Give it only to the tool that needs it.</li>
+<li>If it leaks, delete it and make a new one. Every service lets you do that.</li>
+</ul>
+<h2>Do you need to use an API yourself?</h2>
+<p>Usually not. Tools like Zapier and the connectors inside Claude and ChatGPT use APIs for you. Knowing the word helps in two situations:</p>
+<ul>
+<li>When you are choosing software. “Has an API” means it can be connected to your other tools later.</li>
+<li>When someone quotes you for “an integration.” They are connecting two APIs, and you can ask which ones and what moves between them.</li>
+</ul>
+<h2>Common questions</h2>
+<h3>Is an API the same as an app?</h3>
+<p>No. An app is what a person uses. An API is what other software uses. Many products have both, and they reach the same service underneath.</p>
+<h3>Do I need to know how to code to use an API?</h3>
+<p>Not for most small-business needs. Connector tools and no-code automation tools use APIs for you. Code is only needed when no ready-made connection exists.</p>
+<h3>Is the ChatGPT API included in ChatGPT Plus?</h3>
+<p>No. A ChatGPT or Claude subscription covers the app. API use is a separate account and is billed by how much you use.</p>
+<h2>Keep reading</h2>
+<ul>
+<li><a class="link" href="what-is-mcp.html">What is MCP?</a></li>
+<li><a class="link" href="how-to-write-better-prompts.html">How to write better prompts</a></li>
+</ul>
+<p class="note">Want help putting this to work in your business? The 30-minute audit is free, in person across the Triangle or on Zoom.</p>
+<p class="cta"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></p>
+</div>
+</article>
+</main>
+<footer class="footer" style="padding: var(--s-6) 0; border-top: 1px solid rgb(0 0 0 / .12)">
+  <div class="wrap"><p class="t-small">&copy; 2026 Steele Software, Raleigh. Product names are trademarks of their owners.</p></div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/ui/prompt.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/ui/learn.js"></script>
+</body>
+</html>

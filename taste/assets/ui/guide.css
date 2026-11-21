@@ -1,0 +1,20 @@
+/* guide.css - the two-question guide (guide.js is the other half): a sentence you finish by picking, then the level it points to.
+   Markup: a <form class="tr-quiz" data-quiz>; see training.html. */
+/* the two-question guide: a sentence you finish by picking, then the level it points to */
+.tr-quiz { margin-top: var(--s-6); display: grid; gap: var(--s-5); max-width: 60rem; }
+.tr-quiz fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.tr-quiz legend { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: var(--display-tracking); padding: 0; margin-bottom: var(--s-3); }
+.tr-opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.tr-opts label { cursor: pointer; }
+.tr-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.tr-opts span { display: inline-block; border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 10px; padding: .6em 1.1em; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.tr-opts label:hover span { border-color: var(--p-accent); transform: translateY(-2px); }
+.tr-opts input:checked + span { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+.tr-opts input:focus-visible + span { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+.tr-result { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-6); display: grid; gap: var(--s-3); max-width: 40rem; }
+.tr-result[hidden] { display: none; }
+.tr-result h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 500; line-height: 1.2; }
+.tr-result [data-quiz-label] { font-size: var(--t-small); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.tr-result .btn-row { margin-top: var(--s-3); }
+@media (prefers-reduced-motion: no-preference) { .tr-result:not([hidden]) { animation: tr-pop .5s cubic-bezier(.19, .84, .22, 1); } }
+@keyframes tr-pop { from { opacity: 0; transform: translateY(16px); } }

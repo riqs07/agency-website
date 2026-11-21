@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is RAG? How AI answers from your own documents | Steele Software</title>
+<meta name="description" content="RAG, or retrieval-augmented generation, lets AI find the right pages in your documents first, then answer from them. Here is how it works and when to use it.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is RAG? How AI answers from your own documents">
+<meta property="og:description" content="RAG, or retrieval-augmented generation, lets AI find the right pages in your documents first, then answer from them. Here is how it works and when to use it.">
+<meta property="og:image" content="../share.jpg">
+<meta property="article:published_time" content="2026-11-21">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[your domain]/blog/what-is-rag.html"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/theme.css">
+<script src="../assets/ui/theme.js"></script>
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/ui/prompt.css">
+<link rel="stylesheet" href="../assets/ui/learn.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.038em;
+}
+.post { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.post .wrap > * { max-width: 68ch; }
+.post h1 { font: var(--display-weight) clamp(36px, 4vw, 56px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-4) 0 var(--s-5); }
+.post h2 { font: var(--display-weight) clamp(24px, 2.2vw, 30px)/1.2 var(--font-display); letter-spacing: -0.02em; margin: var(--s-8) 0 var(--s-4); }
+.post h3 { font: 500 20px/1.3 var(--font-display); margin: var(--s-6) 0 var(--s-2); }
+.post p, .post li { font-size: 18px; line-height: 1.7; }
+.post p + p { margin-top: var(--s-4); }
+.post ol { list-style: decimal; } .post ul { list-style: disc; }
+.post ul, .post ol { padding-left: 1.2em; display: grid; gap: var(--s-2); margin: var(--s-4) 0; }
+.post .lead { font-size: 21px; line-height: 1.55; }
+.post .meta { font-size: 14px; color: var(--muted, #666662); }
+.post pre { white-space: pre-wrap; background: var(--p-surface); border-radius: 12px; padding: var(--s-5); font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: var(--s-5) 0; max-width: 68ch; }
+.post .note { border-top: 1px solid rgb(0 0 0 / .12); padding-top: var(--s-5); margin-top: var(--s-8); }
+.post .cta { margin-top: var(--s-7); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is RAG? How AI answers from your own documents", "description": "RAG, or retrieval-augmented generation, lets AI find the right pages in your documents first, then answer from them. Here is how it works and when to use it.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "en", "author": {"@type": "Person", "name": "T"}, "publisher": {"@type": "Organization", "name": "Steele Software"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does RAG stand for in AI?", "acceptedAnswer": {"@type": "Answer", "text": "RAG stands for retrieval-augmented generation. The AI first retrieves the passages from your documents that match a question, then generates an answer based on those passages."}}, {"@type": "Question", "name": "Is RAG the same as training AI on my documents?", "acceptedAnswer": {"@type": "Answer", "text": "No. RAG does not change the model. It searches your documents each time a question comes in and hands the relevant parts to the model, so you can update a file and the next answer uses the new version."}}, {"@type": "Question", "name": "Does RAG stop AI from making things up?", "acceptedAnswer": {"@type": "Answer", "text": "It reduces made-up answers a lot, because the AI answers from your documents instead of memory. It can still pull the wrong passage or misread the right one, so test it with real questions and check the sources it shows."}}, {"@type": "Question", "name": "Do I need a developer to use RAG?", "acceptedAnswer": {"@type": "Answer", "text": "Not for most uses. Uploading files to a Claude Project or custom GPT, or using a website chatbot that learns from your FAQ, gives you RAG without writing code. Custom systems built on large document collections usually need a developer."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<article class="post">
+<div class="wrap">
+<p class="meta"><a class="link" href="../resources.html">Free guides</a></p>
+<h1>What is RAG? How AI answers from your own documents</h1>
+<p class="meta">By T, Steele Software, Raleigh. Updated <time datetime="2026-11-21">November 21, 2026</time>.</p>
+<p class="lead">RAG, short for retrieval-augmented generation, is a way for AI to answer from your own documents. Before it writes anything, it searches your files for the passages that match the question, then answers using those passages.</p>
+<p>Think of a good reference librarian. You ask a question. They do not answer from memory. They go to the shelves, pull the two or three books that cover it, open them to the right pages and answer from what is in front of them. If you ask, they can show you the page.</p>
+<p>RAG works the same way. “Retrieval” is the trip to the shelves. “Generation” is writing the answer. “Augmented” means the answer is built on what was found, not only on what the model learned in training.</p>
+<h2>Why it exists</h2>
+<p>A <a class="link" href="what-is-an-llm.html">large language model</a> learned from a huge amount of public text, up to a training date. It has never seen your price sheet, your service agreement or your employee handbook. Ask it about your return policy and it will write something that sounds like a return policy, which is not the same as yours.</p>
+<p>You could paste the policy in every time. That works for one document. It stops working when you have two hundred, or when a customer is asking the question on your website at 10pm. RAG automates the pasting: it picks the right few pages out of the whole pile and hands only those to the model.</p>
+<h2>How it works, step by step</h2>
+<p>Click through what happens when a customer asks a question to a chatbot built on a plumbing company’s documents.</p>
+<div class="lr st" data-steps>
+<script type="application/json">{"steps": [{"title": "A question comes in", "text": "A customer types: “Do you charge extra to come out on a Saturday?”"}, {"title": "Search your documents", "text": "The system searches the company’s files: price sheet, service area, FAQ, warranty terms, past emails. It searches by meaning, not just exact words, so “Saturday” can also match “weekend” and “after-hours.”"}, {"title": "Pull the best passages", "text": "It picks the few passages that fit best: the after-hours section of the price sheet and an FAQ answer about weekend appointments. Everything else stays on the shelf."}, {"title": "Hand them to the model", "text": "The question and those passages go to the AI together, with an instruction like: “Answer using only these passages. If the answer is not here, say so.”"}, {"title": "Answer with sources", "text": "The AI replies: “Yes, weekend visits have an after-hours fee. You’ll get the exact amount when you book.” It links to the price sheet section it used, so someone can check."}]}</script>
+<div class="st__rail"></div>
+<div class="st__panel" aria-live="polite"></div>
+<div class="lr__foot"><button class="lr__btn" type="button" data-st-back>Back</button><button class="btn btn--secondary btn--sm" type="button" data-st-next>Next step</button></div>
+</div>
+<p>The model never needs to have “learned” the plumbing company’s prices. It reads them, fresh, every time someone asks.</p>
+<h2>Why it cuts down made-up answers</h2>
+<p>AI <a class="link" href="why-ai-makes-things-up.html">makes things up</a> most when it has to answer from memory about something it does not know. RAG changes the job. Instead of “remember the answer,” it is “read these pages and answer from them.” Models are much more accurate at the second one.</p>
+<p>It also makes the answer checkable. A good RAG tool shows which document or passage each answer came from. If the source does not say what the answer says, you can see it right away.</p>
+<p>It does not remove mistakes completely. More on that below.</p>
+<h2>Where you may already be using it</h2>
+<p>Most small businesses meet RAG without the name. A few common places:</p>
+<ul>
+<li><strong>Claude Projects and custom GPTs.</strong> When you upload files to a project or a custom GPT and ask questions about them, the app often searches those files for the relevant parts rather than reading every page every time, especially once you add a lot. See <a class="link" href="claude-projects-and-custom-gpts.html">Claude Projects and custom GPTs</a> for how to set one up.</li>
+<li><strong>Website chatbots trained on your FAQ.</strong> Many website chat tools ask you to upload your FAQ, policies or help pages. When a visitor asks something, the bot finds the matching answer and words it for them. That is RAG.</li>
+<li><strong>“Chat with your docs” tools.</strong> Features in Google Drive, Microsoft 365, Notion and similar tools that answer questions across your files work the same way: search first, then answer.</li>
+<li><strong>Search with sources.</strong> When ChatGPT, Claude or Gemini search the web and cite links, it is the same idea with the internet as the library.</li>
+</ul>
+<h2>RAG, uploading a whole file, or fine-tuning</h2>
+<p>These three get mixed up. In plain terms:</p>
+<ul>
+<li><strong>Uploading a whole file to a chat.</strong> The entire document goes into the model’s working space, its <a class="link" href="tokens-and-context-windows.html">context window</a>. Best for one contract, one report or one long email thread. Simple, and the model sees everything. It gets slow, costly or impossible as the pile grows.</li>
+<li><strong>RAG.</strong> Your documents stay in a searchable store, and only the relevant pieces are pulled in for each question. Best for a lot of documents, documents that change often, or answering many people’s questions. You update a file and the next answer uses the new version.</li>
+<li><strong>Fine-tuning.</strong> Extra training that changes the model itself, using many examples. It is good for teaching a consistent style or format. It is a poor way to teach facts: they are hard to update, and the model still cannot show you where an answer came from. Most small businesses never need it.</li>
+</ul>
+<p>A simple way to decide: one document, upload it. Many documents or a customer-facing bot, use RAG. Fine-tuning is rarely the answer for a small business.</p>
+<h2>What makes RAG work well</h2>
+<p>RAG is only as good as the library. The AI can only answer well from what it can find, and it can only find what is clearly written down. Most problems with RAG tools come from the documents, not the AI.</p>
+<ul>
+<li><strong>Clean, current documents.</strong> Remove old price sheets and last year’s policies. If two documents disagree, the AI may pick the wrong one, and it will sound just as sure either way.</li>
+<li><strong>Clear titles and headings.</strong> “Weekend and after-hours pricing (2026)” is far easier to find than “Doc 14 final v2.” Headings inside the document help too.</li>
+<li><strong>One topic per document.</strong> A single file that covers pricing, warranties, hiring and parking is hard to search. Split it into a few focused files.</li>
+<li><strong>Write the answer down.</strong> If the answer only lives in your head or in a scanned image of a handwritten note, the AI cannot find it. Plain text works best.</li>
+<li><strong>Tell it what to do when it cannot find the answer.</strong> Most tools let you add instructions. Use them:</li>
+</ul>
+<pre>Answer only from the documents provided.
+If the documents do not answer the question, say “I’m not sure, let me connect you with our team” and do not guess.
+When you give a price, policy or date, mention which document it came from.</pre>
+<h2>The limits</h2>
+<ul>
+<li><strong>It can miss the right passage.</strong> If the question uses different words than your document, or the answer is split across several files, the search may pull the wrong pages. The AI then answers from those, or falls back on a guess.</li>
+<li><strong>It can misread what it found.</strong> The right passage is in front of it, and it still gets a detail wrong, mixes up two prices or drops an important “except.”</li>
+<li><strong>It trusts your documents.</strong> Outdated or wrong files produce outdated or wrong answers, delivered confidently.</li>
+<li><strong>It can leak what it can see.</strong> Anything in the library can end up in an answer. Do not put private customer details or internal notes into a public-facing bot’s documents.</li>
+</ul>
+<p>So test it. Ask it twenty real questions customers have asked you, including a few it should not be able to answer, and compare its replies to the sources. Repeat that whenever you change the documents.</p>
+<p>RAG is one part of a bigger idea: giving the model the right information at the right moment. That is what <a class="link" href="what-is-context-engineering.html">context engineering</a> is about.</p>
+<h2>Common questions</h2>
+<h3>What does RAG stand for in AI?</h3>
+<p>RAG stands for retrieval-augmented generation. The AI first retrieves the passages from your documents that match a question, then generates an answer based on those passages.</p>
+<h3>Is RAG the same as training AI on my documents?</h3>
+<p>No. RAG does not change the model. It searches your documents each time a question comes in and hands the relevant parts to the model, so you can update a file and the next answer uses the new version.</p>
+<h3>Does RAG stop AI from making things up?</h3>
+<p>It reduces made-up answers a lot, because the AI answers from your documents instead of memory. It can still pull the wrong passage or misread the right one, so test it with real questions and check the sources it shows.</p>
+<h3>Do I need a developer to use RAG?</h3>
+<p>Not for most uses. Uploading files to a Claude Project or custom GPT, or using a website chatbot that learns from your FAQ, gives you RAG without writing code. Custom systems built on large document collections usually need a developer.</p>
+<h2>Keep reading</h2>
+<ul>
+<li><a class="link" href="what-is-context-engineering.html">What is context engineering?</a></li>
+<li><a class="link" href="claude-projects-and-custom-gpts.html">Claude Projects and custom GPTs</a></li>
+<li><a class="link" href="why-ai-makes-things-up.html">Why does AI make things up?</a></li>
+</ul>
+<p class="note">Want help putting this to work in your business? The 30-minute audit is free, in person across the Triangle or on Zoom.</p>
+<p class="cta"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></p>
+</div>
+</article>
+</main>
+<footer class="footer" style="padding: var(--s-6) 0; border-top: 1px solid rgb(0 0 0 / .12)">
+  <div class="wrap"><p class="t-small">&copy; 2026 Steele Software, Raleigh. Product names are trademarks of their owners.</p></div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/ui/prompt.js"></script>
+<script type="module" src="../assets/ui/learn.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

@@ -11,7 +11,8 @@ step and no dependencies.
   Hanken Grotesk, stand-in photos from Wikimedia Commons, credits in `taste/credits.html`). Free guides live in `taste/blog/`.
 - `taste/assets/fx/` adds experimental scroll effects to the taste page: smooth scrolling (Lenis, MIT, vendored),
   a line drawn down the page as it scrolls, headline reveals and a wind warp on photographs. Each one switches off
-  with `data-fx` on `<html>`; see the top of `taste/assets/fx/fx.js`.
+  with `data-fx` on `<html>`; see the top of `taste/assets/fx/fx.js`. The drawn line is a short stroke
+  behind a heading (first section after the hero and the last section); mark elements `data-fx-line` to move it.
 - `wireframes/` keeps the first structure wireframes (home, three industry pages,
   case study, offer page) for reference.
 

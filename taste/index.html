@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Steele Software: AI training for Raleigh real estate agents</title>
-<meta name="description" content="Claude or ChatGPT set up in your own accounts for listings, client updates and a morning brief, with a free 30-minute audit in the Triangle or on Zoom.">
+<title>Steele Software: AI training for Raleigh small businesses</title>
+<meta name="description" content="Claude or ChatGPT set up in your own accounts for marketing copy, client updates and a morning brief, with a free 30-minute audit in the Triangle or on Zoom.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Steele Software: AI training for Raleigh real estate agents">
+<meta property="og:title" content="Steele Software: AI training for Raleigh small businesses">
 <meta property="og:description" content="Claude or ChatGPT set up in your own accounts, with a free 30-minute audit.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,18 +19,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/theme.css">
+<script src="assets/ui/theme.js"></script>
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/guide.css">
+<link rel="stylesheet" href="assets/ui/widgets.css">
 <link rel="stylesheet" href="assets/fx/fx.css">
+<link rel="stylesheet" href="assets/ui/hero.css">
 <style>
 :root {
   --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
-  --p-accent: #14284b; --p-accent-ink: #ffffff; --p-action: #14284b; --p-action-ink: #ffffff;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
   --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
-  --p-inv-accent: #8aa4d6; --p-inv-accent-ink: #000000; --p-inv-action: #8aa4d6; --p-inv-action-ink: #000000;
+  --p-inv-accent: #4a6cf7; --p-inv-accent-ink: #000000; --p-inv-action: #4a6cf7; --p-inv-action-ink: #000000;
   --font-display: "Hanken Grotesk", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --display-weight: 400;
@@ -44,6 +49,25 @@
   .tool-row li { display: grid; justify-items: start; gap: var(--s-2); }
   #resources .panel { --p-h: 240px; }
   @media (max-width: 639px) { #resources .panel { --p-h: 112px; } #resources .card p { display: none; } #pricing .wrap > .grid { display: contents; } .tool-row { gap: var(--s-2); } .tool-row .ic-tile { --tile: 48px; } .tool-row .t-small { font-size: 13px; line-height: 1.3; } }
+</style>
+<!-- page CSS: the strip of tools that slides sideways under "Works with your current tools" -->
+<style>
+  main#top > section.tools-strip { height: auto; min-height: 0; padding-block: clamp(56px, 7vw, 96px); }
+  main#top > section.tools-strip > .wrap { height: auto; }
+  /* the video section takes the height of its content, so there is no empty half-screen under it */
+  main#top > :is(section#about, section#resources) { height: auto; min-height: 0; padding-block: clamp(72px, 9vw, 128px); }
+  main#top > :is(section#about, section#resources) > .wrap { height: auto; }
+  .tools-marquee { overflow: hidden; margin-top: var(--s-6); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .tools-marquee__track { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: tools-slide 36s linear infinite; }
+  .tools-marquee:hover .tools-marquee__track { animation-play-state: paused; }
+  .tools-marquee__track li { display: flex; align-items: center; gap: var(--s-3); margin-right: var(--s-4); padding: var(--s-3) var(--s-5) var(--s-3) var(--s-3); background: var(--p-surface); border-radius: 999px; font-size: var(--t-card); font-weight: 500; white-space: nowrap; }
+  .tools-marquee__track li { cursor: default; transition: background .2s, color .2s; }
+  .tools-marquee__track .t-tip { display: none; }
+  .tools-marquee__track li:hover { background: var(--p-accent); color: var(--p-accent-ink); }
+  .tools-marquee__track li:hover .t-name { display: none; }
+  .tools-marquee__track li:hover .t-tip { display: inline; }
+  @keyframes tools-slide { to { transform: translateX(-25%); } }
+  @media (prefers-reduced-motion: reduce) { .tools-marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: var(--s-4); } .tools-marquee__track li[aria-hidden] { display: none; } .tools-marquee { -webkit-mask-image: none; mask-image: none; } }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -63,34 +87,9 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#setups">Setups <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Listings and posts</p>
-              <a href="#kit">Listing Launch Kit<span>Copy and posts per listing</span></a>
-              <a href="#content">Weekly Content Engine<span>A week of posts on Monday</span></a>
-              <a href="#sphere">Sphere report<span>Who to call this week</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Your inbox and deals</p>
-              <a href="#brief">Daily Agent Brief<span>Your day before 7am</span></a>
-              <a href="#updates">Client updates<span>Friday drafts for each deal</span></a>
-              <a href="#deadlines">Deadline Tracker<span>Contract dates on your calendar</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#book">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f152491434-500.webp" alt="Two wicker rocking chairs on a wooden porch" width="500" height="375"></div>
-              <span class="t-card">Free audit</span>
-              <span class="t-small muted">30 minutes, in person or Zoom</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
-      <div class="nav__item"><a class="nav__link" href="#resources">Resources</a></div>
-      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#book">Book a free audit</a>
@@ -102,100 +101,66 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Free 30-minute audit, in the Triangle or on Zoom</p>
-        <h1 id="hero-h">AI training for Raleigh real estate agents</h1>
-        <p class="hero__lead">I set up Claude or ChatGPT in your own accounts to draft listings, client updates and a morning brief, then teach you to run it.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a free audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#setups">See the six setups</a></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="assets/img/photo-f141959399.webp" srcset="assets/img/photo-f141959399-500.webp 500w, assets/img/photo-f141959399-960.webp 960w, assets/img/photo-f141959399.webp 1280w" sizes="(max-width: 639px) 100vw, 1000px" width="1280" height="960" alt="A white wooden porch with a railing, potted plants and a window, in morning light" style="--ly-pos: 30% 50%" fetchpriority="high" data-source="stand-in" data-subject="porch">
-        <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">Weekdays</span><span>7:00</span></div>
-          <div class="ly-float__title">Daily Agent Brief: showings, replies, three priorities</div>
-        </div>
-      </div>
-    </div></div>
+  <section class="hx-hero" aria-labelledby="hero-h">
+    <h1 class="hx-hero__type" id="hero-h"><span class="hx-mask"><span>AI, made</span></span><span class="hx-mask"><span>simple.</span></span></h1>
+    <div class="hx-hero__row">
+      <p class="hx-fade">Plain-English AI training for small businesses and real estate agents across the Triangle.</p>
+      <span class="hx-cue hx-fade" aria-hidden="true"><i></i>Scroll</span>
+    </div>
   </section>
-
-  <section class="section" id="setups" aria-labelledby="setups-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <div class="section-head">
-            <h2 id="setups-h">Six setups, built in about an hour each</h2>
-            <p>Each one lives in your own Claude or ChatGPT account. Nothing posts or sends until you approve it.</p>
-          </div>
-          <ul class="rows">
-            <li id="kit"><span class="rows__name">Listing Launch Kit</span><span class="rows__value">Per listing</span></li>
-            <li id="content"><span class="rows__name">Weekly Content Engine</span><span class="rows__value">Mondays</span></li>
-            <li id="brief"><span class="rows__name">Daily Agent Brief</span><span class="rows__value">Weekdays, 7:00</span></li>
-            <li id="updates"><span class="rows__name">Client Update Autopilot</span><span class="rows__value">Fridays</span></li>
-            <li id="sphere"><span class="rows__name">Sphere and Opportunity Report</span><span class="rows__value">Weekly</span></li>
-            <li id="deadlines"><span class="rows__name">Deal Deadline Tracker</span><span class="rows__value">Per contract</span></li>
-          </ul>
-        </div>
-        <div class="frame frame--photo span-6 start-7" style="aspect-ratio: 1 / 1">
-          <img class="frame__img" src="assets/img/photo-f101289772.webp" srcset="assets/img/photo-f101289772-500.webp 500w, assets/img/photo-f101289772-960.webp 960w, assets/img/photo-f101289772.webp 1280w" sizes="(max-width: 639px) 100vw, 44vw" width="1280" height="2027" alt="A kitchen window over a counter with two wooden bar stools" loading="lazy" decoding="async" data-source="stand-in" data-subject="kitchen">
-        </div>
+  <section class="hx-stage" aria-label="Introduction">
+    <div class="hx-stage__win">
+      <img src="assets/img/photo-f152491434.webp" alt="Rocking chairs staged on a front porch" width="1280" height="853">
+      <div class="hx-stage__cap">
+        <h2><span>Learn it in your own accounts, on your own work.</span></h2>
+        <a class="hx-stage__play" href="#about"><i aria-hidden="true">▶</i>Watch the intro</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="process" data-moment="photo-chapters" aria-labelledby="process-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="process-h">From free audit to your own setups</h2><p>Three steps, in person across the Triangle or on Zoom.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-d183.webp" srcset="assets/img/photo-d183-500.webp 500w, assets/img/photo-d183-960.webp 960w, assets/img/photo-d183.webp 1280w" sizes="(max-width: 639px) 220vw, 1280px" loading="lazy" decoding="async" data-source="library-057" data-subject="desk" alt="An open notebook with a pencil across its pages on a dark wooden table" width="1280" height="853"></figure>
-          <h3>We map your week</h3>
-          <p>In a free 30-minute audit we pick the two or three setups that save you the most time.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f15745700.webp" srcset="assets/img/photo-f15745700-500.webp 500w, assets/img/photo-f15745700-960.webp 960w, assets/img/photo-f15745700.webp 1280w" sizes="(max-width: 639px) 220vw, 1280px" loading="lazy" decoding="async" data-source="stand-in" data-subject="house" alt="A cream craftsman bungalow with a front porch and a green lawn" width="1280" height="953"></figure>
-          <h3>We build them together</h3>
-          <p>Live sessions in your accounts, on your real listings and inbox, about an hour per setup.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f152491434.webp" srcset="assets/img/photo-f152491434-500.webp 500w, assets/img/photo-f152491434-960.webp 960w, assets/img/photo-f152491434.webp 1280w" sizes="(max-width: 639px) 220vw, 1280px" loading="lazy" decoding="async" data-source="stand-in" data-subject="porch" alt="Two wicker rocking chairs on a wooden porch" width="1280" height="960"></figure>
-          <h3>You run them yourself</h3>
-          <p>You learn how each setup works, so you can change it and build the next one.</p>
-        </li>
-      </ol>
+  <section class="section" id="quiz" aria-labelledby="quiz-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="quiz-h" data-fx-line>Not sure where you'd start?</h2>
+        <p>Two questions, and you'll see the level I'd suggest.</p>
+      </div>
+      <form class="tr-quiz" data-quiz>
+        <fieldset>
+          <legend>Right now, I use AI</legend>
+          <div class="tr-opts">
+            <label><input type="radio" name="use" value="0"><span>rarely or never</span></label>
+            <label><input type="radio" name="use" value="1"><span>a few times a week</span></label>
+            <label><input type="radio" name="use" value="2"><span>most days</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>and I want to</legend>
+          <div class="tr-opts">
+            <label><input type="radio" name="want" value="1"><span>learn the basics</span></label>
+            <label><input type="radio" name="want" value="2"><span>get more out of it</span></label>
+            <label><input type="radio" name="want" value="3"><span>have it run tasks for me</span></label>
+            <label><input type="radio" name="want" value="3b"><span>build my own tool</span></label>
+          </div>
+        </fieldset>
+        <div class="tr-result" data-quiz-result role="status" aria-live="polite" hidden>
+          <p class="tr-step__n" data-quiz-label></p>
+          <h3 data-quiz-title></h3>
+          <p data-quiz-text></p>
+          <div class="btn-row"><a class="btn btn--primary" href="#book">Book a free audit</a><a class="btn btn--secondary" href="training.html#levels">See the levels</a><button class="btn btn--secondary" type="reset">Start over</button></div>
+        </div>
+      </form>
     </div>
   </section>
 
-  <section class="section g2m" id="pricing" aria-labelledby="pricing-h">
+  <section class="section tools-strip alt" id="tools" aria-labelledby="tools-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5">
-          <div class="section-head">
-            <h2 id="pricing-h">Prices for setups and support</h2>
-            <p>The audit is free. After that you pay per setup, using the apps you already have.</p>
-          </div>
-          <ul class="tool-row" aria-label="Apps the setups work with">
-              <li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/claude.svg" alt="" width="40" height="40"></span><span class="t-small">Claude</span></li>
-              <li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/openai.svg" alt="" width="40" height="40"></span><span class="t-small">ChatGPT</span></li>
-              <li><span class="ic-tile ic-tile--56"><img class="ic ic-land" loading="lazy" decoding="async" src="assets/icons/gmail.svg" alt="" width="40" height="32"></span><span class="t-small">Gmail</span></li>
-              <li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></span><span class="t-small">Google Calendar</span></li>
-              <li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-drive.svg" alt="" width="40" height="37"></span><span class="t-small">Google Drive</span></li>
-          </ul>
-          <p class="t-small" style="margin-top: var(--s-6)">If you don't leave a paid session with a setup you'll use every week, you don't pay.</p>
-          <p class="t-small" style="margin-top: var(--s-4)"><a class="link" href="#book">Start with the free audit</a></p>
-        </div>
-        <div class="span-6 start-7">
-          <ul class="rows">
-            <li><span class="rows__name">AI Workflow Audit</span><p>30 minutes and a plan to keep</p><span class="rows__value">Free</span></li>
-            <li><span class="rows__name">Single setup</span><p>One setup, 60 to 90 minutes</p><span class="rows__value">from $250</span></li>
-            <li><span class="rows__name">Setup Sprint</span><p>Three setups over 2 to 3 weeks</p><span class="rows__value">from $750</span></li>
-            <li><span class="rows__name">Team program</span><p>Up to 10 agents, in person</p><span class="rows__value">from $2,500</span></li>
-            <li><span class="rows__name">Quarterly tune-up</span><p>Four sessions a year</p><span class="rows__value">from $750 a year</span></li>
-            <li><span class="rows__name">Monthly advisor</span><p>A check-in and one fix a month</p><span class="rows__value">from $300 a month</span></li>
-          </ul>
-        </div>
+      <div class="section-head">
+        <h2 id="tools-h">Works with your current tools</h2>
+        <p>You learn AI inside the apps you already use, so there is nothing new to buy.</p>
       </div>
+    </div>
+    <div class="tools-marquee">
+      <ul class="tools-marquee__track"><li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/claude.svg" alt="" width="40" height="40"></span><span class="t-name">Claude</span><span class="t-tip">Draft a proposal from your notes</span></li><li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/openai.svg" alt="" width="40" height="40"></span><span class="t-name">ChatGPT</span><span class="t-tip">Turn a rough idea into a plan</span></li><li><span class="ic-tile ic-tile--56"><img class="ic ic-land" loading="lazy" decoding="async" src="assets/icons/gmail.svg" alt="" width="40" height="32"></span><span class="t-name">Gmail</span><span class="t-tip">Sum up a long email thread</span></li><li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></span><span class="t-name">Google Calendar</span><span class="t-tip">See your week at a glance</span></li><li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-drive.svg" alt="" width="40" height="37"></span><span class="t-name">Google Drive</span><span class="t-tip">Find and sum up a document</span></li><li><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/canva.svg" alt="" width="40" height="40"></span><span class="t-name">Canva</span><span class="t-tip">Write the copy for a flyer</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/claude.svg" alt="" width="40" height="40"></span><span class="t-name">Claude</span><span class="t-tip">Draft a proposal from your notes</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/openai.svg" alt="" width="40" height="40"></span><span class="t-name">ChatGPT</span><span class="t-tip">Turn a rough idea into a plan</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-land" loading="lazy" decoding="async" src="assets/icons/gmail.svg" alt="" width="40" height="32"></span><span class="t-name">Gmail</span><span class="t-tip">Sum up a long email thread</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></span><span class="t-name">Google Calendar</span><span class="t-tip">See your week at a glance</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-drive.svg" alt="" width="40" height="37"></span><span class="t-name">Google Drive</span><span class="t-tip">Find and sum up a document</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/canva.svg" alt="" width="40" height="40"></span><span class="t-name">Canva</span><span class="t-tip">Write the copy for a flyer</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/claude.svg" alt="" width="40" height="40"></span><span class="t-name">Claude</span><span class="t-tip">Draft a proposal from your notes</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/openai.svg" alt="" width="40" height="40"></span><span class="t-name">ChatGPT</span><span class="t-tip">Turn a rough idea into a plan</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-land" loading="lazy" decoding="async" src="assets/icons/gmail.svg" alt="" width="40" height="32"></span><span class="t-name">Gmail</span><span class="t-tip">Sum up a long email thread</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></span><span class="t-name">Google Calendar</span><span class="t-tip">See your week at a glance</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-drive.svg" alt="" width="40" height="37"></span><span class="t-name">Google Drive</span><span class="t-tip">Find and sum up a document</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/canva.svg" alt="" width="40" height="40"></span><span class="t-name">Canva</span><span class="t-tip">Write the copy for a flyer</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/claude.svg" alt="" width="40" height="40"></span><span class="t-name">Claude</span><span class="t-tip">Draft a proposal from your notes</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/openai.svg" alt="" width="40" height="40"></span><span class="t-name">ChatGPT</span><span class="t-tip">Turn a rough idea into a plan</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-land" loading="lazy" decoding="async" src="assets/icons/gmail.svg" alt="" width="40" height="32"></span><span class="t-name">Gmail</span><span class="t-tip">Sum up a long email thread</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></span><span class="t-name">Google Calendar</span><span class="t-tip">See your week at a glance</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-drive.svg" alt="" width="40" height="37"></span><span class="t-name">Google Drive</span><span class="t-tip">Find and sum up a document</span></li><li aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/canva.svg" alt="" width="40" height="40"></span><span class="t-name">Canva</span><span class="t-tip">Write the copy for a flyer</span></li></ul>
     </div>
   </section>
 
@@ -204,36 +169,49 @@
       <div class="grid grid--top">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="about-h">AI training from a software engineer</h2>
+            <h2 id="about-h">Learn AI from someone who builds with it</h2>
           </div>
           <div class="stack-4 measure">
-            <p>I'm T, a software engineer in Raleigh. Most AI classes for agents stop at the chat window. I connect Claude or ChatGPT to your Gmail, Calendar, Drive and Canva, and you approve every send.</p>
-            <p>It is a poor fit if you want a phone bot or an agency to do it all for you.</p>
+            <p>I'm T, a software engineer in Raleigh. I build software with AI every day, so I teach what holds up in real work, in plain English.</p>
+            <p>We start from where you are and work in your own accounts, on your own tasks. The goal is that you can do it without me.</p>
           </div>
         </div>
-        <div class="frame frame--photo span-6 start-7" style="aspect-ratio: 1 / 1">
-          <img class="frame__img" src="assets/img/photo-f124018496-960.webp" srcset="assets/img/photo-f124018496-500.webp 500w, assets/img/photo-f124018496-960.webp 960w" sizes="(max-width: 639px) 100vw, 44vw" width="960" height="1440" alt="A black front door with an iron grille set in a red brick wall" loading="lazy" decoding="async" data-source="stand-in" data-subject="front door">
+        <div class="vid span-6 start-7" role="img" aria-label="Video to come">
+          <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="vid__bar" aria-hidden="true"><i></i><b>0:00</b></span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="questions" aria-labelledby="questions-h">
+  <section class="section wg-band" aria-hidden="true">
+    <div class="tk" data-tk aria-hidden="true">
+      <div class="tk__row"><span>Write</span><span>Plan</span><span>Sort</span><span>Draft</span><span>Summarize</span><span>Build</span></div>
+      <div class="tk__row tk__row--out"><span>Email</span><span>Quotes</span><span>Notes</span><span>Posts</span><span>Reports</span><span>Tools</span></div>
+    </div>
+  
+  </section>
+
+  <section class="section alt" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="questions-h">Questions about the setups</h2>
+            <h2 id="questions-h">Common questions</h2>
             <p>Anything else, ask in your free audit.</p>
           </div>
         </div>
-          <div class="faq span-6 start-7">
-            <div class="faq__item"><h3>Do the setups need tech skills?</h3><p>No. If you can write an email, you can run them.</p></div>
-            <div class="faq__item"><h3>Do the setups need new software?</h3><p>Usually not. Some need a paid Claude or ChatGPT plan; we check yours in the audit.</p></div>
-            <div class="faq__item"><h3>Do the setups follow fair housing rules?</h3><p>When a licensed agent reviews it first, yes. Every setup describes the property, never the buyer.</p></div>
-            <div class="faq__item"><h3>Do the setups keep working without you?</h3><p>Yes. Everything lives in your own accounts, and the tune-ups are optional.</p></div>
-            <div class="faq__item"><h3>Are setup sessions in person or on Zoom?</h3><p>Both. In person across Raleigh, Durham, Cary and Chapel Hill, and on Zoom anywhere.</p></div>
-          </div>
+          <div class="cl cq span-6 start-7" data-cq>
+      <div class="cq__thread" aria-live="polite">
+        <p class="cl__serif cq__hi"><img src="assets/icons/claude.svg" alt="" width="36" height="36">What would you like to know?</p>
+      </div>
+      <div class="cl__chips">
+        <button type="button" data-cq-q="0">Do I need tech skills?</button>
+        <button type="button" data-cq-q="1">Do I need to buy anything?</button>
+        <button type="button" data-cq-q="2">In person or on Zoom?</button>
+        <button type="button" data-cq-q="3">Which level am I?</button>
+      </div>
+    </div>
       </div>
     </div>
   </section>
@@ -241,24 +219,21 @@
   <section class="section" id="resources" aria-labelledby="resources-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="resources-h">Free guides for agents using AI</h2>
-        <p>Short how-tos you can try this week, with the prompts included.</p>
+        <h2 id="resources-h">Free guides for small businesses using AI</h2>
+        <p>Short how-tos you can try this week, with the prompts included. <a class="link" href="resources.html">See all resources</a></p>
       </div>
       <div class="grid">
-          <a class="card card--row card--open span-4" href="blog/listing-descriptions-with-chatgpt.html">
-            <h3>Write listing descriptions with ChatGPT</h3>
+          <a class="card card--row card--open span-4" href="blog/product-descriptions-with-chatgpt.html">
+            <h3>Write product and service descriptions with ChatGPT</h3>
             <p>A four-part brief that gets specific copy instead of “stunning” and “must-see.”</p>
-            <div class="panel"><img class="frame__img" src="assets/img/photo-c823-960.webp" srcset="assets/img/photo-c823-500.webp 500w, assets/img/photo-c823-960.webp 960w" sizes="(max-width: 639px) 100vw, 420px" width="960" height="1379" alt="Overlapping sheets of pale card scattered on a table" loading="lazy" decoding="async" data-source="library-057" data-subject="desk"></div>
           </a>
-          <a class="card card--row card--open span-4" href="blog/fair-housing-checklist-ai-listings.html">
-            <h3>Check AI listing copy for fair housing</h3>
+          <a class="card card--row card--open span-4" href="blog/checklist-before-ai-copy-goes-live.html">
+            <h3>Check AI copy before it goes live</h3>
             <p>Eight checks to run on every AI draft before it goes live.</p>
-            <div class="panel"><img class="frame__img" src="assets/img/photo-c877-960.webp" srcset="assets/img/photo-c877-500.webp 500w, assets/img/photo-c877-960.webp 960w" sizes="(max-width: 639px) 100vw, 420px" width="960" height="641" alt="A stack of books seen close up" loading="lazy" decoding="async" data-source="library-057" data-subject="desk"></div>
           </a>
           <a class="card card--row card--open span-4" href="blog/morning-brief-claude-gmail-calendar.html">
             <h3>Set up a morning brief from Gmail and Calendar</h3>
             <p>One saved prompt that turns your inbox and calendar into a five-line plan.</p>
-            <div class="panel"><img class="frame__img" src="assets/img/photo-f84603380-960.webp" srcset="assets/img/photo-f84603380-500.webp 500w, assets/img/photo-f84603380-960.webp 960w" sizes="(max-width: 639px) 100vw, 420px" width="960" height="638" alt="A red planner with a pencil tucked into its strap" loading="lazy" decoding="async" data-source="stand-in" data-subject="desk"></div>
           </a>
       </div>
     </div>
@@ -269,7 +244,7 @@
       <div class="grid grid--top">
         <div class="span-5">
           <div class="section-head">
-            <h2 id="book-h">Book your free AI Workflow Audit</h2>
+            <h2 id="book-h" data-fx-line>Book your free audit</h2>
             <p>Thirty minutes in the Triangle or on Zoom. You keep the one-page plan either way.</p>
           </div>
           <form class="form" action="mailto:hello@steelesoftware.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your audit request is in. I'll email you to pick a time." novalidate>
@@ -279,47 +254,48 @@
             <div class="field"><label for="f-email">Email</label>
               <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
               <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-            <div class="field"><label for="f-team">Brokerage or team</label>
+            <div class="field"><label for="f-team">Business name</label>
               <input id="f-team" name="team" type="text" autocomplete="organization" required aria-describedby="f-team-err">
-              <p class="field__error" id="f-team-err" hidden>Write your brokerage or team name.</p></div>
+              <p class="field__error" id="f-team-err" hidden>Write your business name.</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Book a free audit</button></div>
             <p class="form__status" role="status" data-form-status></p>
             <p class="t-small muted">I'll email you to pick a time.</p>
           </form>
         </div>
         <figure class="pl-photo span-6 start-7" style="--pl-r: 1">
-          <img src="assets/img/photo-f149547742.webp" srcset="assets/img/photo-f149547742-500.webp 500w, assets/img/photo-f149547742-960.webp 960w, assets/img/photo-f149547742.webp 1280w" sizes="(max-width: 639px) 100vw, 1000px" width="1280" height="853" alt="A white brick house with a tiled roof behind a low front wall" loading="lazy" decoding="async" data-source="stand-in" data-subject="house">
+          <img src="assets/img/placeholder.svg" width="1280" height="853" alt="Placeholder image" loading="lazy" decoding="async" data-source="placeholder">
         </figure>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<section class="hx-end" data-detail="ripple" aria-labelledby="end-h">
+  <canvas aria-hidden="true"></canvas>
+  <h2 id="end-h">Ready when<br><span>you are.</span></h2>
+  <div class="hx-end__row">
+    <p>Start with a free 30-minute audit, in person across the Triangle or on Zoom. You’ll leave with one thing AI can take off your plate this week.</p>
+    <a class="hx-end__btn" href="#book">Book a free audit →</a>
+  </div>
+</section>
+
+<footer class="footer closing hx-footer" id="contact" aria-label="Site links">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">See what AI can take off your week</h2>
-        <p class="t-small muted">Free, 30 minutes, in person or on Zoom.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#book">Book a free audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
-          <p class="footer__lede">AI setup for Triangle real estate agents</p>
+          <p class="footer__lede">AI training for Triangle small businesses</p>
         </div>
-        <div class="span-2 footer__col"><h3>Setups</h3><ul><li><a href="#setups">All six</a></li><li><a href="#process">Process</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#pricing">Prices</a></li><li><a href="#questions">Questions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Resources</h3><ul><li><a href="blog/listing-descriptions-with-chatgpt.html">Listing copy</a></li><li><a href="blog/fair-housing-checklist-ai-listings.html">Fair housing</a></li><li><a href="blog/morning-brief-claude-gmail-calendar.html">Morning brief</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About T</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Training</h3><ul><li><a href="training.html">Levels</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#questions">Common questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Resources</h3><ul><li><a href="blog/product-descriptions-with-chatgpt.html">Writing copy</a></li><li><a href="blog/checklist-before-ai-copy-goes-live.html">Checking AI copy</a></li><li><a href="blog/morning-brief-claude-gmail-calendar.html">Morning brief</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">About T</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Steele Software, Raleigh</span>
         <div class="socials"></div>
         <span class="t-small">Product names and logos are trademarks of their owners</span>
-        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
       </div>
     </div>
   </div>
@@ -329,11 +305,16 @@
   <a class="btn btn--primary" href="#book">Book a free audit</a>
 </nav>
 
+<script src="assets/ui/guide.js" defer></script>
 <script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/ui/widgets.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <!-- experimental scroll effects: smooth scrolling, the drawn curve, headline reveals, wind on photographs (assets/fx/fx.js says how to switch each off) -->
 <script src="assets/fx/lenis.min.js" defer></script>
 <script type="module" src="assets/fx/fx.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/ui/hero.js"></script>
 </body>
 </html>

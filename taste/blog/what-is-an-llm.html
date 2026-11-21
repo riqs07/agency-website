@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is an LLM? Large language models explained simply | Steele Software</title>
+<meta name="description" content="An LLM, or large language model, is the software inside ChatGPT, Claude and Gemini. How it writes one word at a time, where its knowledge comes from, and what that means for your business.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is an LLM? Large language models explained simply">
+<meta property="og:description" content="An LLM, or large language model, is the software inside ChatGPT, Claude and Gemini. How it writes one word at a time, where its knowledge comes from, and what that means for your business.">
+<meta property="og:image" content="../share.jpg">
+<meta property="article:published_time" content="2026-11-21">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[your domain]/blog/what-is-an-llm.html"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/theme.css">
+<script src="../assets/ui/theme.js"></script>
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/ui/prompt.css">
+<link rel="stylesheet" href="../assets/ui/learn.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.038em;
+}
+.post { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.post .wrap > * { max-width: 68ch; }
+.post h1 { font: var(--display-weight) clamp(36px, 4vw, 56px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-4) 0 var(--s-5); }
+.post h2 { font: var(--display-weight) clamp(24px, 2.2vw, 30px)/1.2 var(--font-display); letter-spacing: -0.02em; margin: var(--s-8) 0 var(--s-4); }
+.post h3 { font: 500 20px/1.3 var(--font-display); margin: var(--s-6) 0 var(--s-2); }
+.post p, .post li { font-size: 18px; line-height: 1.7; }
+.post p + p { margin-top: var(--s-4); }
+.post ol { list-style: decimal; } .post ul { list-style: disc; }
+.post ul, .post ol { padding-left: 1.2em; display: grid; gap: var(--s-2); margin: var(--s-4) 0; }
+.post .lead { font-size: 21px; line-height: 1.55; }
+.post .meta { font-size: 14px; color: var(--muted, #666662); }
+.post pre { white-space: pre-wrap; background: var(--p-surface); border-radius: 12px; padding: var(--s-5); font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: var(--s-5) 0; max-width: 68ch; }
+.post .note { border-top: 1px solid rgb(0 0 0 / .12); padding-top: var(--s-5); margin-top: var(--s-8); }
+.post .cta { margin-top: var(--s-7); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is an LLM? Large language models explained simply", "description": "An LLM, or large language model, is the software inside ChatGPT, Claude and Gemini. How it writes one word at a time, where its knowledge comes from, and what that means for your business.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "en", "author": {"@type": "Person", "name": "T"}, "publisher": {"@type": "Organization", "name": "Steele Software"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does an LLM actually understand what I say?", "acceptedAnswer": {"@type": "Answer", "text": "Not the way a person does. It has no experiences or intentions. But it has learned patterns deep enough to follow instructions, reason through problems and catch what you meant. For daily work, treat it like a capable new hire who has read everything and done nothing: give it clear direction and check its work."}}, {"@type": "Question", "name": "Is it searching the internet when it answers?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the app gives it a search tool and it uses it. You can usually tell because it shows links. Without search, it answers from what it learned in training."}}, {"@type": "Question", "name": "Does it remember my conversations?", "acceptedAnswer": {"@type": "Answer", "text": "The model itself does not learn from your chats as you go. Within one conversation, it sees what you said earlier. Some apps also have a memory feature that saves notes about you between chats, which you can view and turn off in settings."}}, {"@type": "Question", "name": "Are my chats used to train future models?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the company, your plan and your settings. Business and team plans usually do not train on your data. On personal plans, check the privacy or data controls in settings and turn off training if you prefer."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<article class="post">
+<div class="wrap">
+<p class="meta"><a class="link" href="../resources.html">Free guides</a></p>
+<h1>What is an LLM?</h1>
+<p class="meta">By T, Steele Software, Raleigh. Updated <time datetime="2026-11-21">November 21, 2026</time>.</p>
+<p class="lead">An LLM, or large language model, is the software inside ChatGPT, Claude and Gemini. It writes by guessing the next word, over and over, based on patterns it learned from a huge amount of text.</p>
+<figure class="vid" data-video="">
+<button class="vid__frame" type="button" aria-label="Play video: What is an LLM? in 4 minutes"><span class="vid__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vid__soon">Video coming soon</span></button>
+<figcaption><span class="vid__title">What is an LLM? in 4 minutes</span><span>4 min</span></figcaption>
+</figure>
+<p>That one idea explains most of what AI is good at, and most of the mistakes it makes. Once you have it, you will write better prompts and know when to double-check the answer.</p>
+<h2>What the letters mean</h2>
+<ul>
+<li><strong>Large:</strong> it learned from an enormous amount of text, and it is made of billions of numbers that store what it learned.</li>
+<li><strong>Language:</strong> it works with words. Newer models also take in images, audio and files, but words are still the core.</li>
+<li><strong>Model:</strong> a program that makes predictions from patterns. A weather model predicts tomorrow’s weather. A language model predicts the next word.</li>
+</ul>
+<h2>How it writes: one word at a time</h2>
+<p>When you ask ChatGPT a question, it does not look up a finished answer. It looks at everything written so far and asks: what word most likely comes next? It adds that word, then asks again. A long answer is thousands of these guesses in a row.</p>
+<p>Try it. Pick each next word below and see how likely the model thinks each choice is.</p>
+<div class="lr nw" data-nextword>
+<p class="lr__hint">Pick the next word, or let it pick by chance the way a model does.</p>
+<p class="nw__text" aria-live="polite"></p>
+<ul class="nw__opts"></ul>
+<p class="nw__done" hidden></p>
+<div class="lr__foot"><button class="btn btn--secondary btn--sm" type="button" data-nw-auto>Pick for me</button><small>Example numbers, to show the idea.</small></div>
+</div>
+<p>Two things to notice. Most of the time the top choice is the right one, which is why AI writing usually sounds natural. But sometimes a less likely word gets picked, and the sentence keeps going as if nothing happened. It still sounds confident. It just is not true anymore.</p>
+<p>Strictly speaking, models work with pieces of words called tokens rather than whole words. The idea is the same.</p>
+<h2>Where the patterns come from</h2>
+<p>Before you ever use it, a model is trained. It reads a huge collection of text: books, websites, articles, code. Over and over, it guesses the next word, checks the real one and adjusts its numbers a little. After trillions of these guesses, it has picked up grammar, facts, writing styles and a lot of how people reason.</p>
+<p>Then people train it further to follow instructions, answer helpfully and turn down harmful requests. That is the step that turns a text predictor into an assistant you can talk to.</p>
+<p>Training ends on a date. A model does not know about anything that happened after it, unless the app gives it a web search tool or you paste the information in.</p>
+<h2>What this means for your business</h2>
+<h3>It is good at</h3>
+<ul>
+<li>First drafts: emails, posts, descriptions, proposals.</li>
+<li>Rewording: shorter, friendlier, more formal, in another language.</li>
+<li>Summarizing long documents, meeting notes and email threads.</li>
+<li>Sorting and pulling things out: tagging reviews, listing action items, filling a table from messy notes.</li>
+<li>Thinking out loud with you: options, pros and cons, questions you missed.</li>
+</ul>
+<h3>Check it on</h3>
+<ul>
+<li>Exact facts, names, prices, dates and quotes. It can invent them and sound sure.</li>
+<li>Anything recent, unless it searched the web and shows its sources.</li>
+<li>Math and counting, unless the app runs a calculation for it.</li>
+<li>Details about your business. It only knows what you tell it.</li>
+</ul>
+<p>That last point is the biggest one. Because the model predicts from what is in front of it, the more of your real information you give it (your prices, your policies, an example you like), the better its guesses get. That is what <a class="link" href="what-is-context-engineering.html">context engineering</a> is about.</p>
+<h2>LLM, chatbot, ChatGPT: what is the difference?</h2>
+<p>The LLM is the engine. The app is the car around it.</p>
+<ul>
+<li><strong>The model:</strong> GPT from OpenAI, Claude from Anthropic, Gemini from Google. Each company has several sizes, from fast and cheap to slower and smarter.</li>
+<li><strong>The app:</strong> ChatGPT, the Claude app, Gemini. The app adds the chat window, your saved conversations, file uploads, web search and connections to your other tools.</li>
+<li><strong>Other software:</strong> the same models also run inside other products through an <a class="link" href="what-is-an-api.html">API</a>, like the AI button in your email or customer software.</li>
+</ul>
+<h2>Common questions</h2>
+<h3>Does an LLM actually understand what I say?</h3>
+<p>Not the way a person does. It has no experiences or intentions. But it has learned patterns deep enough to follow instructions, reason through problems and catch what you meant. For daily work, treat it like a capable new hire who has read everything and done nothing: give it clear direction and check its work.</p>
+<h3>Is it searching the internet when it answers?</h3>
+<p>Only if the app gives it a search tool and it uses it. You can usually tell because it shows links. Without search, it answers from what it learned in training.</p>
+<h3>Does it remember my conversations?</h3>
+<p>The model itself does not learn from your chats as you go. Within one conversation, it sees what you said earlier. Some apps also have a memory feature that saves notes about you between chats, which you can view and turn off in settings.</p>
+<h3>Are my chats used to train future models?</h3>
+<p>It depends on the company, your plan and your settings. Business and team plans usually do not train on your data. On personal plans, check the privacy or data controls in settings and turn off training if you prefer.</p>
+<h2>Keep reading</h2>
+<ul>
+<li><a class="link" href="why-ai-makes-things-up.html">Why does AI make things up?</a></li>
+<li><a class="link" href="how-to-write-better-prompts.html">How to write better prompts</a></li>
+<li><a class="link" href="what-is-context-engineering.html">What is context engineering?</a></li>
+<li><a class="link" href="what-is-an-api.html">What is an API?</a></li>
+</ul>
+<p class="note">Want help putting this to work in your business? The 30-minute audit is free, in person across the Triangle or on Zoom.</p>
+<p class="cta"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></p>
+</div>
+</article>
+</main>
+<footer class="footer" style="padding: var(--s-6) 0; border-top: 1px solid rgb(0 0 0 / .12)">
+  <div class="wrap"><p class="t-small">&copy; 2026 Steele Software, Raleigh. Product names are trademarks of their owners.</p></div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/ui/prompt.js"></script>
+<script type="module" src="../assets/ui/learn.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to write listing descriptions with ChatGPT or Claude | Steele Software</title>
+<meta name="description" content="A four-part brief that gets specific listing descriptions from ChatGPT or Claude instead of “stunning” and “must-see,” with a prompt builder you can copy.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to write listing descriptions with ChatGPT or Claude">
+<meta property="og:description" content="A four-part brief that gets specific listing descriptions from ChatGPT or Claude instead of “stunning” and “must-see,” with a prompt builder you can copy.">
+<meta property="og:image" content="../share.jpg">
+<meta property="article:published_time" content="2026-11-21">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[your domain]/blog/listing-descriptions-with-ai.html"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/theme.css">
+<script src="../assets/ui/theme.js"></script>
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/ui/prompt.css">
+<link rel="stylesheet" href="../assets/ui/learn.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.03em; --display-tracking-xl: -0.038em;
+}
+.post { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+.post .wrap > * { max-width: 68ch; }
+.post h1 { font: var(--display-weight) clamp(36px, 4vw, 56px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-4) 0 var(--s-5); }
+.post h2 { font: var(--display-weight) clamp(24px, 2.2vw, 30px)/1.2 var(--font-display); letter-spacing: -0.02em; margin: var(--s-8) 0 var(--s-4); }
+.post h3 { font: 500 20px/1.3 var(--font-display); margin: var(--s-6) 0 var(--s-2); }
+.post p, .post li { font-size: 18px; line-height: 1.7; }
+.post p + p { margin-top: var(--s-4); }
+.post ol { list-style: decimal; } .post ul { list-style: disc; }
+.post ul, .post ol { padding-left: 1.2em; display: grid; gap: var(--s-2); margin: var(--s-4) 0; }
+.post .lead { font-size: 21px; line-height: 1.55; }
+.post .meta { font-size: 14px; color: var(--muted, #666662); }
+.post pre { white-space: pre-wrap; background: var(--p-surface); border-radius: 12px; padding: var(--s-5); font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: var(--s-5) 0; max-width: 68ch; }
+.post .note { border-top: 1px solid rgb(0 0 0 / .12); padding-top: var(--s-5); margin-top: var(--s-8); }
+.post .cta { margin-top: var(--s-7); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to write listing descriptions with ChatGPT or Claude", "description": "A four-part brief that gets specific listing descriptions from ChatGPT or Claude instead of “stunning” and “must-see,” with a prompt builder you can copy.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "en", "author": {"@type": "Person", "name": "T"}, "publisher": {"@type": "Organization", "name": "Steele Software"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use ChatGPT or Claude for listing descriptions?", "acceptedAnswer": {"@type": "Answer", "text": "Either works well. The brief you give it makes a much bigger difference than which tool you use, so pick the one you already pay for or like using."}}, {"@type": "Question", "name": "Can I paste the whole listing sheet into the prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it often helps, because the model writes from your facts instead of guessing. Leave out seller names, lockbox codes, showing instructions and anything else private."}}, {"@type": "Question", "name": "Why does AI keep using words like “stunning” and “nestled”?", "acceptedAnswer": {"@type": "Answer", "text": "It writes the most common phrasing it has seen, and those words appear in a huge number of listings. Ban them in the prompt and give it specific features to write about instead."}}, {"@type": "Question", "name": "Do I still need to edit what AI writes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Check every fact against the listing sheet and read it once for fair housing wording. You are responsible for anything that goes out under your name."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free audit</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<article class="post">
+<div class="wrap">
+<p class="meta"><a class="link" href="../real-estate.html">Real estate guides</a></p>
+<h1>How to write listing descriptions with ChatGPT or Claude</h1>
+<p class="meta">By T, Steele Software, Raleigh. Updated <time datetime="2026-11-21">November 21, 2026</time>.</p>
+<p class="lead">If AI listing copy keeps coming back “stunning” and “must-see,” the problem is usually the brief, not the tool. Give ChatGPT or Claude the same four things you would give a good copywriter: context, the ask, the format and an example.</p>
+<figure class="vid" data-video="">
+<button class="vid__frame" type="button" aria-label="Play video: Better listing descriptions with AI in 4 minutes"><span class="vid__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vid__soon">Video coming soon</span></button>
+<figcaption><span class="vid__title">Better listing descriptions with AI in 4 minutes</span><span>4 min</span></figcaption>
+</figure>
+<p>“Write a listing description for a 3-bed house” gives the model almost nothing to work with, so it fills the gaps with the most common phrases it has seen in listings. That is where the clichés come from. Specific facts in, specific copy out.</p>
+<h2>The four-part brief</h2>
+<ol>
+<li><strong>Context.</strong> The facts that matter: beds and baths, square footage, updates with years, the lot, what is nearby and how far.</li>
+<li><strong>Ask.</strong> What you want back: an MLS description, five social captions or a “Just Listed” email.</li>
+<li><strong>Format.</strong> Length, tone and rules. “About 120 words, plain English, no clichés, describe the property, not the buyer.”</li>
+<li><strong>Example.</strong> One of your best past descriptions, so it matches your voice instead of a generic one.</li>
+</ol>
+<h2>Build your brief</h2>
+<p>Fill in the details for a property you are listing. The prompt updates as you type. Copy it into ChatGPT or Claude, then paste one of your past descriptions where it says to.</p>
+<div class="lr fl" data-fill>
+<script type="application/json">{"fields": [{"id": "type", "label": "Property type, beds and baths", "placeholder": "Brick ranch, 3 bed, 2 bath"}, {"id": "sqft", "label": "Square feet", "placeholder": "1,850"}, {"id": "updates", "label": "Updates, with years", "placeholder": "New roof 2024, HVAC 2022, kitchen counters 2023"}, {"id": "features", "label": "Standout features", "placeholder": "Screened back porch, fenced quarter-acre lot, wood-burning fireplace, two-car garage with workbench", "long": true}, {"id": "nearby", "label": "Nearby places, with distances", "placeholder": "Greenway entrance 0.4 miles, grocery store 1 mile, I-440 2 miles"}, {"id": "tone", "label": "Tone and length", "placeholder": "Warm and plain, about 120 words"}], "template": "You are helping me write an MLS listing description.\n\nContext:\n- Property: {type}\n- Size: {sqft} square feet\n- Updates: {updates}\n- Standout features: {features}\n- Nearby: {nearby}\n\nAsk: Write the MLS listing description.\n\nFormat: {tone}. Lead with the strongest feature. Use only the facts above, and do not add any feature, number or place I did not give you. No “stunning,” “nestled,” “must-see” or “dream home.” Describe the property and its features only. Never describe or suggest a type of buyer, household or neighbor.\n\nExample of my style:\n[paste one of your own past descriptions here]"}</script>
+<p class="lr__hint">Fill in your details. The prompt updates as you type.</p>
+<form class="fl__fields" onsubmit="return false"></form>
+<p class="fl__out"></p>
+<div class="lr__foot"><button class="btn btn--primary btn--sm" type="button" data-fl-copy>Copy prompt</button></div>
+</div>
+<p>The line “use only the facts above” matters. Models are built to sound complete, and without it they will happily add a “chef’s kitchen” or a school you never mentioned.</p>
+<h2>Scan the draft</h2>
+<p>Here is the kind of description you get from a one-line prompt. Paste your own draft over it to check it. Yellow marks tired listing words that buyers skim past. Red marks phrases that describe the buyer instead of the home, which can raise fair housing problems. The <a class="link" href="fair-housing-ai-listing-copy.html">fair housing checklist for AI listing copy</a> explains why.</p>
+<div class="lr sc" data-scan>
+<script type="application/json">{"sample": "Welcome to your dream home! Nestled on a quiet cul-de-sac, this stunning 3-bedroom ranch boasts a meticulously updated kitchen and a backyard oasis. Perfect for families, with room to grow, and close enough to downtown to be ideal for young professionals too. Turnkey and move-in ready. This one is a must-see!", "clean": "Nothing flagged. Still check every fact against the listing sheet.", "rules": [{"match": ["stunning", "nestled", "must-see", "must see", "boasts", "boast", "dream home", "oasis", "meticulously", "turnkey", "turn-key"], "why": "A tired listing word. It shows up in so many listings that buyers skim past it. Replace it with the specific fact behind it.", "level": "tip"}, {"match": ["perfect for families", "perfect for a family", "ideal for young professionals", "great for empty nesters", "perfect for empty nesters"], "why": "Describes the buyer, not the property. Phrases about who a home suits can signal a preference under fair housing rules. Name the feature instead, like “three bedrooms” or “fenced yard.”", "level": "warn"}]}</script>
+<p class="lr__hint">Paste your text, or edit the example.</p>
+<textarea rows="5" aria-label="Text to check"></textarea>
+<p class="sc__out" aria-live="polite"></p>
+<ul class="sc__list"></ul>
+</div>
+<p>The scanner only knows a short list. It catches the obvious ones so your own read can focus on the rest.</p>
+<h2>Check before you post</h2>
+<ul>
+<li><strong>Every fact matches the listing sheet.</strong> AI can invent details, so check beds, baths, square footage, years and distances line by line.</li>
+<li><strong>It describes the home, not who should live there.</strong> If a sentence is about people, rewrite it around a feature.</li>
+<li><strong>It sounds like you.</strong> If not, paste a second example and ask for a rewrite in that voice.</li>
+</ul>
+<h2>Save it so you never start from scratch</h2>
+<p>Put the brief and two or three of your best descriptions into a ChatGPT project or a Claude project. Next time, you only paste the new property’s facts. Here is <a class="link" href="claude-projects-and-custom-gpts.html">how projects and custom GPTs work</a>.</p>
+<h2>Common questions</h2>
+<h3>Should I use ChatGPT or Claude for listing descriptions?</h3>
+<p>Either works well. The brief you give it makes a much bigger difference than which tool you use, so pick the one you already pay for or like using.</p>
+<h3>Can I paste the whole listing sheet into the prompt?</h3>
+<p>Yes, and it often helps, because the model writes from your facts instead of guessing. Leave out seller names, lockbox codes, showing instructions and anything else private.</p>
+<h3>Why does AI keep using words like “stunning” and “nestled”?</h3>
+<p>It writes the most common phrasing it has seen, and those words appear in a huge number of listings. Ban them in the prompt and give it specific features to write about instead.</p>
+<h3>Do I still need to edit what AI writes?</h3>
+<p>Yes. Check every fact against the listing sheet and read it once for fair housing wording. You are responsible for anything that goes out under your name.</p>
+<h2>Keep reading</h2>
+<ul>
+<li><a class="link" href="fair-housing-ai-listing-copy.html">Fair housing and AI listing copy: a checklist for agents</a></li>
+<li><a class="link" href="listing-to-social-posts-with-ai.html">Turn one listing into a week of social posts with AI</a></li>
+<li><a class="link" href="claude-projects-and-custom-gpts.html">Claude Projects and custom GPTs</a></li>
+</ul>
+<p class="note">Want this set up in your own accounts? The 30-minute AI Workflow Audit for agents is free, in person across the Triangle or on Zoom.</p>
+<p class="cta"><a class="btn btn--primary" href="../../index.html#book">Book a free audit</a></p>
+</div>
+</article>
+</main>
+<footer class="footer" style="padding: var(--s-6) 0; border-top: 1px solid rgb(0 0 0 / .12)">
+  <div class="wrap"><p class="t-small">&copy; 2026 Steele Software, Raleigh. Product names are trademarks of their owners.</p></div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/ui/prompt.js"></script>
+<script type="module" src="../assets/ui/learn.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>
