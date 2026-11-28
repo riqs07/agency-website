@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Training (pick your level) | Steele Software</title>
+<meta name="description" content="AI training in Raleigh at three levels, from brand new to having AI handle the busywork, starting with a free 30-minute session.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI training levels | Steele Software">
+<meta property="og:description" content="AI training at three levels, starting with a free 30-minute session.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/theme.css?v=7">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/widgets.css">
+<link rel="stylesheet" href="assets/fx/fx.css">
+<link rel="stylesheet" href="assets/ui/hero.css?v=9">
+<link rel="stylesheet" href="assets/ui/training.css?v=1">
+<link rel="stylesheet" href="assets/ui/training-v2.css?v=22">
+<meta name="robots" content="noindex">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
+  --p-inv-accent: #4a6cf7; --p-inv-accent-ink: #000000; --p-inv-action: #4a6cf7; --p-inv-action-ink: #000000;
+  --font-display: "Hedvig Letters Serif", Georgia, serif;
+  --font-text: "Hedvig Letters Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.025em;
+}
+</style>
+<!-- page CSS: the tool row in #pricing (a visual of real icons) -->
+<style>
+  .tool-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
+  .tool-row li { display: grid; justify-items: start; gap: var(--s-2); }
+  #resources .panel { --p-h: 240px; }
+  @media (max-width: 639px) { #resources .panel { --p-h: 112px; } #resources .card p { display: none; } #pricing .wrap > .grid { display: contents; } .tool-row { gap: var(--s-2); } .tool-row .ic-tile { --tile: 48px; } .tool-row .t-small { font-size: 13px; line-height: 1.3; } }
+</style>
+<!-- page CSS: the level steps, each one standing a little higher than the last -->
+<style>
+  /* sections here are short, so they take the height of what is in them, not a full screen each */
+  main#top > section.section { height: auto; min-height: 0; padding-block: clamp(56px, 7vw, 96px); }
+  main#top > section.section > .wrap { height: auto; }
+  /* this page ends on the dot field, so the footer holds only the links and takes their height */
+  footer.closing { height: auto; min-height: 0; padding-top: var(--s-8); }
+  footer.closing > .wrap { height: auto; display: block; }
+  main#top > section.tr-intro { padding-block: clamp(96px, 12vw, 160px) clamp(40px, 5vw, 64px); }
+  .tr-intro h1 { max-width: 14ch; margin-top: var(--s-4); }
+  .tr-intro .hero__lead { max-width: 46ch; margin: var(--s-5) 0 var(--s-6); }
+  /* how a session works: the three points beside a small mock window that acts them out */
+  /* who it is for: two cards leaning slightly toward each other; the good fit is the blue one */
+  @media (max-width: 899px) { .tr-cols { grid-template-columns: 1fr; } }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm dark-band, buttons block, mark arc, grounds none (kind other)
+     palette card-pastels, type hanken, radius soft
+     moments: photo-chapters in #process -->
+
+<header class="nav is-clear">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="training.html" aria-current="page">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#book">Book a free session</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section tr-intro tp-hero" data-surface data-detail="ripple" aria-labelledby="tr-h">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 id="tr-h">Where are you with AI today?</h1>
+      <p class="hero__lead">One-to-one training that starts from where you are, in person across the Triangle or on Zoom.</p>
+      <div class="tp-choices" role="group" aria-label="Pick where you are">
+          <button type="button" class="tp-choice lv-1" data-pick="l1" aria-pressed="false"><span class="lv-chip">Level 1</span><b>I’m new to it</b></button>
+          <button type="button" class="tp-choice lv-2" data-pick="l2" aria-pressed="false"><span class="lv-chip">Level 2</span><b>I use it most days</b></button>
+          <button type="button" class="tp-choice lv-3" data-pick="l3" aria-pressed="false"><span class="lv-chip">Level 3</span><b>I want it doing work for me</b></button>
+      </div>
+      <button type="button" class="tp-unsure" data-pick="start">Not sure? Start with a free session</button>
+    </div>
+  </section>
+
+  <section class="section tp-yours lv-start" id="levels" aria-label="Your level">
+    <div class="wrap">
+      <article class="tp-level lv-start" data-level="start" aria-labelledby="lv-start">
+        <div class="tp-panel" data-tint="start" data-seed="3"><canvas aria-hidden="true"></canvas><span class="lv-chip">Start</span><h2 id="lv-start">Find your starting point</h2></div>
+        <div class="tp-body">
+          <p class="tp-lead">A free 30-minute session shows where you are with AI today. Everything after starts from there.</p>
+          <ol class="tp-learn"><li>Where your time goes each week</li><li>A one-page plan to keep</li></ol>
+          
+          <div class="cl tr-chat" aria-hidden="true">
+            <div class="tr-chat__bar"><img src="assets/icons/claude.svg" alt="" width="18" height="18">An example session</div>
+            <div class="tr-chat__body">
+              <p class="cl__bubble">Here’s a normal week for me. Where could AI save me the most time?</p>
+              <p class="cl__serif">Three places stand out: answering the same customer questions, writing quotes, and your Friday invoicing. Let’s start with the questions.</p>
+              <img class="cl__spark" src="assets/icons/claude.svg" alt="" width="26" height="26">
+              <div class="tr-chat__coach"><span class="tr-chat__t">T</span><p>Pick the one that bugs you most. We’ll start there.</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="tp-level lv-1" data-level="l1" hidden aria-labelledby="lv-l1">
+        <div class="tp-panel" data-tint="l1" data-seed="8"><canvas aria-hidden="true"></canvas><span class="lv-chip">Level 1</span><h2 id="lv-l1">New to AI</h2></div>
+        <div class="tp-body">
+          <p class="tp-lead">For beginners and the AI-curious. You learn the basics on your own work.</p>
+          <ol class="tp-learn"><li>Write a clear request</li><li>Draft and edit with it</li><li>Check what comes back</li></ol>
+          <div class="tp-tools"><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/claude.svg" alt="" width="40" height="40"></span><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/openai.svg" alt="" width="40" height="40"></span><p>Claude or ChatGPT on its own</p></div>
+          <div class="cl tr-chat" aria-hidden="true">
+            <div class="tr-chat__bar"><img src="assets/icons/claude.svg" alt="" width="18" height="18">An example session</div>
+            <div class="tr-chat__body">
+              <p class="cl__bubble">Write a description of my service for my website. Plain and friendly, under 40 words.</p>
+              <p class="cl__serif">Mobile bike repair that comes to you. Tune-ups from $85, done at your home or office in about an hour.</p>
+              <img class="cl__spark" src="assets/icons/claude.svg" alt="" width="26" height="26">
+              <div class="tr-chat__coach"><span class="tr-chat__t">T</span><p>Your turn: ask it for two more versions, then pick one.</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="tp-level lv-2" data-level="l2" hidden aria-labelledby="lv-l2">
+        <div class="tp-panel" data-tint="l2" data-seed="13"><canvas aria-hidden="true"></canvas><span class="lv-chip">Level 2</span><h2 id="lv-l2">Already using AI</h2></div>
+        <div class="tp-body">
+          <p class="tp-lead">You use it most days but don't know everything it can do. You learn the features you are not using yet.</p>
+          <ol class="tp-learn"><li>Saved instructions and projects</li><li>Work from your inbox, calendar and files</li><li>Longer tasks with several steps</li></ol>
+          <div class="tp-tools"><span class="ic-tile ic-tile--56"><img class="ic ic-land" loading="lazy" decoding="async" src="assets/icons/gmail.svg" alt="" width="40" height="32"></span><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-calendar.svg" alt="" width="37" height="40"></span><span class="ic-tile ic-tile--56"><img class="ic" loading="lazy" decoding="async" src="assets/icons/google-drive.svg" alt="" width="40" height="37"></span><p>Connected to Gmail, Calendar and Drive</p></div>
+          <div class="cl tr-chat" aria-hidden="true">
+            <div class="tr-chat__bar"><img src="assets/icons/claude.svg" alt="" width="18" height="18">An example session</div>
+            <div class="tr-chat__body">
+              <p class="cl__bubble">Here are this week’s customer emails. Draft a short reply to each one, and flag any that need a phone call.</p>
+              <p class="cl__serif">Here are four drafts. Two are quick confirmations, one moves a tune-up to Friday, and one has a billing question you’ll want to call about.</p>
+              <img class="cl__spark" src="assets/icons/claude.svg" alt="" width="26" height="26">
+              <div class="tr-chat__coach"><span class="tr-chat__t">T</span><p>Your turn: ask it to make the Friday reply shorter.</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="tp-level lv-3" data-level="l3" hidden aria-labelledby="lv-l3">
+        <div class="tp-panel" data-tint="l3" data-seed="18"><canvas aria-hidden="true"></canvas><span class="lv-chip">Level 3</span><h2 id="lv-l3">Let AI do the busywork</h2></div>
+        <div class="tp-body">
+          <p class="tp-lead">You want AI to take jobs off your plate. You set up tasks that run on their own, and build a simple tool if you want one.</p>
+          <ol class="tp-learn"><li>Jobs that run every day on their own</li><li>A simple tool of your own</li></ol>
+          <div class="tp-tools"><span>Daily tasks</span><span>Hands-off jobs</span><span>Simple tools</span><p>Running on its own, or built by you</p></div>
+          <div class="cl tr-chat" aria-hidden="true">
+            <div class="tr-chat__bar"><img src="assets/icons/claude.svg" alt="" width="18" height="18">An example session</div>
+            <div class="tr-chat__body">
+              <p class="cl__bubble">Every Monday at 8, check my calendar and email me a list of customers who need a reminder.</p>
+              <p class="cl__serif">Set. Each Monday at 8 I’ll read the week’s bookings and send you the list, with a short reminder drafted for each one.</p>
+              <img class="cl__spark" src="assets/icons/claude.svg" alt="" width="26" height="26">
+              <div class="tr-chat__coach"><span class="tr-chat__t">T</span><p>Your turn: add a line so it skips anyone already confirmed.</p></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section tp-how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="tp-how__line">We work in your own account, on your own emails and documents. <span>I explain and you do the typing, so you can do it again without me.</span></h2>
+      <div class="tp-how__row"><a class="btn btn--primary" href="index.html#book">Book a free session</a><p>Not a fit if you want someone to set it all up and run it for you.</p></div>
+    </div>
+  </section>
+</main>
+
+<section class="hx-end" data-surface data-detail="ripple" aria-labelledby="end-h">
+  <canvas aria-hidden="true"></canvas>
+  <h2 id="end-h">Ready when<br><span>you are.</span></h2>
+  <div class="hx-end__row">
+    <p>Start with a free 30-minute session, in person across the Triangle or on Zoom. You’ll leave with one thing AI can take off your plate this week.</p>
+    <a class="hx-end__btn" href="index.html#book">Book a free session →</a>
+  </div>
+</section>
+
+<footer class="footer closing hx-footer" id="contact" aria-label="Site links">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+          <p class="footer__lede">AI training for Triangle small businesses</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Training</h3><ul><li><a href="#levels">Levels</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="index.html#questions">Common questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Resources</h3><ul><li><a href="blog/product-descriptions-with-chatgpt.html">Writing copy</a></li><li><a href="blog/checklist-before-ai-copy-goes-live.html">Checking AI copy</a></li><li><a href="blog/morning-brief-claude-gmail-calendar.html">Morning brief</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">About T</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Steele Software, Raleigh</span>
+        <div class="socials"></div>
+        <span class="t-small">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="index.html#book">Book a free session</a>
+</nav>
+
+<script type="module" src="assets/system.js?v=2"></script>
+<script type="module" src="assets/ui/widgets.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<!-- experimental scroll effects: smooth scrolling, the drawn curve, headline reveals, wind on photographs (assets/fx/fx.js says how to switch each off) -->
+<script src="assets/fx/lenis.min.js" defer></script>
+<script type="module" src="assets/fx/fx.js?v=3"></script>
+<script src="assets/ui/covers.js?v=2" defer></script>
+<script src="assets/ui/hero.js?v=5"></script>
+<script>
+// pick a level: the section below shows that level, and takes on its color
+(() => {
+  const yours = document.querySelector('.tp-yours');
+  const picks = [...document.querySelectorAll('[data-pick]')];
+  picks.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.pick;
+    picks.forEach((p) => p.hasAttribute('aria-pressed') && p.setAttribute('aria-pressed', String(p === b)));
+    yours.className = yours.className.replace(/\blv-\S+/, k === 'start' ? 'lv-start' : 'lv-' + k.slice(1));
+    document.querySelectorAll('.tp-level').forEach((l) => { const on = l.dataset.level === k; l.hidden = !on; l.classList.toggle('is-in', on); });
+    window.dispatchEvent(new Event('resize'));
+    yours.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+})();
+</script>
+</body>
+</html>

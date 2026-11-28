@@ -1,0 +1,67 @@
+/* Light-mode extras on top of the design system: a warmer second surface and more legible small text. */
+/* Second surface: a warmer off-white on alternate sections (class "alt" on the section), so sections read as separate. */
+:root { --p-bg-2: #f0ece2; --p-surface-2: #e2ddd0; }
+/* the colour is painted on a layer under the scroll line (which sits at z-index -1), so the line still shows across these sections */
+main > section.alt { --p-surface: var(--p-surface-2); --surface: var(--p-surface-2); --card: var(--p-surface-2); }
+main > section.alt::after { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--p-bg-2); pointer-events: none; }
+
+/* Light mode legibility: darker secondary text, slightly larger small text, and less faded small labels. */
+:root { --p-muted: #474744; }
+:root { --t-small: 15px; }
+html :is(.tr-step__n, .rs-type) { opacity: .85; text-transform: none; letter-spacing: 0; font-size: var(--t-small); }
+html .tr-notfit { opacity: .85; }
+
+/* Every main button on the site (the top bar, page intros, the band's form; not tool buttons like Copy): a frosted glass pill with a blue arrow circle.
+   On hover blue fills in from the left, the words turn white and the arrow tilts. */
+html .btn--primary:not([type="button"]) {
+  --arrow-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='%234264f0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  position: relative; isolation: isolate; border-radius: 999px; padding: 0 6px 0 20px; gap: 12px; overflow: hidden;
+  background: rgb(255 255 255 / .45); color: var(--p-ink);
+  backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .95), inset 0 0 0 1px rgb(255 255 255 / .7), 0 10px 26px -12px rgb(30 40 120 / .45);
+  transition: color .35s ease, box-shadow .3s ease, transform .3s cubic-bezier(.34, 1.4, .64, 1);
+}
+html .btn--primary:not([type="button"])::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--p-accent);
+  transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.19, 1, .22, 1);
+}
+html .btn--primary:not([type="button"])::after {
+  content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--p-accent) var(--arrow-w) center / 12px no-repeat;
+  transition: transform .35s cubic-bezier(.34, 1.4, .64, 1), background-color .25s ease;
+}
+html .btn--primary:not([type="button"]):hover { background: rgb(255 255 255 / .45); color: #fff; transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 12px 28px -10px rgb(66 100 240 / .75); }
+html .btn--primary:not([type="button"]):hover::before { transform: none; }
+html .btn--primary:not([type="button"]):hover::after { background: #fff var(--arrow-a) center / 12px no-repeat; transform: translateX(2px) rotate(-45deg); }
+.nav.is-open .nav__actions .btn--primary { justify-content: space-between; }
+html .btn--primary:not([type="button"]).btn--sm { padding-left: 16px; gap: 10px; }
+html .btn--primary:not([type="button"]).btn--sm::after { width: 26px; height: 26px; background-size: 10px; }
+html .btn--primary:not([type="button"]).btn--wide { justify-content: space-between; }
+
+/* The top bar as frosted glass: the page blurs through it, with a bright hairline along the bottom edge.
+   The glass is a layer behind the bar (not on the bar itself), so the phone menu inside it still opens full screen. */
+.nav:not(.is-open) { background: transparent; border-bottom-color: transparent; }
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgb(255 255 255 / .62), rgb(247 247 245 / .5));
+  backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / .75), 0 1px 0 rgb(20 30 90 / .07), 0 10px 30px -18px rgb(20 30 90 / .25);
+  transition: opacity .4s ease;
+}
+.nav.is-open::before { display: none; }
+/* over the home hero the bar starts fully clear and frosts once the page scrolls past it (hero.js toggles .is-clear) */
+.nav.is-clear:not(.is-open)::before { opacity: 0; }
+/* over a dark section the glass goes dark and the words turn white (system.js toggles .is-dark) */
+.nav { transition: color .35s ease; }
+.nav::before { transition: opacity .4s ease, background .4s ease, box-shadow .4s ease; }
+.nav.is-dark:not(.is-open) { color: #f4f4f1; --ink: #f4f4f1; --accent: #8ea2ff; }
+.nav.is-dark:not(.is-open)::before {
+  background: linear-gradient(rgb(28 28 32 / .6), rgb(12 12 14 / .5));
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / .12), 0 1px 0 rgb(0 0 0 / .4), 0 10px 30px -18px rgb(0 0 0 / .6);
+}
+.nav.is-dark:not(.is-open) .nav__actions .btn--primary:not(:hover) { background: rgb(255 255 255 / .14); color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), inset 0 0 0 1px rgb(255 255 255 / .18), 0 10px 26px -12px rgb(0 0 0 / .6); }
+/* tool buttons (Copy prompt and the like) keep their solid blue, rounded to match */
+html .btn--primary[type="button"] { border-radius: 999px; }

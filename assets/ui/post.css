@@ -1,0 +1,66 @@
+/* Guide pages (blog/): the title and byline on the guide's own liquid (the same tint and patch as its card on
+   Resources), filling the width up top, then a centered reading column with serif headings, a card to book a session at the end and more guides as cards.
+   tools/build-indexes.py fills the cover and the "Keep reading" cards; covers.js paints them. */
+.post { padding: clamp(32px, 4vw, 56px) 0 clamp(72px, 9vw, 128px); }
+.post > .wrap { max-width: calc(720px + 2 * var(--gut, 24px)); }
+.post > .wrap > * { max-width: none; }
+
+/* the top: the guide's liquid fills the width behind the way back, the title, who wrote it and what's inside */
+.gp-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(50svh, 520px);
+  padding: calc(var(--nav, 72px) + 36px) 0 clamp(32px, 4vw, 52px); background: radial-gradient(90% 90% at 70% 30%, #fff, #d6ddfb); }
+main#top > section.gp-hero { height: auto; }
+/* the liquid sits behind the whole section, so the text column inside must not be its positioning box */
+main > section.gp-hero > .wrap { position: static; width: min(100% - 2 * var(--gut, 24px), 960px); height: auto; }
+.gp-hero__bg { position: absolute; inset: 0; z-index: -1; }
+.gp-hero__bg > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gp-hero::after { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 40%; background: linear-gradient(transparent, rgb(255 255 255 / .35)); pointer-events: none; }
+.gp-crumb { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; font-size: 14px; color: var(--p-ink); text-decoration: none;
+  background: rgb(255 255 255 / .6); backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8); transition: color .2s, background .2s; }
+.gp-crumb:hover { color: var(--p-accent); background: #fff; }
+.gp-hero h1 { max-width: 18ch; margin: 18px 0 20px; font: var(--display-weight, 400) clamp(40px, 5.6vw, 84px)/.98 var(--font-display); letter-spacing: -.04em; color: rgb(10 14 30 / .92); text-wrap: balance; }
+.gp-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 15px; color: rgb(10 14 30 / .7); }
+.gp-by b { display: grid; place-items: center; width: 36px; height: 36px; font: 400 17px/1 var(--font-display); color: #fff; background: var(--p-accent); border-radius: 50%; }
+.gp-by span + span::before { content: "·"; margin-right: 14px; color: rgb(10 14 30 / .3); }
+.gp-hero__chips { position: static; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.gp-hero__chips .bc__i--video { color: var(--p-accent); }
+/* the reading */
+.post .lead { font: var(--display-weight, 400) clamp(22px, 2vw, 27px)/1.4 var(--font-display); letter-spacing: -.015em; color: var(--p-ink); }
+.post h2 { margin: clamp(48px, 6vw, 72px) 0 18px; font: var(--display-weight, 400) clamp(28px, 2.8vw, 38px)/1.12 var(--font-display); letter-spacing: -.028em; }
+.post h3 { margin: 32px 0 8px; font: var(--display-weight, 400) clamp(20px, 1.7vw, 23px)/1.3 var(--font-display); letter-spacing: -.01em; }
+.post p, .post li { font-size: 18px; line-height: 1.7; }
+.post p + p { margin-top: 18px; }
+.post ol { list-style: decimal; } .post ul { list-style: disc; }
+.post ul, .post ol { display: grid; gap: 10px; margin: 18px 0; padding-left: 1.2em; }
+.post li::marker { color: var(--p-accent); }
+.post .meta { font-size: 15px; color: var(--p-muted); }
+.post pre { margin: 24px 0; padding: 22px 24px; white-space: pre-wrap; font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .07), 0 14px 30px -24px rgb(10 26 92 / .35); }
+.post .vid { max-width: none; margin: 32px 0; }
+.post .vid__frame { border-radius: 22px; }
+
+/* the end: book a session, then more guides */
+.gp-cta { display: grid; gap: 14px; margin-top: clamp(56px, 7vw, 88px); padding: clamp(24px, 3vw, 36px); border-radius: 26px;
+  background: linear-gradient(160deg, #fff -10%, #dfe4fb 120%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), 0 24px 50px -34px rgb(10 26 92 / .45); }
+.gp-cta p { margin: 0; font: var(--display-weight, 400) clamp(22px, 2vw, 27px)/1.3 var(--font-display); letter-spacing: -.015em; }
+.gp-cta__row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.gp-cta__row b { display: grid; place-items: center; width: 44px; height: 44px; font: 400 20px/1 var(--font-display); color: #fff; background: var(--p-accent); border-radius: 50%; }
+.gp-more { width: min(1080px, calc(100vw - 2 * var(--gut, 24px))); margin: clamp(64px, 8vw, 104px) 0 0 50%; transform: translateX(-50%); }
+.gp-more h2 { margin-top: 0; }
+.gp-more__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); margin-top: 24px; }
+@media (max-width: 899px) { .gp-more__grid { grid-template-columns: 1fr; } main#top > section.gp-hero { min-height: 0; } }
+
+/* the site footer, at the height of its links */
+footer.closing { height: auto; min-height: 0; padding-block: var(--s-8) var(--s-6); border-top: 1px solid rgb(0 0 0 / .08); }
+footer.closing > .wrap { height: auto; display: block; }
+
+/* the video slot until a video is in: a soft blue panel instead of the old dot pattern */
+.post .vid__frame { background: radial-gradient(90% 90% at 70% 30%, #fff, #d6ddfb); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05), 0 24px 50px -36px rgb(10 26 92 / .45); }
+.post .vid:not(.is-ready) .vid__frame::before { content: none; }
+.post .vid:not(.is-ready) .vid__play { color: var(--p-ink); background: rgb(255 255 255 / .75); box-shadow: inset 0 0 0 1px #fff, 0 14px 30px -14px rgb(10 26 92 / .4); }
+
+@media (max-width: 639px) {
+  .gp-by { column-gap: 10px; }
+  .gp-by span + span::before { content: none; }
+  .gp-by span + span { flex-basis: 100%; padding-left: 46px; margin-top: -6px; }
+}

@@ -1,0 +1,47 @@
+/* Starter card: one plain question at a time, then a short suggestion (guides to read, or a level to start at).
+   starter.js runs it; the questions and results live in the JSON inside the card. */
+.st-card { position: relative; display: grid; gap: 16px; padding: clamp(22px, 2.2vw, 28px); border-radius: 20px; color: var(--p-ink);
+  background: linear-gradient(#fff, #fbfbf9); border: 1px solid rgb(0 0 0 / .09);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgb(0 0 0 / .04), 0 18px 40px -22px rgb(10 26 92 / .24); }
+
+.st-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.st-card__h { margin: 0; font-size: 15px; font-weight: 500; color: var(--p-muted); }
+.st-card__step { font-size: 13px; color: var(--p-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-card__q { margin: 0; font: 500 clamp(21px, 1.8vw, 24px)/1.25 var(--font-display); letter-spacing: -.02em; }
+
+/* the choices: full-width rows; picking one moves on */
+.st-card__opts { display: grid; gap: 6px; }
+.st-card__opts button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 13px 16px; font: inherit; font-size: 16px; text-align: left; color: inherit; cursor: pointer;
+  background: none; border: 1px solid color-mix(in srgb, currentColor 13%, transparent); border-radius: 12px; transition: border-color .2s, background .2s, color .2s; }
+.st-card__opts button::after { content: "→"; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+.st-card__opts button:hover { border-color: var(--p-accent); color: var(--p-accent); background: color-mix(in srgb, var(--p-accent) 5%, transparent); }
+.st-card__opts button:hover::after { opacity: 1; transform: none; }
+.st-card__opts button[aria-pressed="true"] { border-color: var(--p-accent); background: color-mix(in srgb, var(--p-accent) 8%, transparent); }
+.st-card__opts button:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.st-card__back { justify-self: start; font: inherit; font-size: 14px; color: var(--p-muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.st-card__back:hover { color: var(--p-ink); }
+
+/* the suggestion */
+.st-card__label { margin: 0; font-size: 14px; font-weight: 500; color: var(--p-accent); }
+.st-card__title { margin: -8px 0 0; font: 500 clamp(21px, 1.8vw, 24px)/1.25 var(--font-display); letter-spacing: -.02em; }
+.st-card__text { margin: -4px 0 0; font-size: 15px; line-height: 1.5; color: var(--p-muted); }
+.st-card__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.st-card__list li { border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.st-card__list li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.st-card__list :is(a, span) { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 15px; font-weight: 500; line-height: 1.35; color: inherit; text-decoration: none; }
+.st-card__list a span { flex: 1; padding: 0; }
+.st-card__list a small { flex: none; font-size: 12px; font-weight: 500; color: var(--p-muted); }
+.st-card__list a::after { content: "→"; flex: none; transition: transform .2s; }
+.st-card__list a:hover { color: var(--p-accent); }
+.st-card__list a:hover::after { transform: translateX(3px); }
+.st-card__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.st-card__row button { font: inherit; font-size: 14px; color: var(--p-muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* each step slides in */
+.st-card__body { display: grid; gap: 16px; }
+@media (prefers-reduced-motion: no-preference) { .st-card__body { animation: st-in .4s cubic-bezier(.19, .84, .22, 1); } }
+@keyframes st-in { from { opacity: 0; transform: translateX(10px); } }
+
+/* header with the card on its right (Resources and Training) */
+.st-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: clamp(32px, 5vw, 80px); align-items: start; }
+@media (max-width: 899px) { .st-head { grid-template-columns: 1fr; } }

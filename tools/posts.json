@@ -1,0 +1,260 @@
+{
+  "resources": [
+    {
+      "heading": "Everyday tasks",
+      "id": "tasks",
+      "posts": [
+        "product-descriptions-with-chatgpt",
+        "morning-brief-claude-gmail-calendar"
+      ]
+    },
+    {
+      "heading": "Getting good answers",
+      "id": "prompting",
+      "posts": [
+        "how-to-write-better-prompts",
+        "claude-projects-and-custom-gpts",
+        "checklist-before-ai-copy-goes-live",
+        "what-is-prompt-engineering",
+        "what-is-context-engineering"
+      ]
+    },
+    {
+      "heading": "Choosing tools and staying safe",
+      "id": "tools",
+      "posts": [
+        "chatgpt-vs-claude-vs-gemini",
+        "free-vs-paid-ai-plans",
+        "what-not-to-paste-into-ai"
+      ]
+    },
+    {
+      "heading": "How AI works",
+      "id": "basics",
+      "posts": [
+        "what-is-an-llm",
+        "why-ai-makes-things-up",
+        "tokens-and-context-windows",
+        "what-is-rag",
+        "what-is-mcp",
+        "what-is-an-ai-agent",
+        "what-is-an-api"
+      ]
+    },
+    {
+      "heading": "For real estate agents",
+      "id": "real-estate",
+      "posts": [
+        "listing-descriptions-with-ai",
+        "real-estate-follow-up-emails-with-ai",
+        "fair-housing-ai-listing-copy"
+      ],
+      "more": {
+        "href": "real-estate.html",
+        "label": "All guides for agents"
+      }
+    }
+  ],
+  "real-estate": [
+    {
+      "heading": "Listings and marketing",
+      "id": "listings",
+      "posts": [
+        "listing-descriptions-with-ai",
+        "listing-to-social-posts-with-ai",
+        "fair-housing-ai-listing-copy",
+        "virtual-staging-and-ai-photo-disclosure"
+      ]
+    },
+    {
+      "heading": "Clients and your day",
+      "id": "clients",
+      "posts": [
+        "real-estate-follow-up-emails-with-ai",
+        "explain-a-cma-with-ai",
+        "daily-ai-routine-for-agents"
+      ]
+    },
+    {
+      "heading": "The basics behind it",
+      "id": "basics",
+      "posts": [
+        "what-is-an-llm",
+        "why-ai-makes-things-up",
+        "claude-projects-and-custom-gpts",
+        "what-not-to-paste-into-ai",
+        "chatgpt-vs-claude-vs-gemini"
+      ]
+    }
+  ],
+  "posts": {
+    "what-is-an-llm": {
+      "title": "How does ChatGPT actually work?",
+      "card": "What an LLM is, and how ChatGPT and Claude write one word at a time, with a demo you can try.",
+      "video": true,
+      "cover": "One word at a time",
+      "hook": "One word at a time"
+    },
+    "why-ai-makes-things-up": {
+      "title": "Why does AI make things up?",
+      "card": "Where AI gets facts wrong, a quick quiz, and five habits that cut it down.",
+      "video": true,
+      "cover": "Made up",
+      "hook": "Five habits"
+    },
+    "tokens-and-context-windows": {
+      "title": "Why do long chats go off track?",
+      "card": "Tokens and context windows, and how to keep AI focused.",
+      "video": true,
+      "cover": "Long chats",
+      "hook": "Stay on track"
+    },
+    "what-is-an-ai-agent": {
+      "title": "What is an AI agent?",
+      "card": "AI that takes a few steps on its own toward a goal, and how to use it safely.",
+      "video": false,
+      "cover": "Agents",
+      "hook": "On its own"
+    },
+    "what-is-rag": {
+      "title": "How can AI answer from my own documents?",
+      "card": "What RAG is, and how AI looks things up in your files instead of guessing.",
+      "video": false,
+      "cover": "Your documents",
+      "hook": "From your files"
+    },
+    "what-is-an-api": {
+      "title": "How do apps talk to each other?",
+      "card": "What an API is: one piece of software asking another to do a job, and where AI fits in.",
+      "video": false,
+      "cover": "APIs",
+      "hook": "App to app"
+    },
+    "what-is-mcp": {
+      "title": "How does AI connect to my email and calendar?",
+      "card": "MCP, the standard that links Claude and ChatGPT to your email, calendar and files.",
+      "video": false,
+      "cover": "Connected",
+      "hook": "Plugged in"
+    },
+    "how-to-write-better-prompts": {
+      "title": "How to write better prompts",
+      "card": "Five things to put in every prompt, with a before and after.",
+      "video": false,
+      "cover": "Better prompts",
+      "hook": "Five things"
+    },
+    "claude-projects-and-custom-gpts": {
+      "title": "Claude Projects and custom GPTs",
+      "card": "Set AI up once with your instructions and files, then reuse it every day.",
+      "video": true,
+      "cover": "Set it up once",
+      "hook": "Set it up once"
+    },
+    "what-is-prompt-engineering": {
+      "title": "What is prompt engineering?",
+      "card": "Writing and testing instructions until the AI gets it right every time.",
+      "video": false,
+      "cover": "Prompt engineering",
+      "hook": "Right every time"
+    },
+    "what-is-context-engineering": {
+      "title": "What is context engineering?",
+      "card": "Choosing what the AI knows when you ask, and how to do it without code.",
+      "video": false,
+      "cover": "Context",
+      "hook": "What it knows"
+    },
+    "checklist-before-ai-copy-goes-live": {
+      "title": "Check AI copy before it goes live",
+      "card": "Eight checks to run on every AI draft before it goes live.",
+      "video": false,
+      "cover": "Eight checks",
+      "hook": "Eight checks"
+    },
+    "chatgpt-vs-claude-vs-gemini": {
+      "title": "ChatGPT vs. Claude vs. Gemini",
+      "card": "Which one to start with, based on the tools you already use.",
+      "video": true,
+      "cover": "Which one?",
+      "hook": "Pick one"
+    },
+    "free-vs-paid-ai-plans": {
+      "title": "Free vs. paid AI plans",
+      "card": "When free is enough, and when one paid plan pays for itself.",
+      "video": true,
+      "cover": "Free or paid?",
+      "hook": "Free or paid?"
+    },
+    "what-not-to-paste-into-ai": {
+      "title": "What should you never paste into AI?",
+      "card": "What to keep out of a chat, and how to strip out private details.",
+      "video": true,
+      "cover": "Keep it out",
+      "hook": "Keep it out"
+    },
+    "product-descriptions-with-chatgpt": {
+      "title": "Write product and service descriptions with ChatGPT",
+      "card": "A four-part brief that gets specific copy instead of “stunning” and “must-see.”",
+      "video": false,
+      "cover": "Product copy",
+      "hook": "A four-part brief"
+    },
+    "morning-brief-claude-gmail-calendar": {
+      "title": "Set up a morning brief from Gmail and Calendar",
+      "card": "One saved prompt that turns your inbox and calendar into a five-line plan.",
+      "video": false,
+      "cover": "Morning brief",
+      "hook": "One saved prompt"
+    },
+    "listing-descriptions-with-ai": {
+      "title": "Write listing descriptions with ChatGPT or Claude",
+      "card": "A property brief that gets specific, on-brand copy, with a cliché checker.",
+      "video": true,
+      "cover": "Listings",
+      "hook": "Cliché checker"
+    },
+    "fair-housing-ai-listing-copy": {
+      "title": "Fair housing and AI listing copy",
+      "card": "A checklist and a phrase checker for every AI-written listing.",
+      "video": false,
+      "cover": "Fair housing",
+      "hook": "Phrase checker"
+    },
+    "virtual-staging-and-ai-photo-disclosure": {
+      "title": "Virtual staging and AI photo edits",
+      "card": "Which edits are fine with a label, and which misrepresent the home.",
+      "video": false,
+      "cover": "Virtual staging",
+      "hook": "Fine or not?"
+    },
+    "real-estate-follow-up-emails-with-ai": {
+      "title": "Follow-up emails that don’t sound like AI",
+      "card": "Short, personal follow-ups after showings and open houses.",
+      "video": true,
+      "cover": "Follow-ups",
+      "hook": "Sounds like you"
+    },
+    "listing-to-social-posts-with-ai": {
+      "title": "Turn one listing into a week of posts",
+      "card": "Seven days of captions and a video script from one listing.",
+      "video": true,
+      "cover": "A week of posts",
+      "hook": "Seven days"
+    },
+    "explain-a-cma-with-ai": {
+      "title": "Explain a CMA to sellers in plain English",
+      "card": "Turn your comps and adjustments into a summary sellers understand.",
+      "video": false,
+      "cover": "Plain-English CMA",
+      "hook": "Plain English"
+    },
+    "daily-ai-routine-for-agents": {
+      "title": "A daily AI routine for agents",
+      "card": "Where AI fits in an agent’s day, from morning brief to end-of-day notes.",
+      "video": true,
+      "cover": "An agent's day",
+      "hook": "An agent's day"
+    }
+  }
+}

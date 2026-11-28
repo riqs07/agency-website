@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why does AI make things up? AI hallucinations explained | Steele Software</title>
+<meta name="description" content="AI tools like ChatGPT and Claude sometimes state wrong facts with full confidence. Why it happens, what it makes up most often, and five habits that cut it down.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why does AI make things up? AI hallucinations explained">
+<meta property="og:description" content="AI tools like ChatGPT and Claude sometimes state wrong facts with full confidence. Why it happens, what it makes up most often, and five habits that cut it down.">
+<meta property="og:image" content="../share.jpg">
+<meta property="article:published_time" content="2026-11-21">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[your domain]/blog/why-ai-makes-things-up.html"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/theme.css?v=7">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/ui/prompt.css">
+<link rel="stylesheet" href="../assets/ui/learn.css">
+<link rel="stylesheet" href="../assets/ui/blog.css?v=4">
+<link rel="stylesheet" href="../assets/ui/post.css?v=7">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --font-display: "Hedvig Letters Serif", Georgia, serif;
+  --font-text: "Hedvig Letters Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.025em;
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why does AI make things up? AI hallucinations explained", "description": "AI tools like ChatGPT and Claude sometimes state wrong facts with full confidence. Why it happens, what it makes up most often, and five habits that cut it down.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "en", "author": {"@type": "Person", "name": "T"}, "publisher": {"@type": "Organization", "name": "Steele Software"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a hallucination a bug that will get fixed?", "acceptedAnswer": {"@type": "Answer", "text": "It is getting much better. Newer models make things up far less, especially with web search turned on. But it comes from how the models work, so it will not reach zero soon. Plan to check."}}, {"@type": "Question", "name": "Does a paid plan stop it?", "acceptedAnswer": {"@type": "Answer", "text": "Paid plans give you stronger models and better search, which helps. They do not remove the need to check facts."}}, {"@type": "Question", "name": "Can I ask the AI to check its own answer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it helps, especially in a fresh chat. It catches some mistakes, not all. For anything public or legal, a person checks the facts."}}, {"@type": "Question", "name": "Who is responsible if AI gets something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "You are. If it goes out under your business name, it is your claim. That is why we use a short checklist before AI copy goes live."}}]}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free session</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+<section class="gp-hero">
+<div class="wrap">
+<header class="gp-head">
+<a class="gp-crumb" href="../resources.html">← Free guides</a>
+<h1>Why does AI make things up?</h1>
+<div class="gp-by"><b aria-hidden="true">T</b><span>By T, Steele Software, Raleigh</span><span>Updated <time datetime="2026-11-21">November 21, 2026</time></span></div>
+</header>
+<!-- cover:start --><div class="gp-hero__bg" data-tint="basics" data-seed="6"><canvas aria-hidden="true"></canvas></div><div class="gp-hero__chips"><span class="bc__i bc__i--video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>Video</span><span class="bc__i bc__i--checkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Quiz</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>4 min read</span></div><!-- cover:end -->
+</div>
+</section>
+<article class="post">
+<div class="wrap">
+<p class="lead">AI makes things up because it is built to write text that sounds right, not to look up facts. When it does not know the answer, the most natural-sounding answer can still be wrong. This is called a hallucination.</p>
+<figure class="vid" data-video="">
+<button class="vid__frame" type="button" aria-label="Play video: Why AI makes things up, and how to catch it"><span class="vid__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vid__soon">Video coming soon</span></button>
+<figcaption><span class="vid__title">Why AI makes things up, and how to catch it</span><span>4 min</span></figcaption>
+</figure>
+<p>It is the most important thing to understand before you use AI for anything a customer will see. The good news: once you know where it happens, it is easy to catch, and a few habits cut it down a lot.</p>
+<h2>Why it happens</h2>
+<p>ChatGPT, Claude and Gemini all run on a <a class="link" href="what-is-an-llm.html">large language model</a>. It writes by guessing the next word, one at a time, based on patterns from its training. It does not have a list of true facts it checks against.</p>
+<p>Most of the time, the likely answer and the true answer are the same. They come apart when:</p>
+<ul>
+<li><strong>It does not know.</strong> The topic was rare in its training, or it is about your business, which it has never seen.</li>
+<li><strong>It is after its training date.</strong> Without a web search, it has no idea what changed recently.</li>
+<li><strong>You asked for something specific.</strong> A number, a date, a quote, a link. There is one right answer and many that look similar.</li>
+<li><strong>It wants to be helpful.</strong> Models are trained to answer. Without being told otherwise, a confident guess often beats “I don’t know.”</li>
+</ul>
+<p>The made-up part looks exactly like the true part. Same tone, same confidence, same formatting. That is what makes it risky.</p>
+<h2>What it makes up most often</h2>
+<ul>
+<li>Statistics and percentages, often with a real-sounding source attached.</li>
+<li>Quotes, especially ones credited to well-known people.</li>
+<li>Links, book titles, articles and studies.</li>
+<li>Prices, hours, policies and rules, including legal and tax details.</li>
+<li>Facts about your business, your products or your customers.</li>
+</ul>
+<p>In 2023, lawyers in New York were fined after filing a brief that cited court cases ChatGPT had invented. The cases had names, dates and quotes. None of them existed.</p>
+<h2>Try it: what would you check?</h2>
+<p>Here is a blog intro an AI might write for a local cleaning company. Mark each line as fine to use, or something to check first.</p>
+<div class="lr ck" data-checkit>
+<script type="application/json">{"labels": ["Fine", "Check it"], "lines": [["Online reviews are one of the first things people look at when choosing a cleaning company.", false, "General and widely true. Fine to use as written."], ["According to a 2022 Harvard study, 93% of homeowners hire the company with the most five-star reviews.", true, "A specific number with a named source. It may be real, close or invented. Find the study before you use it."], ["Google ranks local businesses with more than 50 reviews at the top of Maps results.", true, "Sounds like a rule, but Google does not publish one like this. AI often turns loose patterns into firm rules."], ["The best time to ask is right after you finish a job the customer is happy with.", false, "Common-sense advice, not a fact claim. Fine to use if it matches how you work."], ["You can read Google’s full guide at google.com/business/review-tips.", true, "Links are often invented. Click it. If it does not open the page it describes, take it out."]], "summary": "You got {right} of {total}. Three of these lines need checking, and they all sound just as sure as the two that don’t."}</script>
+<p class="lr__hint">Mark each line, then show the answers.</p>
+<ol class="ck__list"></ol>
+<p class="ck__score" aria-live="polite" hidden></p>
+<div class="lr__foot"><button class="btn btn--secondary btn--sm" type="button" data-ck-show>Show answers</button></div>
+</div>
+<p>The pattern: general advice and wording are usually fine. Anything specific enough to be wrong (a number, a name, a source, a rule, a link) gets checked before it goes out.</p>
+<h2>How to cut it down</h2>
+<h3>1. Give it the facts</h3>
+<p>Paste in your price list, your policy or the article you want summarized. A model writing from a document in front of it is far more accurate than one writing from memory. This is the core idea of <a class="link" href="what-is-context-engineering.html">context engineering</a>.</p>
+<h3>2. Tell it “I don’t know” is allowed</h3>
+<p>Say it plainly. Models follow this instruction well, and it removes the pressure to guess.</p>
+<h3>3. Ask where each fact came from</h3>
+<p>Ask it to quote the line from your document, or to show the link it used. If it cannot point to a source, treat the fact as a guess.</p>
+<h3>4. Turn on search for anything recent, and click the links</h3>
+<p>Web search helps a lot, but models can still misread a page. Open the source for anything that matters.</p>
+<h3>5. Ask it to flag its own guesses</h3>
+<p>It will not catch everything, but asking for a list of claims to verify gives you a short checklist instead of rereading everything.</p>
+<p>Here is a prompt that puts these together:</p>
+<pre>Use only the information below to answer. If the answer is not in it, say “I don’t know” instead of guessing.
+
+After your answer, list every number, name, date or rule you used, and the line it came from.
+
+[paste your information here]</pre>
+<h2>Common questions</h2>
+<h3>Is a hallucination a bug that will get fixed?</h3>
+<p>It is getting much better. Newer models make things up far less, especially with web search turned on. But it comes from how the models work, so it will not reach zero soon. Plan to check.</p>
+<h3>Does a paid plan stop it?</h3>
+<p>Paid plans give you stronger models and better search, which helps. They do not remove the need to check facts.</p>
+<h3>Can I ask the AI to check its own answer?</h3>
+<p>Yes, and it helps, especially in a fresh chat. It catches some mistakes, not all. For anything public or legal, a person checks the facts.</p>
+<h3>Who is responsible if AI gets something wrong?</h3>
+<p>You are. If it goes out under your business name, it is your claim. That is why we use a <a class="link" href="checklist-before-ai-copy-goes-live.html">short checklist before AI copy goes live</a>.</p>
+<aside class="gp-cta" aria-label="Book a free session">
+<p>Want help putting this to work in your business? The 30-minute session is free, in person across the Triangle or on Zoom.</p>
+<div class="gp-cta__row"><b aria-hidden="true">T</b><a class="btn btn--primary" href="../index.html#book">Book a free session</a></div>
+</aside>
+<section class="gp-more" data-slugs="what-is-an-llm checklist-before-ai-copy-goes-live what-is-context-engineering" aria-labelledby="more-h">
+<h2 id="more-h">Keep reading</h2>
+<div class="gp-more__grid">
+<!-- more:start -->
+        <a class="bc" href="what-is-an-llm.html" data-topic="basics" data-slug="what-is-an-llm">
+          <span class="bc__cover" data-tint="basics" data-seed="4"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--nextword"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l6 15 2-6.5L19.5 10.5z"/></svg>Try the demo</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>4 min read</span></span><span class="bc__word" aria-hidden="true">One word at a time</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">How does ChatGPT actually work?</span>
+          <span class="bc__d">What an LLM is, and how ChatGPT and Claude write one word at a time, with a demo you can try.</span>
+        </a>
+        <a class="bc" href="checklist-before-ai-copy-goes-live.html" data-topic="prompting" data-slug="checklist-before-ai-copy-goes-live">
+          <span class="bc__cover" data-tint="prompting" data-seed="37"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>2 min read</span></span><span class="bc__word" aria-hidden="true">Eight checks</span></span>
+          <span class="bc__t">Check AI copy before it goes live</span>
+          <span class="bc__d">Eight checks to run on every AI draft before it goes live.</span>
+        </a>
+        <a class="bc" href="what-is-context-engineering.html" data-topic="prompting" data-slug="what-is-context-engineering">
+          <span class="bc__cover" data-tint="prompting" data-seed="34"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>2 min read</span></span><span class="bc__word" aria-hidden="true">What it knows</span></span>
+          <span class="bc__t">What is context engineering?</span>
+          <span class="bc__d">Choosing what the AI knows when you ask, and how to do it without code.</span>
+        </a>
+<!-- more:end -->
+</div>
+</section>
+</div>
+</article>
+</main>
+<footer class="footer closing hx-footer" id="contact" aria-label="Site links">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+          <p class="footer__lede">AI training for Triangle small businesses</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Training</h3><ul><li><a href="../training.html#levels">Levels</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="../index.html#questions">Common questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Resources</h3><ul><li><a href="../resources.html#basics">How AI works</a></li><li><a href="../resources.html#prompting">Getting good answers</a></li><li><a href="../resources.html#tools">Choosing tools</a></li><li><a href="../real-estate.html">For real estate agents</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="../about.html">About T</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Steele Software, Raleigh</span>
+        <div class="socials"></div>
+        <span class="t-small">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="../index.html#book">Book a free session</a>
+</nav>
+<script type="module" src="../assets/system.js?v=2"></script>
+<script type="module" src="../assets/ui/prompt.js"></script>
+<script type="module" src="../assets/ui/learn.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script src="../assets/ui/covers.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI guides for real estate agents | Steele Software</title>
+<meta name="description" content="Free AI guides for real estate agents: listing descriptions, fair housing checks, follow-up emails, social posts and CMA summaries with ChatGPT and Claude.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI guides for real estate agents | Steele Software">
+<meta property="og:description" content="Free AI guides for real estate agents: listing descriptions, fair housing checks, follow-up emails, social posts and CMA summaries with ChatGPT and Claude.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/theme.css?v=7">
+<link rel="stylesheet" href="assets/ui/hero.css?v=9">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/learn.css">
+<link rel="stylesheet" href="assets/ui/blog.css?v=3">
+<link rel="stylesheet" href="assets/fx/fx.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #4264f0; --p-accent-ink: #ffffff; --p-action: #4264f0; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
+  --p-inv-accent: #4a6cf7; --p-inv-accent-ink: #000000; --p-inv-action: #4a6cf7; --p-inv-action-ink: #000000;
+  --font-display: "Hedvig Letters Serif", Georgia, serif;
+  --font-text: "Hedvig Letters Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.025em;
+}
+</style>
+<!-- page CSS: the tool row in #pricing (a visual of real icons) -->
+<style>
+  .tool-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); }
+  .tool-row li { display: grid; justify-items: start; gap: var(--s-2); }
+  #resources .panel { --p-h: 240px; }
+  .guides-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; }
+  .guides .card { text-decoration: none; transition: border-color .15s, transform .2s; }
+  .guides .card:hover { border-color: var(--p-accent); transform: translateY(-2px); }
+  .guides .card:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+  .guides .has-video { margin-bottom: var(--s-3); }
+  .guides { row-gap: var(--s-4) !important; }
+  @media (max-width: 639px) { #resources .guides .card p { display: block; } }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 639px) { #resources .panel { --p-h: 112px; } #resources .card p { display: none; } #pricing .wrap > .grid { display: contents; } .tool-row { gap: var(--s-2); } .tool-row .ic-tile { --tile: 48px; } .tool-row .t-small { font-size: 13px; line-height: 1.3; } }
+</style>
+<!-- page CSS: the level steps, each one standing a little higher than the last -->
+<style>
+  /* sections here are short, so they take the height of what is in them, not a full screen each */
+  main#top > section.section { height: auto; min-height: 0; padding-block: clamp(56px, 7vw, 96px); }
+  main#top > section.section > .wrap { height: auto; }
+  main#top > section.tr-intro { padding-block: clamp(96px, 12vw, 160px) clamp(40px, 5vw, 64px); }
+  #resources .grid { row-gap: var(--s-7); margin-top: var(--s-6); }
+  .tr-intro h1 { max-width: 16ch; margin-top: var(--s-4); }
+  .tr-intro .hero__lead { max-width: 52ch; margin: var(--s-5) 0 var(--s-6); }
+  .tr-intro .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .tr-steps { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); align-items: end; }
+  .tr-step { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); min-height: 15rem; }
+  .tr-step:nth-child(2) { min-height: 19rem; }
+  .tr-step:nth-child(3) { min-height: 23rem; }
+  .tr-step:nth-child(4) { min-height: 27rem; }
+  .tr-step--base { background: var(--p-accent); color: var(--p-accent-ink); }
+  .tr-step__n { font-size: var(--t-small); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+  .tr-step h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.25; margin-top: auto; }
+  .tr-step p { font-size: var(--t-small); }
+  .tr-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-7); }
+  .tr-col { display: flex; flex-direction: column; gap: var(--s-3); border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-top: var(--s-5); }
+  .tr-col h3, .tr-fit h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.25; }
+  .tr-tiles { display: flex; flex-wrap: wrap; gap: var(--s-2); min-height: 56px; align-items: center; margin: var(--s-2) 0; }
+  .tr-chip { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 999px; padding: .35em .8em; font-size: var(--t-small); }
+  .tr-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
+  .tr-fit > div { display: grid; gap: var(--s-3); align-content: start; }
+  @media (max-width: 899px) { .tr-cols, .tr-fit { grid-template-columns: 1fr; } }
+  .tr-step.is-pick { outline: 3px solid var(--p-accent); outline-offset: 4px; }
+  @media (max-width: 899px) { .tr-steps { grid-template-columns: 1fr; } .tr-step, .tr-step:nth-child(n) { min-height: 0; } .tr-step h3 { margin-top: var(--s-4); } }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+</head>
+<body>
+<!-- type: service
+     deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm dark-band, buttons block, mark arc, grounds none (kind other)
+     palette card-pastels, type hanken, radius soft
+     moments: photo-chapters in #process -->
+
+<header class="nav is-clear">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="training.html">Training</a></div>
+      <div class="nav__item"><a class="nav__link" href="resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#book">Book a free session</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section tr-intro" data-surface data-detail="ripple" aria-labelledby="rs-h">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 id="rs-h">AI guides for real estate agents</h1>
+      <p class="hero__lead">Listing copy, follow-ups, social posts and seller conversations, written for agents in the Triangle. Each guide has a prompt you can copy, and most have a short video.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="training.html">See the training</a><a class="btn btn--secondary" href="resources.html">All free guides</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="resources" aria-labelledby="resources-h">
+    <div class="wrap">
+      <h2 id="resources-h" class="visually-hidden">Guides</h2>
+      <!-- guides:start -->
+      <div class="bl">
+        <nav class="bl__nav" aria-label="Topics">
+          <button type="button" data-topic="all" aria-pressed="true">All guides<span>12</span></button>
+          <button type="button" data-topic="picks" aria-pressed="false" hidden>Picked for you<span></span></button>
+          <button type="button" data-topic="listings" aria-pressed="false">Listings and marketing<span>4</span></button>
+          <button type="button" data-topic="clients" aria-pressed="false">Clients and your day<span>3</span></button>
+          <button type="button" data-topic="basics" aria-pressed="false">The basics behind it<span>5</span></button>
+        </nav>
+        <div class="bl__grid" aria-live="polite">
+        <a class="bc" href="blog/listing-descriptions-with-ai.html" data-topic="listings" data-slug="listing-descriptions-with-ai">
+          <span class="bc__cover" data-tint="listings" data-seed="1"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--fill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Prompt builder</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">Cliché checker</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">Write listing descriptions with ChatGPT or Claude</span>
+          <span class="bc__d">A property brief that gets specific, on-brand copy, with a cliché checker.</span>
+        </a>
+        <a class="bc" href="blog/listing-to-social-posts-with-ai.html" data-topic="listings" data-slug="listing-to-social-posts-with-ai">
+          <span class="bc__cover" data-tint="listings" data-seed="2"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--fill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Prompt builder</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">Seven days</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">Turn one listing into a week of posts</span>
+          <span class="bc__d">Seven days of captions and a video script from one listing.</span>
+        </a>
+        <a class="bc" href="blog/fair-housing-ai-listing-copy.html" data-topic="listings" data-slug="fair-housing-ai-listing-copy">
+          <span class="bc__cover" data-tint="listings" data-seed="3"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--checkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Quiz</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span></span><span class="bc__word" aria-hidden="true">Phrase checker</span></span>
+          <span class="bc__t">Fair housing and AI listing copy</span>
+          <span class="bc__d">A checklist and a phrase checker for every AI-written listing.</span>
+        </a>
+        <a class="bc" href="blog/virtual-staging-and-ai-photo-disclosure.html" data-topic="listings" data-slug="virtual-staging-and-ai-photo-disclosure">
+          <span class="bc__cover" data-tint="listings" data-seed="4"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--checkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Quiz</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>5 min read</span></span><span class="bc__word" aria-hidden="true">Fine or not?</span></span>
+          <span class="bc__t">Virtual staging and AI photo edits</span>
+          <span class="bc__d">Which edits are fine with a label, and which misrepresent the home.</span>
+        </a>
+        <a class="bc" href="blog/real-estate-follow-up-emails-with-ai.html" data-topic="clients" data-slug="real-estate-follow-up-emails-with-ai">
+          <span class="bc__cover" data-tint="clients" data-seed="5"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--compare"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M12 5v14"/></svg>Before and after</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">Sounds like you</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">Follow-up emails that don’t sound like AI</span>
+          <span class="bc__d">Short, personal follow-ups after showings and open houses.</span>
+        </a>
+        <a class="bc" href="blog/explain-a-cma-with-ai.html" data-topic="clients" data-slug="explain-a-cma-with-ai">
+          <span class="bc__cover" data-tint="clients" data-seed="6"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--compare"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M12 5v14"/></svg>Before and after</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span></span><span class="bc__word" aria-hidden="true">Plain English</span></span>
+          <span class="bc__t">Explain a CMA to sellers in plain English</span>
+          <span class="bc__d">Turn your comps and adjustments into a summary sellers understand.</span>
+        </a>
+        <a class="bc" href="blog/daily-ai-routine-for-agents.html" data-topic="clients" data-slug="daily-ai-routine-for-agents">
+          <span class="bc__cover" data-tint="clients" data-seed="7"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Walkthrough</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">An agent's day</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">A daily AI routine for agents</span>
+          <span class="bc__d">Where AI fits in an agent’s day, from morning brief to end-of-day notes.</span>
+        </a>
+        <a class="bc" href="blog/what-is-an-llm.html" data-topic="basics" data-slug="what-is-an-llm">
+          <span class="bc__cover" data-tint="basics" data-seed="8"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--nextword"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l6 15 2-6.5L19.5 10.5z"/></svg>Try the demo</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>4 min read</span></span><span class="bc__word" aria-hidden="true">One word at a time</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">How does ChatGPT actually work?</span>
+          <span class="bc__d">What an LLM is, and how ChatGPT and Claude write one word at a time, with a demo you can try.</span>
+        </a>
+        <a class="bc" href="blog/why-ai-makes-things-up.html" data-topic="basics" data-slug="why-ai-makes-things-up">
+          <span class="bc__cover" data-tint="basics" data-seed="9"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--checkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Quiz</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>4 min read</span></span><span class="bc__word" aria-hidden="true">Five habits</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">Why does AI make things up?</span>
+          <span class="bc__d">Where AI gets facts wrong, a quick quiz, and five habits that cut it down.</span>
+        </a>
+        <a class="bc" href="blog/claude-projects-and-custom-gpts.html" data-topic="basics" data-slug="claude-projects-and-custom-gpts">
+          <span class="bc__cover" data-tint="basics" data-seed="10"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--fill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Prompt builder</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">Set it up once</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">Claude Projects and custom GPTs</span>
+          <span class="bc__d">Set AI up once with your instructions and files, then reuse it every day.</span>
+        </a>
+        <a class="bc" href="blog/what-not-to-paste-into-ai.html" data-topic="basics" data-slug="what-not-to-paste-into-ai">
+          <span class="bc__cover" data-tint="basics" data-seed="11"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--checkit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Quiz</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">Keep it out</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">What should you never paste into AI?</span>
+          <span class="bc__d">What to keep out of a chat, and how to strip out private details.</span>
+        </a>
+        <a class="bc" href="blog/chatgpt-vs-claude-vs-gemini.html" data-topic="basics" data-slug="chatgpt-vs-claude-vs-gemini">
+          <span class="bc__cover" data-tint="basics" data-seed="12"><canvas aria-hidden="true"></canvas><span class="bc__chips"><span class="bc__i bc__i--picker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>Quiz</span><span class="bc__i bc__i--time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>3 min read</span></span><span class="bc__word" aria-hidden="true">Pick one</span><span class="bc__play" role="img" aria-label="Has a video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span></span>
+          <span class="bc__t">ChatGPT vs. Claude vs. Gemini</span>
+          <span class="bc__d">Which one to start with, based on the tools you already use.</span>
+        </a>
+        </div>
+      </div>
+      <!-- guides:end -->
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Book a free 30-minute session</h2>
+        <p class="t-small muted">In person across the Triangle, or on Zoom.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="index.html#book">Book a free session<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+          <p class="footer__lede">AI training for Triangle small businesses</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Training</h3><ul><li><a href="training.html#levels">Levels</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="index.html#questions">Common questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Resources</h3><ul><li><a href="resources.html#basics">How AI works</a></li><li><a href="resources.html#prompting">Getting good answers</a></li><li><a href="resources.html#tools">Choosing tools</a></li><li><a href="real-estate.html">For real estate agents</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">About T</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Steele Software, Raleigh</span>
+        <div class="socials"></div>
+        <span class="t-small">Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="index.html#book">Book a free session</a>
+</nav>
+
+<script type="module" src="assets/system.js?v=2"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<!-- experimental scroll effects: smooth scrolling, the drawn curve, headline reveals, wind on photographs (assets/fx/fx.js says how to switch each off) -->
+<script src="assets/fx/lenis.min.js" defer></script>
+<script type="module" src="assets/fx/fx.js?v=3"></script>
+<script src="assets/ui/blog.js?v=4" defer></script>
+<script src="assets/ui/covers.js?v=1" defer></script>
+<script src="assets/ui/hero.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Training page: one color per level, carried down the page (the steps, the apps, who it's for), serif headings in
+   every tile, and frosted chips for the level names. The steps are liquid tiles painted by covers.js. */
+:root {
+  --lv-start: #cdd6fb; --lv-1: #e2d9fc; --lv-2: #d3ece1; --lv-3: #fde0cc;
+  --lv-start-ink: #3550d8; --lv-1-ink: #6a43d6; --lv-2-ink: #1d7a5f; --lv-3-ink: #c2551f;
+}
+.lv-start { --lv: var(--lv-start); --lv-ink: var(--lv-start-ink); }
+.lv-1 { --lv: var(--lv-1); --lv-ink: var(--lv-1-ink); }
+.lv-2 { --lv: var(--lv-2); --lv-ink: var(--lv-2-ink); }
+.lv-3 { --lv: var(--lv-3); --lv-ink: var(--lv-3-ink); }
+
+/* the frosted level chip */
+.lv-chip { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; height: 30px; padding: 0 13px 0 10px; font-size: 13px; line-height: 1; color: rgb(10 14 30 / .85);
+  background: rgb(255 255 255 / .55); backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .75); }
+.lv-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lv-ink, var(--p-accent)); }
+
+/* ---- the levels: four liquid tiles, each standing a little higher than the last ---- */
+.tr-steps { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); align-items: end; }
+.tr-step { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 12px; min-height: 17rem; padding: clamp(18px, 1.8vw, 26px);
+  color: rgb(10 14 30 / .9); background: radial-gradient(90% 90% at 70% 30%, #fff, var(--lv)); border-radius: 22px; cursor: default; outline-offset: 4px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05), 0 22px 44px -28px rgb(10 26 92 / .35); transition: transform .5s cubic-bezier(.19, .84, .22, 1), box-shadow .5s; }
+.tr-step:nth-child(2) { min-height: 21rem; }
+.tr-step:nth-child(3) { min-height: 25rem; }
+.tr-step:nth-child(4) { min-height: 29rem; }
+.tr-step > canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.tr-step:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05), 0 30px 56px -28px rgb(10 26 92 / .45); }
+.tr-step h3 { margin-top: auto; font: var(--display-weight, 400) clamp(28px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.tr-step p { font-size: 15px; line-height: 1.5; color: rgb(10 14 30 / .72); }
+/* hover, tap or tab to a step and it grows upward to show what you learn there */
+.tr-step__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.19, .84, .22, 1); }
+.tr-step__more ul { overflow: hidden; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; opacity: 0; transition: opacity .3s; }
+.tr-step__more li { padding: 6px 11px; font-size: 13px; line-height: 1.3; background: rgb(255 255 255 / .55); border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7); }
+.tr-step__more ul::before { content: ""; flex-basis: 100%; height: 2px; }
+.tr-step:is(:hover, :focus) .tr-step__more { grid-template-rows: 1fr; }
+.tr-step:is(:hover, :focus) .tr-step__more ul { opacity: 1; }
+
+/* ---- the apps, one tile per level ---- */
+.tr-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: var(--s-7); }
+.tr-app { display: flex; flex-direction: column; gap: 14px; min-height: 22rem; padding: clamp(20px, 2vw, 28px); border-radius: 22px;
+  background: linear-gradient(160deg, #fff 0%, var(--lv) 120%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05), 0 16px 36px -28px rgb(10 26 92 / .3); }
+.tr-app__icons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 72px; margin: 8px 0 auto; }
+.tr-app__icons .ic-tile { --tile: 72px; box-shadow: 0 10px 24px -14px rgb(10 26 92 / .4); }
+.tr-app__jobs { display: grid; gap: 6px; margin: 8px 0 auto; }
+.tr-app__jobs span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 15px; background: rgb(255 255 255 / .7); border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), 0 4px 12px -8px rgb(10 26 92 / .3); }
+.tr-app__jobs span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lv-ink); }
+.tr-app h3 { font: var(--display-weight, 400) clamp(24px, 2vw, 30px)/1.1 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+.tr-app p { font-size: 16px; line-height: 1.5; color: var(--p-muted); }
+
+/* ---- how a session works: a real-looking chat with a coaching note ---- */
+.tr-demo { display: grid; grid-template-columns: 5fr 6fr; gap: var(--s-7); align-items: center; margin-top: var(--s-6); }
+.tr-demo__text { display: grid; gap: var(--s-4); max-width: 30ch; font: var(--display-weight, 400) clamp(22px, 2vw, 28px)/1.3 var(--font-display); letter-spacing: -.02em; }
+.tr-demo__text p + p { color: var(--p-muted); }
+.tr-chat { overflow: visible; rotate: -1deg; }
+.tr-chat__bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px; font-size: 13px; color: var(--c-muted); border-bottom: 1px solid var(--c-line); }
+.tr-chat__bar img { width: 18px; height: 18px; }
+.tr-chat__body { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.tr-chat__body .cl__serif { font-family: var(--font-display); font-size: 18px; }
+.tr-chat__coach { position: relative; display: flex; align-items: flex-start; gap: 12px; margin: 6px -40px -40px 30%; padding: 14px 18px; font-size: 15px; line-height: 1.45;
+  color: #fff; background: var(--p-accent); border-radius: 18px 18px 18px 6px; box-shadow: 0 20px 40px -18px rgb(30 50 180 / .55); rotate: 2deg; }
+.tr-chat__coach p { margin: 0; }
+.tr-chat__t { display: grid; place-items: center; flex: none; width: 28px; height: 28px; font: 400 15px/1 var(--font-display); color: var(--p-accent); background: #fff; border-radius: 50%; }
+
+/* ---- who it's for: a big quote on a tile in that level's color ---- */
+.tr-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: var(--s-6); }
+.tr-whocard { display: flex; flex-direction: column; gap: 14px; min-height: 20rem; padding: clamp(22px, 2.2vw, 30px); border-radius: 22px;
+  background: linear-gradient(160deg, #fff -10%, var(--lv) 110%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05), 0 16px 36px -28px rgb(10 26 92 / .3); }
+.tr-whocard__q { font: var(--display-weight, 400) clamp(24px, 2.2vw, 32px)/1.15 var(--font-display); letter-spacing: -.025em; text-wrap: pretty; }
+.tr-whocard__q::before { content: "“"; display: block; height: .5em; margin-bottom: .1em; font-size: 2.2em; line-height: 1; color: var(--lv-ink); }
+.tr-whocard footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.tr-whocard h3 { font-size: 16px; font-weight: 500; }
+.tr-notfit { margin-top: var(--s-5); font-size: var(--t-small); opacity: .7; }
+
+@media (max-width: 899px) {
+  .tr-steps, .tr-apps, .tr-who, .tr-demo { grid-template-columns: 1fr; }
+  .tr-step, .tr-step:nth-child(n) { min-height: 15rem; }
+  .tr-step__more { grid-template-rows: 1fr; } .tr-step__more ul { opacity: 1; }
+  .tr-app, .tr-whocard { min-height: 0; }
+  .tr-chat { rotate: none; }
+  .tr-chat__coach { margin: 6px 0 0 12%; }
+}

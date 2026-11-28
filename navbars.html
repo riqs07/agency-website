@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar options | Steele Software</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<style>
+/* Four navbar options on one page. Switch with the control at the bottom, the 1–4 keys, or ?nav=glass|island|big|hide. */
+:root { --spring: cubic-bezier(.34, 1.4, .64, 1); --out: cubic-bezier(.19, 1, .22, 1); }
+body { margin: 0; background: var(--p-bg, #f6f5f1); color: var(--p-ink, #111); }
+.nv { display: none; }
+body[data-nav="glass"] .nv--glass, body[data-nav="island"] .nv--island, body[data-nav="big"] .nv--big, body[data-nav="hide"] .nv--hide { display: flex; }
+.nv a { color: inherit; text-decoration: none; }
+.nv__mark { display: inline-block; width: 18px; height: 18px; border: 3px solid currentColor; border-bottom: 0; border-radius: 12px 12px 0 0; vertical-align: -2px; margin-right: 8px; }
+.nv__mark--accent { color: var(--p-accent); }
+
+/* 1. Liquid glass: a floating capsule of frosted glass with a bright rim, like the iPhone tab bar.
+   It reads what is under it and turns to dark glass over photos and dark sections. */
+.nv--glass { position: fixed; top: 16px; left: 50%; z-index: 60; transform: translateX(-50%); width: min(760px, calc(100% - 24px)); height: 60px;
+  align-items: center; gap: 8px; padding: 0 8px 0 22px; border-radius: 999px; color: #111;
+  background: rgb(255 255 255 / .42); backdrop-filter: blur(22px) saturate(190%); -webkit-backdrop-filter: blur(22px) saturate(190%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .75), inset 0 -1px 1px rgb(255 255 255 / .2), 0 10px 40px -8px rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .06);
+  transition: background .5s ease, color .5s ease, box-shadow .5s ease; }
+.nv--glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgb(255 255 255 / .95), rgb(255 255 255 / .15) 35%, rgb(255 255 255 / .05) 60%, rgb(255 255 255 / .7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.nv--glass.is-dark { color: #fff; background: rgb(28 28 32 / .32);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .35), inset 0 -1px 1px rgb(255 255 255 / .08), 0 10px 40px -8px rgb(0 0 0 / .4); }
+.nv--glass .nv__logo { font-weight: 600; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; margin-right: auto; }
+.nv--glass .nv__links { position: relative; display: flex; gap: 2px; }
+.nv--glass .nv__links a { position: relative; z-index: 1; padding: 10px 16px; font-size: 15px; font-weight: 500; border-radius: 999px; }
+.nv--glass .nv__lens { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 999px; pointer-events: none;
+  background: rgb(255 255 255 / .55); box-shadow: inset 0 1px 1px rgb(255 255 255 / .9), 0 2px 8px rgb(0 0 0 / .08);
+  transition: transform .55s var(--spring), width .55s var(--spring), background .5s ease; }
+.nv--glass.is-dark .nv__lens { background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 1px rgb(255 255 255 / .35); }
+.nv--glass .nv__cta { margin-left: 6px; padding: 12px 20px; border-radius: 999px; background: var(--p-accent); color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); transition: transform .4s var(--spring); }
+.nv--glass .nv__cta:hover { transform: scale(1.05); }
+
+/* 2. Island: a small black pill at the top that springs open into the full menu, like the iPhone's Dynamic Island. */
+.nv--island { position: fixed; top: 14px; left: 50%; z-index: 60; transform: translateX(-50%); justify-content: center; }
+.nv--island .nv__pill { position: relative; width: 196px; height: 46px; border-radius: 28px; overflow: hidden; color: #fff; background: #0b0b0c;
+  box-shadow: 0 12px 40px -10px rgb(0 0 0 / .45); cursor: pointer; transition: width .6s var(--spring), height .6s var(--spring), border-radius .6s var(--spring); }
+.nv--island .nv__closed { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 18px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: opacity .25s ease; }
+.nv--island .nv__dots { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / .12); }
+.nv--island .nv__dots i { display: block; width: 14px; height: 2px; background: #fff; border-radius: 2px; box-shadow: 0 -5px 0 #fff, 0 5px 0 #fff; transform: scale(.8); }
+.nv--island .nv__open { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr auto; align-content: space-between; padding: 22px 24px 20px; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.nv--island .nv__open nav { display: grid; gap: 2px; }
+.nv--island .nv__open nav a { font-size: 30px; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; opacity: .55; transform: translateY(8px); transition: opacity .3s, transform .5s var(--out); }
+.nv--island .nv__open nav a:hover { opacity: 1; }
+.nv--island .nv__open .nv__brand { font-size: 15px; font-weight: 600; opacity: .6; }
+.nv--island .nv__open .nv__cta { grid-column: 1 / -1; justify-self: start; margin-top: 18px; padding: 12px 20px; border-radius: 999px; background: #fff; color: #0b0b0c; font-weight: 500; font-size: 15px; }
+.nv--island.is-open .nv__pill { width: min(440px, calc(100vw - 24px)); height: 252px; border-radius: 36px; cursor: default; }
+.nv--island.is-open .nv__closed { opacity: 0; pointer-events: none; }
+.nv--island.is-open .nv__open { opacity: 1; pointer-events: auto; transition: opacity .3s ease .18s; }
+.nv--island.is-open .nv__open nav a { transform: none; opacity: .9; }
+.nv--island.is-open .nv__open nav a:nth-child(1) { transition-delay: .2s; } .nv--island.is-open .nv__open nav a:nth-child(2) { transition-delay: .25s; } .nv--island.is-open .nv__open nav a:nth-child(3) { transition-delay: .3s; }
+
+/* 3. Big wordmark: the name runs the full width of the screen at the top, then shrinks into a slim bar as you scroll. */
+.nv--big { position: fixed; inset: 0 0 auto; z-index: 60; height: 72px; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 2.4vw, 36px); color: #fff;
+  transition: background .4s ease, color .4s ease, box-shadow .4s ease; }
+.nv--big .nv__word { position: absolute; left: clamp(16px, 2.4vw, 36px); top: 27px; font-weight: 600; letter-spacing: -.06em; line-height: .8; white-space: nowrap; transform-origin: 0 0; will-change: transform; }
+.nv--big .nv__links { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; }
+.nv--big .nv__links a { position: relative; }
+.nv--big .nv__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--out); }
+.nv--big .nv__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nv--big .nv__cta { margin-left: 28px; padding: 11px 20px; border-radius: 999px; border: 1px solid currentColor; font-size: 15px; font-weight: 500; transition: background .3s, color .3s; }
+.nv--big .nv__cta:hover { background: var(--p-accent); border-color: var(--p-accent); color: #fff; }
+.nv--big.is-small { color: var(--p-ink, #111); background: rgb(246 245 241 / .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgb(0 0 0 / .08); }
+
+/* 4. Hide on scroll: clear over the photo, then a plain frosted bar that slides away as you read and comes back when you scroll up. */
+.nv--hide { position: fixed; inset: 0 0 auto; z-index: 60; height: 72px; align-items: center; padding: 0 clamp(16px, 2.4vw, 36px); color: #fff;
+  transition: transform .5s var(--out), background .35s ease, color .35s ease, box-shadow .35s ease; }
+.nv--hide .nv__logo { font-weight: 600; font-size: 18px; letter-spacing: -.02em; flex: 1; }
+.nv--hide .nv__links { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / .12); }
+.nv--hide .nv__links a { padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: background .25s; }
+.nv--hide .nv__links a:hover { background: rgb(255 255 255 / .2); }
+.nv--hide .nv__end { flex: 1; display: flex; justify-content: flex-end; }
+.nv--hide .nv__cta { padding: 11px 20px; border-radius: 999px; background: #fff; color: #111; font-size: 15px; font-weight: 500; }
+.nv--hide.is-solid { color: var(--p-ink, #111); background: rgb(246 245 241 / .85); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 1px 0 rgb(0 0 0 / .07); }
+.nv--hide.is-solid .nv__links { background: rgb(0 0 0 / .05); }
+.nv--hide.is-solid .nv__links a:hover { background: rgb(0 0 0 / .06); }
+.nv--hide.is-solid .nv__cta { background: var(--p-accent); color: #fff; }
+.nv--hide.is-away { transform: translateY(-100%); }
+
+@media (max-width: 760px) {
+  .nv--glass .nv__links, .nv--big .nv__links, .nv--hide .nv__links { display: none; }
+  .nv--hide .nv__end { flex: none; }
+}
+
+/* demo content: a photo, a light section, a dark section and more photos, so each bar is seen over all of them */
+.dm-hero { position: relative; height: 100vh; min-height: 620px; display: grid; align-content: end; padding: 0 clamp(16px, 2.4vw, 36px) clamp(32px, 5vw, 64px); color: #fff; overflow: hidden; }
+.dm-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dm-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .25), transparent 30%, transparent 50%, rgb(0 0 0 / .5)); }
+.dm-hero h1 { position: relative; z-index: 1; margin: 0; font: 500 clamp(64px, 12vw, 200px)/.86 var(--font-display); letter-spacing: -.065em; color: #fff; }
+.dm-hero p { position: relative; z-index: 1; margin: 20px 0 0; font-size: clamp(18px, 1.6vw, 24px); max-width: 30ch; }
+.dm-sec { padding: clamp(80px, 10vw, 140px) clamp(16px, 2.4vw, 36px); }
+.dm-sec h2 { margin: 0 0 24px; max-width: 18ch; font: 500 clamp(40px, 5vw, 76px)/1 var(--font-display); letter-spacing: -.045em; }
+.dm-sec p { margin: 0 0 16px; max-width: 58ch; font-size: 18px; line-height: 1.6; color: var(--p-muted, #555); }
+.dm-dark { background: #0b0b0c; color: #f4f3ef; }
+.dm-dark h2 { color: #fff; } .dm-dark p { color: rgb(255 255 255 / .7); }
+.dm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px; }
+.dm-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block; }
+.dm-grid img:nth-child(2) { aspect-ratio: auto; height: 100%; }
+.dm-words { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.dm-words span { padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, #1a4be0, #7c4dff); color: #fff; font-weight: 500; }
+.dm-words span:nth-child(2n) { background: linear-gradient(135deg, #ff7a59, #ffb347); }
+.dm-words span:nth-child(3n) { background: linear-gradient(135deg, #00b894, #00cec9); }
+
+/* the switcher for comparing; not part of any design */
+.sw { position: fixed; bottom: 18px; left: 50%; z-index: 90; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #0b0b0c; box-shadow: 0 10px 30px -8px rgb(0 0 0 / .5); max-width: calc(100% - 24px); overflow-x: auto; }
+.sw button { flex: none; padding: 9px 14px; border: 0; border-radius: 999px; background: none; color: rgb(255 255 255 / .65); font: 500 14px var(--font-body, inherit); cursor: pointer; }
+.sw button[aria-pressed="true"] { background: #fff; color: #0b0b0c; }
+.sw b { font-weight: 500; opacity: .5; margin-right: 6px; }
+</style>
+</head>
+<body data-nav="glass">
+
+<!-- 1. Liquid glass -->
+<header class="nv nv--glass" data-tone-aware>
+  <a class="nv__logo" href="index.html"><span class="nv__mark nv__mark--accent"></span>Steele Software</a>
+  <nav class="nv__links" aria-label="Main"><span class="nv__lens" aria-hidden="true"></span><a href="training.html">Training</a><a href="resources.html">Resources</a><a href="about.html">About</a></nav>
+  <a class="nv__cta" href="index.html#book">Book a free session</a>
+</header>
+
+<!-- 2. Island -->
+<header class="nv nv--island">
+  <div class="nv__pill" role="button" tabindex="0" aria-expanded="false" aria-label="Open menu">
+    <div class="nv__closed"><span><span class="nv__mark"></span>Steele</span><span class="nv__dots"><i></i></span></div>
+    <div class="nv__open">
+      <nav aria-label="Main"><a href="training.html">Training</a><a href="resources.html">Resources</a><a href="about.html">About</a></nav>
+      <span class="nv__brand">Steele Software</span>
+      <a class="nv__cta" href="index.html#book">Book a free session</a>
+    </div>
+  </div>
+</header>
+
+<!-- 3. Big wordmark -->
+<header class="nv nv--big">
+  <a class="nv__word" href="index.html">Steele Software</a>
+  <nav class="nv__links" aria-label="Main"><a href="training.html">Training</a><a href="resources.html">Resources</a><a href="about.html">About</a></nav>
+  <a class="nv__cta" href="index.html#book">Book a free session</a>
+</header>
+
+<!-- 4. Hide on scroll -->
+<header class="nv nv--hide">
+  <a class="nv__logo" href="index.html"><span class="nv__mark"></span>Steele Software</a>
+  <nav class="nv__links" aria-label="Main"><a href="training.html">Training</a><a href="resources.html">Resources</a><a href="about.html">About</a></nav>
+  <div class="nv__end"><a class="nv__cta" href="index.html#book">Book a free session</a></div>
+</header>
+
+<main>
+  <section class="dm-hero" data-tone="dark">
+    <img src="assets/img/photo-f152491434.webp" alt="" width="1280" height="853">
+    <h1>AI, made<br>simple.</h1>
+    <p>Plain-English AI training for Triangle businesses.</p>
+  </section>
+  <section class="dm-sec">
+    <h2>Learn it in your own accounts, on your own work.</h2>
+    <p>We sit down at your computer and set up Claude or ChatGPT for the jobs that eat your week: client emails, listings, the morning inbox.</p>
+    <p>Scroll slowly here and watch the bar against the colours below. Glass picks up what is behind it.</p>
+    <div class="dm-words"><span>Client emails</span><span>Listings</span><span>Morning brief</span><span>Social posts</span><span>Proposals</span><span>Meeting notes</span><span>Follow-ups</span></div>
+  </section>
+  <section class="dm-sec dm-dark" data-tone="dark">
+    <h2>One starting point, then three levels.</h2>
+    <p>A free 30-minute session shows where you are with AI today. Everything after starts from there.</p>
+    <p>New to AI, already using it, or ready to let it do the busywork.</p>
+  </section>
+  <div class="dm-grid" data-tone="dark">
+    <img src="assets/img/photo-f141959399-960.webp" alt="" loading="lazy">
+    <img src="assets/img/photo-f149547742-960.webp" alt="" loading="lazy">
+    <img src="assets/img/photo-c823-960.webp" alt="" loading="lazy">
+  </div>
+  <section class="dm-sec">
+    <h2>Ready when you are.</h2>
+    <p>Start with a free 30-minute session, in person across the Triangle or on Zoom.</p>
+  </section>
+  <div style="height: 40vh"></div>
+</main>
+
+<div class="sw" role="group" aria-label="Navbar option">
+  <button type="button" data-v="glass"><b>1</b>Liquid glass</button>
+  <button type="button" data-v="island"><b>2</b>Island</button>
+  <button type="button" data-v="big"><b>3</b>Big wordmark</button>
+  <button type="button" data-v="hide"><b>4</b>Hide on scroll</button>
+</div>
+
+<script>
+(() => {
+  const body = document.body, order = ['glass', 'island', 'big', 'hide'];
+  const btns = [...document.querySelectorAll('.sw button')];
+  function pick(v) {
+    body.dataset.nav = v;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    history.replaceState(null, '', '?nav=' + v);
+    onScroll();
+  }
+  btns.forEach((b) => b.addEventListener('click', () => pick(b.dataset.v)));
+  addEventListener('keydown', (e) => { const v = order[+e.key - 1]; if (v && !e.metaKey && !e.ctrlKey) pick(v); });
+
+  // 1. glass: the lens slides to the link under the pointer; the glass turns dark over dark sections
+  const glass = document.querySelector('.nv--glass'), lens = glass.querySelector('.nv__lens');
+  const links = [...glass.querySelectorAll('.nv__links a')];
+  const moveLens = (a) => { if (!a) { lens.style.width = '0px'; return; } lens.style.width = a.offsetWidth + 'px'; lens.style.transform = `translateX(${a.offsetLeft}px)`; };
+  links.forEach((a) => a.addEventListener('mouseenter', () => moveLens(a)));
+  glass.querySelector('.nv__links').addEventListener('mouseleave', () => moveLens(null));
+  const darks = [...document.querySelectorAll('[data-tone="dark"]')];
+
+  // 2. island: opens on click, closes on a click outside or Escape
+  const island = document.querySelector('.nv--island'), pill = island.querySelector('.nv__pill');
+  const setIsland = (open) => { island.classList.toggle('is-open', open); pill.setAttribute('aria-expanded', String(open)); };
+  pill.addEventListener('click', (e) => { if (!island.classList.contains('is-open')) { e.preventDefault(); setIsland(true); } });
+  pill.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsland(!island.classList.contains('is-open')); } });
+  document.addEventListener('click', (e) => { if (!pill.contains(e.target)) setIsland(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setIsland(false); });
+
+  // 3. big wordmark: sized to the width of the screen, scaled down into the bar over the first 300px of scroll
+  const big = document.querySelector('.nv--big'), word = big.querySelector('.nv__word');
+  let wordFull = 1;
+  function sizeWord() {
+    word.style.fontSize = '100px'; word.style.transform = 'none';
+    const pad = parseFloat(getComputedStyle(big).paddingLeft) * 2;
+    wordFull = (innerWidth - pad) / word.offsetWidth * 100;   // font size that fills the width
+  }
+
+  // 4. hide: solid after the first screen's top, away while scrolling down, back on the way up
+  const hide = document.querySelector('.nv--hide');
+  let lastY = scrollY;
+
+  function onScroll() {
+    const y = scrollY, v = body.dataset.nav;
+    if (v === 'glass') {
+      const mid = glass.getBoundingClientRect().top + 30;
+      glass.classList.toggle('is-dark', darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
+    }
+    if (v === 'big') {
+      const t = Math.min(1, y / 300), small = 22;
+      const size = wordFull + (small - wordFull) * (1 - Math.pow(1 - t, 3));
+      word.style.fontSize = '100px';
+      word.style.transform = `translateY(${(1 - t) * 60}px) scale(${size / 100})`;   // starts under the links, ends in the bar
+      big.classList.toggle('is-small', t >= 1);
+    }
+    if (v === 'hide') {
+      hide.classList.toggle('is-solid', y > innerHeight * .8);
+      if (y > innerHeight * .8 && y > lastY + 4) hide.classList.add('is-away');
+      else if (y < lastY - 4 || y < innerHeight * .8) hide.classList.remove('is-away');
+    }
+    lastY = y;
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { sizeWord(); onScroll(); });
+  document.fonts.ready.then(() => { sizeWord(); onScroll(); });
+  sizeWord();
+  pick(order.includes(new URLSearchParams(location.search).get('nav')) ? new URLSearchParams(location.search).get('nav') : 'glass');
+})();
+</script>
+</body>
+</html>
