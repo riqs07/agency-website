@@ -60,7 +60,7 @@ main#top > section.section.tp-how { padding-block: clamp(96px, 12vw, 180px); }
 .ts-story { position: relative; }
 /* the story is four screens tall; the stage stays pinned while it scrolls past (page styles set sections to auto height) */
 main#top > section.section.ts-story { height: 400vh; min-height: 0; padding: 0; }
-.ts-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center;
+.ts-stage { position: sticky; top: 0; width: 100%; height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center;
   padding: calc(var(--nav, 72px) + 24px) var(--gut, 24px) 32px; max-width: calc(var(--max, 1280px) + 2 * var(--gut, 24px)); margin-inline: auto; }
 .ts-panel { position: relative; height: min(76svh, 760px); border-radius: 30px; overflow: hidden; box-shadow: 0 50px 90px -50px rgb(10 26 92 / .6); }
 .ts-layer { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 2.6vw, 38px);

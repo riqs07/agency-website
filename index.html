@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/theme.css?v=7">
+<link rel="stylesheet" href="assets/system.css?v=2">
+<link rel="stylesheet" href="assets/ui/theme.css?v=10">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
@@ -27,11 +27,11 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <link rel="stylesheet" href="assets/ui/widgets.css">
 <link rel="stylesheet" href="assets/fx/fx.css">
-<link rel="stylesheet" href="assets/ui/hero.css?v=9">
+<link rel="stylesheet" href="assets/ui/hero.css?v=11">
 <link rel="stylesheet" href="assets/ui/training.css?v=1">
-<link rel="stylesheet" href="assets/ui/training-v2.css?v=22">
+<link rel="stylesheet" href="assets/ui/training-v2.css?v=23">
 <link rel="stylesheet" href="assets/ui/blog.css?v=4">
-<link rel="stylesheet" href="assets/ui/home.css?v=4">
+<link rel="stylesheet" href="assets/ui/home.css?v=8">
 <style>
 :root {
   --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
@@ -71,13 +71,14 @@
      palette card-pastels, type hanken, radius soft
      moments: photo-chapters in #process -->
 
-<header class="nav is-clear">
+<header class="nav nav--centre is-clear">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <a class="nav__logo" href="#top">Steele Software</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="training.html">Training</a></div>
-      <div class="nav__item"><a class="nav__link" href="resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="enablement.html">Enablement</a></div>
+      <div class="nav__item nav__item--drop"><a class="nav__link" href="resources.html">Resources<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu nav__drop"><div class="menu-col"><a href="resources.html">All guides<span>Every free guide in one place</span></a><a href="resources.html#basics">How AI works<span>What it is and why it slips up</span></a><a href="resources.html#prompting">Getting good answers<span>Prompts that get specific results</span></a><a href="resources.html#tools">Choosing tools and staying safe<span>Which app, which plan, what to keep out</span></a><a href="resources.html#tasks">Everyday tasks<span>Descriptions, a morning brief and more</span></a><a href="real-estate.html">For real estate agents<span>Listings, follow-ups and fair housing</span></a></div></div></div>
       <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
     </nav>
     <div class="nav__actions">
@@ -90,7 +91,7 @@
 </header>
 
 <main id="top">
-  <section class="hx-hero" data-surface data-detail="ripple" aria-labelledby="hero-h">
+  <section class="hx-hero" data-surface data-detail="trail" aria-labelledby="hero-h">
     <canvas aria-hidden="true"></canvas>
     <h1 class="hx-hero__type" id="hero-h"><span class="hx-mask"><span>AI, made</span></span><span class="hx-mask"><span>simple.</span></span></h1>
     <div class="hx-hero__row">
@@ -99,12 +100,28 @@
     </div>
   </section>
 
-  <section class="hx-stage" aria-label="Introduction">
-    <div class="hx-stage__win">
-      <img src="assets/img/photo-f152491434.webp" alt="Rocking chairs staged on a front porch" width="1280" height="853">
-      <div class="hx-stage__cap">
-        <h2><span>Learn it in your own accounts, on your own work.</span></h2>
-        <a class="hx-stage__play" href="#about"><i aria-hidden="true">▶</i>Watch the intro</a>
+  <section class="section hs-paths" id="paths" aria-labelledby="paths-h">
+    <div class="wrap">
+      <h2 id="paths-h" class="hs-h">Three ways to start</h2>
+      <div class="hs-paths__grid">
+        <a class="hs-path" href="resources.html">
+          <span class="hs-path__cover" data-tint="tools" data-seed="4"><canvas aria-hidden="true"></canvas><span class="hs-path__word" aria-hidden="true">Free</span></span>
+          <span class="hs-path__t">Learn on your own</span>
+          <span class="hs-path__d">Short guides with the prompts included, for the jobs you do every week.</span>
+          <span class="hs-path__go">Browse the guides <i aria-hidden="true">→</i></span>
+        </a>
+        <a class="hs-path" href="training.html">
+          <span class="hs-path__cover" data-tint="start" data-seed="9"><canvas aria-hidden="true"></canvas><span class="hs-path__word" aria-hidden="true">One to one</span></span>
+          <span class="hs-path__t">Learn one to one</span>
+          <span class="hs-path__d">We sit together at your own computer and work on your real tasks, at your level.</span>
+          <span class="hs-path__go">See the training <i aria-hidden="true">→</i></span>
+        </a>
+        <a class="hs-path" href="#book">
+          <span class="hs-path__cover" data-tint="basics" data-seed="15"><canvas aria-hidden="true"></canvas><span class="hs-path__word" aria-hidden="true">Team</span></span>
+          <span class="hs-path__t">Train your team</span>
+          <span class="hs-path__d">A hands-on session for your office or brokerage, in the tools you already share.</span>
+          <span class="hs-path__go">Ask about teams <i aria-hidden="true">→</i></span>
+        </a>
       </div>
     </div>
   </section>
@@ -162,6 +179,36 @@
           <ul><li>Jobs that run every day on their own</li><li>A simple tool of your own</li></ul>
           <div class="tp-tools"><span>Daily tasks</span><span>Hands-off jobs</span><span>Simple tools</span><p>Running on its own, or built by you</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES ARE PLACEHOLDERS: replace each $000 with the real price, then drop the is-tbd class -->
+  <section class="section hs-price" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="hs-price__head">
+        <h2 id="price-h" class="hs-h">Simple, upfront pricing</h2>
+        <p>Every option starts with the free 30-minute session.</p>
+      </div>
+      <div class="hs-price__grid">
+        <article class="hs-plan">
+          <h3>Free session</h3>
+          <p class="hs-plan__price"><b>$0</b><span>30 minutes</span></p>
+          <ul><li>In person across the Triangle or on Zoom</li><li>Where your time goes each week</li><li>A one-page plan to keep</li></ul>
+          <a class="btn btn--secondary" href="#book">Book a free session</a>
+        </article>
+        <article class="hs-plan hs-plan--lit" data-tint="start" data-seed="6"><canvas aria-hidden="true"></canvas>
+          <h3>One to one</h3>
+          <p class="hs-plan__price"><b class="is-tbd">$000</b><span>per session</span></p>
+          <ul><li>An hour together at your computer</li><li>Your own accounts and real work</li><li>At your level, from brand new to busywork</li><li>The prompts and notes to keep</li></ul>
+          <a class="btn btn--primary" href="#book">Start with a free session</a>
+        </article>
+        <article class="hs-plan">
+          <h3>Team</h3>
+          <p class="hs-plan__price"><b class="is-tbd">$000</b><span>per workshop</span></p>
+          <ul><li>A hands-on session for your office or brokerage</li><li>Set up in the tools your team already shares</li><li>Shared prompts and saved instructions</li></ul>
+          <a class="btn btn--secondary" href="#book">Ask about teams</a>
+        </article>
       </div>
     </div>
   </section>
@@ -228,6 +275,12 @@
           <details class="hs-q"><summary>Do I need to buy anything?<i aria-hidden="true"></i></summary><p>Usually not. Some things need a paid Claude or ChatGPT plan, and we check yours in the free session.</p></details>
           <details class="hs-q"><summary>In person or on Zoom?<i aria-hidden="true"></i></summary><p>Both. In person across Raleigh, Durham, Cary and Chapel Hill, and on Zoom anywhere.</p></details>
           <details class="hs-q"><summary>Which level am I?<i aria-hidden="true"></i></summary><p>The free session tells you. It takes 30 minutes, and you keep the one-page plan either way.</p></details>
+          <details class="hs-q"><summary>Claude or ChatGPT?<i aria-hidden="true"></i></summary><p>Whichever fits how you work. If you already pay for one, we start there, set up in your own account.</p></details>
+          <details class="hs-q"><summary>Is it safe to put my business information in?<i aria-hidden="true"></i></summary><p>We show you what to keep out of a chat and how to strip private details first. There’s a <a class="link" href="blog/what-not-to-paste-into-ai.html">free guide on it</a> too.</p></details>
+          <details class="hs-q"><summary>Will it sound like a robot wrote it?<i aria-hidden="true"></i></summary><p>Not once it knows your voice. We set it up with your own past emails and posts, and show you how to check every draft before it goes out.</p></details>
+          <details class="hs-q"><summary>What do I walk away with?<i aria-hidden="true"></i></summary><p>Your own accounts set up, the prompts and notes from the session, and one task AI takes off your plate that week.</p></details>
+          <details class="hs-q"><summary>Can you train my whole team?<i aria-hidden="true"></i></summary><p>Yes. A hands-on workshop for your office or brokerage, set up in the tools your team already shares.</p></details>
+          <details class="hs-q"><summary>How soon will it save me time?<i aria-hidden="true"></i></summary><p>The same week. The free session picks one task to start with, so you see it work on your own work first.</p></details>
       </div>
     </div>
   </section>
@@ -262,6 +315,19 @@
 </section>
 
 
+<footer class="hf" id="contact" aria-label="Site links">
+  <div class="hf__name" aria-hidden="true"><span>Steele Software</span></div>
+  <div class="hf__in">
+    <p class="hf__say">AI, made simple.</p>
+    <nav class="hf__links" aria-label="Footer">
+      <a href="training.html">Training</a><a href="resources.html">Free guides</a>
+      <a href="enablement.html">Enablement</a><a href="real-estate.html">For real estate</a>
+      <a href="about.html">About</a><a href="#questions">Common questions</a>
+    </nav>
+    <p class="hf__legal"><span>&copy; 2026 Steele Software, Raleigh</span><span>Product names and logos are trademarks of their owners</span></p>
+  </div>
+</footer>
+
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="#book">Book a free session</a>
 </nav>
@@ -275,7 +341,7 @@
 <script type="module" src="assets/fx/fx.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/ui/hero.js?v=5"></script>
+<script src="assets/ui/hero.js?v=8"></script>
 <script src="assets/ui/covers.js?v=2" defer></script>
 <script src="assets/ui/levels.js?v=1"></script>
 <script src="assets/ui/guide-row.js?v=1"></script>

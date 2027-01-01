@@ -1,0 +1,39 @@
+/* The hands-on parts of Training (the week counter, the team panel) and Enablement (the problem picker, the app idea). play.js runs them. */
+.pl-h { margin: 0; font: var(--display-weight, 400) clamp(36px, 4.4vw, 64px)/1.04 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.pl-panel { position: relative; isolation: isolate; overflow: hidden; width: 100%; padding: clamp(28px, 5vw, 72px); border-radius: 30px; color: #12162b; background: #dfe5fb; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05); }
+.pl-panel > canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.pl-panel :focus-visible, .wk :focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+
+/* Training: where does your week go? */
+main#top .wrap.wk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); align-items: stretch; }
+.wk__ask > p { margin: 18px 0 28px; font-size: 17px; color: var(--p-muted); }
+.wk__jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(0 0 0 / .14); }
+.wk__jobs li { display: grid; grid-template-columns: 1fr 44px 58px 44px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgb(0 0 0 / .14); font: 400 clamp(18px, 1.5vw, 21px)/1.25 var(--font-display); }
+.wk__jobs button { width: 44px; height: 44px; display: grid; place-items: center; font: 400 22px/1 var(--font-text); color: var(--p-ink); background: none; border: 1px solid rgb(0 0 0 / .2); border-radius: 50%; cursor: pointer; }
+.wk__jobs button:active { transform: scale(.93); }
+.wk__jobs button:disabled { opacity: .3; cursor: default; }
+.wk__jobs output { text-align: center; font: 400 17px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.wk__sum { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 20px; min-height: 440px; }
+.wk__sum p { margin: 0; }
+.wk__n { font: 400 clamp(110px, 15vw, 220px)/.8 var(--font-display); letter-spacing: -.02em; }
+.wk__say { max-width: 24ch; font: 400 clamp(23px, 2vw, 29px)/1.25 var(--font-display); letter-spacing: -.02em; }
+.wk__sum small { font-size: 14px; color: rgb(18 22 43 / .8); }
+
+/* Training: teams */
+.tm { display: grid; gap: 22px; justify-items: start; }
+.tm p { max-width: 46ch; margin: 0 0 6px; font-size: 18px; line-height: 1.55; }
+
+/* Enablement: the app idea, one big sentence with words to swap */
+.idea__line { margin: 0 0 36px; min-height: 4.6em; max-width: 21ch; font: 400 clamp(34px, 5.4vw, 80px)/1.15 var(--font-display); letter-spacing: -.035em; }
+.idea__line button { display: inline; padding: 0; font: inherit; letter-spacing: inherit; text-align: left; color: #2946c9; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .13em; }
+.idea__go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.idea__go button { min-height: 44px; padding: 0; font: inherit; font-size: 17px; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.ps-chat[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-swap { animation: pl-swap .45s cubic-bezier(.19, .84, .22, 1); }
+  @keyframes pl-swap { from { opacity: 0; translate: 0 14px; } }
+}
+@media (max-width: 899px) {
+  main#top .wrap.wk { grid-template-columns: 1fr; }
+  .wk__sum { min-height: 360px; }
+}

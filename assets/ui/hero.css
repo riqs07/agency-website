@@ -21,7 +21,11 @@ html.hx-loading, html.hx-loading body { overflow: hidden; }
 .hx-in .hx-fade { opacity: 1; transform: none; }
 
 /* the statement: one line as large as the screen allows, sitting on the bottom of the first screen */
-main#top > section.hx-hero { height: 84vh; height: 84svh; min-height: 560px; padding: var(--nav) clamp(16px, 2.4vw, 36px) clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: flex-end; }
+/* it sits on a liquid tile inset from the page edges, just under the top bar */
+main#top > section.hx-hero { --tile-gap: clamp(12px, 2vw, 32px); height: calc(74vh - var(--nav)); height: calc(74svh - var(--nav)); min-height: 460px;
+  margin: var(--nav) var(--tile-gap) 0; padding: clamp(28px, 3vw, 48px) clamp(20px, 3vw, 48px) clamp(24px, 3vw, 44px);
+  border-radius: clamp(20px, 2.4vw, 36px); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .04);
+  display: flex; flex-direction: column; justify-content: flex-end; }
 /* the top bar is clear over the statement and turns solid once the page scrolls past it (hero.js toggles .is-clear) */
 .nav { transition: background-color .4s ease, border-color .4s ease; }
 .nav.is-clear:not(.is-open) { background-color: transparent; border-bottom-color: transparent; }

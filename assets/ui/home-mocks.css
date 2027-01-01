@@ -186,3 +186,87 @@ main#top .wrap.hs-apps__grid { display: grid; grid-template-columns: minmax(0, 4
   .hs-apps[data-v="dock"] .ha-panel { order: 2; min-height: 15rem; }
   .hs-apps[data-v="dock"] .hs-app .ic-tile { --tile: 44px; }
 }
+
+/* ================= home-buttons.html: options for the main button (switch at the bottom) ================= */
+main#top > section.section.cta-demo { padding-block: 40px; }
+.cta-demo__row { flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
+.cta-demo__note { font-size: 14px; color: var(--p-muted); }
+/* every option starts from the same reset of today's glass button */
+html:not([data-cta="glass"]):not([data-cta="navliquid"]) .btn--primary:not([type="button"])::before { content: none; }
+html:not([data-cta="glass"]):not([data-cta="navliquid"]) .btn--primary:not([type="button"]) {
+  --arr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  padding: 0 22px 0 24px; gap: 10px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html:not([data-cta="glass"]):not([data-cta="navliquid"]) .btn--primary:not([type="button"])::after {
+  content: ""; width: 12px; height: 12px; border-radius: 0; background: currentColor; -webkit-mask: var(--arr) center / contain no-repeat; mask: var(--arr) center / contain no-repeat;
+  transition: transform .35s cubic-bezier(.34, 1.4, .64, 1); }
+html:not([data-cta="glass"]):not([data-cta="navliquid"]) .btn--primary:not([type="button"]):hover::after { background: currentColor; transform: translateX(4px); }
+html:not([data-cta="glass"]):not([data-cta="navliquid"]) .btn--primary:not([type="button"]).btn--sm { padding: 0 18px 0 20px; }
+html:not([data-cta="glass"]):not([data-cta="navliquid"]) .btn--primary:not([type="button"]).btn--sm::after { width: 11px; height: 11px; }
+
+/* 2. quiet glass: the frosted pill, ink text, a small arrow instead of the blue circle */
+html[data-cta="frost"] .btn--primary:not([type="button"]) { color: var(--p-ink); background: rgb(255 255 255 / .55); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(255 255 255 / .8), 0 10px 26px -14px rgb(30 40 120 / .4); }
+html[data-cta="frost"] .btn--primary:not([type="button"]):hover { color: var(--p-ink); background: rgb(255 255 255 / .85); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #fff, 0 14px 30px -14px rgb(30 40 120 / .5); }
+
+/* 3. ink: a solid near-black pill, like an editorial magazine */
+html[data-cta="ink"] .btn--primary:not([type="button"]) { color: #fff; background: #0b0f1f; box-shadow: 0 10px 24px -14px rgb(10 15 31 / .7); }
+html[data-cta="ink"] .btn--primary:not([type="button"]):hover { color: #fff; background: #1c2340; box-shadow: 0 14px 28px -14px rgb(10 15 31 / .8); }
+
+/* 4. outline: a thin ink line that fills on hover */
+html[data-cta="line"] .btn--primary:not([type="button"]) { color: var(--p-ink); background: transparent; box-shadow: inset 0 0 0 1.5px var(--p-ink); transition: color .3s, background .3s, transform .3s; }
+html[data-cta="line"] .btn--primary:not([type="button"]):hover { color: #fff; background: var(--p-ink); box-shadow: inset 0 0 0 1.5px var(--p-ink); }
+
+/* 5. solid blue: the brand blue, a soft top highlight */
+html[data-cta="blue"] .btn--primary:not([type="button"]) { color: #fff; background: var(--p-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 12px 26px -12px rgb(66 100 240 / .7); }
+html[data-cta="blue"] .btn--primary:not([type="button"]):hover { color: #fff; background: #3553d6; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 16px 30px -12px rgb(66 100 240 / .8); }
+
+/* 6. liquid: a slow-moving blue and lavender gradient, like the liquid surface */
+@keyframes cta-flow { to { background-position: 200% 50%; } }
+html[data-cta="liquid"] .btn--primary:not([type="button"]) { color: #fff; background: linear-gradient(110deg, #3553d6, #6f7cf5, #9a8cf0, #4a6cf7, #3553d6) 0 50% / 200% 100%;
+  animation: cta-flow 8s linear infinite; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 12px 28px -12px rgb(80 90 230 / .7); }
+html[data-cta="liquid"] .btn--primary:not([type="button"]):hover { color: #fff; animation-duration: 2.5s; }
+@media (prefers-reduced-motion: reduce) { html[data-cta="liquid"] .btn--primary:not([type="button"]) { animation: none; } }
+
+/* 7. text link: the words in serif, underlined, with an arrow; no box at all */
+html[data-cta="text"] .btn--primary:not([type="button"]) { height: auto; padding: 4px 0; color: var(--p-ink); background: none; box-shadow: none; border-radius: 0;
+  font: var(--display-weight, 400) 19px/1.2 var(--font-display); letter-spacing: -.01em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+html[data-cta="text"] .btn--primary:not([type="button"]):hover { color: var(--p-accent); background: none; box-shadow: none; transform: none; }
+html[data-cta="text"] .btn--primary:not([type="button"]).btn--sm { padding: 2px 0; font-size: 17px; }
+
+/* the serif type for options 8 and 9 */
+html:is([data-cta="flowserif"], [data-cta="liquidserif"]) .btn--primary:not([type="button"]) { font: var(--display-weight, 400) 18px/1 var(--font-display); letter-spacing: -.01em; padding: 0 22px 0 26px; }
+html:is([data-cta="flowserif"], [data-cta="liquidserif"]) .btn--primary:not([type="button"]).btn--sm { font-size: 16px; padding: 0 18px 0 22px; }
+
+/* 8. flow + serif: the moving blue and lavender gradient, white serif words */
+html[data-cta="flowserif"] .btn--primary:not([type="button"]) { color: #fff; background: linear-gradient(110deg, #3553d6, #6f7cf5, #9a8cf0, #4a6cf7, #3553d6) 0 50% / 200% 100%;
+  animation: cta-flow 8s linear infinite; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 12px 28px -12px rgb(80 90 230 / .7); }
+html[data-cta="flowserif"] .btn--primary:not([type="button"]):hover { color: #fff; animation-duration: 2.5s; }
+
+/* 9. liquid + serif: a patch of the real liquid surface inside the pill, ink serif words; it drifts on hover */
+.cta-liquid { display: none; }
+html[data-cta="liquidserif"] .cta-liquid { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; }
+html[data-cta="liquidserif"] .btn--primary:not([type="button"]) { color: rgb(10 14 30 / .92); background: #c9d3fb;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), 0 12px 28px -14px rgb(53 83 214 / .6); }
+html[data-cta="liquidserif"] .btn--primary:not([type="button"]):hover { color: rgb(10 14 30); background: #c9d3fb; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 16px 32px -14px rgb(53 83 214 / .7); }
+@media (prefers-reduced-motion: reduce) { html[data-cta="flowserif"] .btn--primary:not([type="button"]) { animation: none; } }
+
+/* 10. top bar only: the liquid + serif button lives in the top bar alone (every other button keeps today's glass).
+   While the bar sits clear over the liquid hero, the button is clear too, so the liquid never shows twice;
+   once the bar turns frosted, the liquid fades in. */
+html[data-cta="navliquid"] .nav .btn--primary:not([type="button"])::before { content: none; }
+html[data-cta="navliquid"] .nav .btn--primary:not([type="button"]) {
+  --arr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  gap: 10px; padding: 0 22px 0 26px; font: var(--display-weight, 400) 18px/1 var(--font-display); letter-spacing: -.01em;
+  color: rgb(10 14 30 / .92); background: #c9d3fb; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), 0 12px 28px -14px rgb(53 83 214 / .6);
+  transition: background .5s ease, box-shadow .5s ease, color .3s, transform .3s; }
+html[data-cta="navliquid"] .nav .btn--primary:not([type="button"])::after {
+  content: ""; width: 12px; height: 12px; border-radius: 0; background: currentColor; -webkit-mask: var(--arr) center / contain no-repeat; mask: var(--arr) center / contain no-repeat;
+  transition: transform .35s cubic-bezier(.34, 1.4, .64, 1); }
+html[data-cta="navliquid"] .nav .btn--primary:not([type="button"]):hover { color: rgb(10 14 30); background: #c9d3fb; transform: translateY(-1px); }
+html[data-cta="navliquid"] .nav .btn--primary:not([type="button"]):hover::after { background: currentColor; transform: translateX(4px); }
+html[data-cta="navliquid"] .nav .cta-liquid { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; transition: opacity .6s ease; }
+/* over the hero: clear, with a fine dark edge */
+html[data-cta="navliquid"] .nav.is-clear:not(.is-open) .btn--primary:not([type="button"]) { background: transparent; box-shadow: inset 0 0 0 1px rgb(10 14 30 / .28); }
+html[data-cta="navliquid"] .nav.is-clear:not(.is-open) .btn--primary:not([type="button"]):hover { background: rgb(255 255 255 / .35); box-shadow: inset 0 0 0 1px rgb(10 14 30 / .45); }
+html[data-cta="navliquid"] .nav.is-clear:not(.is-open) .cta-liquid { opacity: 0; }

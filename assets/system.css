@@ -708,6 +708,18 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .menu-col a { display: grid; gap: var(--s-1); padding: var(--s-2) 0; font-weight: 500; }
 .menu-col a span { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
 .menu-col a:hover { color: var(--action); }
+/* a small dropdown under one word (Resources) instead of the full-width panel: a frosted card, centred on its word */
+@media (min-width: 1024px) {
+  .nav__item--drop { position: relative; }
+  .nav__item--drop > .nav__link { gap: 6px; }
+  .nav__drop { left: 50%; right: auto; top: calc(100% - 8px); width: 330px; margin-left: -165px; padding: 8px; border: 0; border-radius: 20px;
+    background: rgb(255 255 255 / .86); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 28px 60px -28px rgb(10 26 92 / .4); }
+  .nav__drop .menu-col { gap: 0; }
+  .nav__drop .menu-col a { gap: 2px; padding: 10px 14px; border-radius: 12px; font-size: 15px; transition: background .2s; }
+  .nav__drop .menu-col a span { font-size: 13px; }
+  .nav__drop .menu-col a:hover { background: color-mix(in oklab, var(--p-accent) 8%, transparent); color: var(--ink); }
+}
 .menu-card { display: grid; gap: var(--s-3); }
 .menu-card .panel { --ratio: 56.25%; }
 

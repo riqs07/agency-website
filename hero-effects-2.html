@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Effects Two</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #111; --accent: #1a4be0; --bg: #f4f4f4; --sans: "Hedvig Letters Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+  .fx { position: relative; height: 320vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bg-pearl { background: radial-gradient(120% 90% at 30% 20%, #fff 0%, #eef0f6 45%, #dfe4f1 100%); }
+  .bg-night { background: radial-gradient(120% 100% at 50% 0%, #142050 0%, #070d26 60%, #03061a 100%); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .switch { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 10; display: flex; gap: 2px; padding: 5px; max-width: calc(100vw - 32px);
+    overflow-x: auto; scrollbar-width: none; border-radius: 999px; background: rgb(255 255 255 / .6); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 10px 30px rgb(20 30 70 / .14); }
+  .switch::-webkit-scrollbar { display: none; }
+  .switch a { flex: none; padding: 8px 13px; border-radius: 999px; font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap; transition: background .3s, color .3s; }
+  .switch a.on { background: var(--ink); color: #fff; }
+</style>
+</head>
+<body>
+<main id="fx"></main>
+<nav class="switch" aria-label="Effects"></nav>
+
+<script>
+(async () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LINES = ['Learn it in your own', 'accounts, on your', 'own work.'];
+  const CAPTION = LINES.join(' ');
+  await document.fonts.load('400 80px "Hedvig Letters Serif"').catch(() => {});
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+
+  /* the caption, white on black at a given size; blur turns it into a soft field */
+  function textCanvas(w, h, blur) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
+    x.font = '400 100px "Hedvig Letters Serif"';
+    const widest = Math.max(...LINES.map((l) => x.measureText(l).width));
+    const fs = Math.min(100 * (w * 0.8) / widest, h * 0.21);
+    x.font = `400 ${fs}px "Hedvig Letters Serif"`;
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff';
+    if (blur) x.filter = `blur(${blur * fs}px)`;
+    const lh = fs * 1.04, top = h / 2 - lh * (LINES.length - 1) / 2;
+    LINES.forEach((l, i) => x.fillText(l, w / 2, top + i * lh));
+    return c;
+  }
+
+  /* ---------- shader effects ---------- */
+  const NOISE = `
+  float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float n2(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),u.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),u.x),u.y);}
+  float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n2(p);p=r*p*2.03;a*=.5;}return v;}`;
+  const HEAD = `uniform vec2 R,M; uniform float T,P,V; uniform sampler2D X,B,C,D;
+  ${NOISE}
+  vec3 pearl(vec2 uv){float g=fbm(uv*vec2(2.2,1.6)+T*.03);return mix(vec3(.965,.968,.975),vec3(.86,.885,.95),smoothstep(.2,1.,uv.y*.5+g*.6));}
+  vec3 inkCol(float d){return mix(mix(vec3(.42,.45,.88),vec3(.1,.29,.88),smoothstep(0.,.3,d)),vec3(.025,.05,.2),smoothstep(.3,.85,d));}
+  vec2 warp(vec2 p){vec2 w=vec2(fbm(p*1.8+T*.05),fbm(p*1.8+vec2(4.1,1.7)-T*.04))-.5;
+    vec2 w2=vec2(fbm(p*4.5+w*3.+T*.07),fbm(p*4.5+w*3.+vec2(2.3,8.1)-T*.05))-.5;return w*.42+w2*.16;}
+  float ridge(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*(1.-abs(n2(p)*2.-1.));p=r*p*2.1;a*=.5;}return v;}
+  float glint(vec2 fc,float cs,float dens){vec2 cell=floor(fc/cs);float hs=h21(cell);
+    vec2 gp=(cell+.2+.6*vec2(h21(cell+3.1),h21(cell+7.7)))*cs;vec2 d=abs(fc-gp);
+    float tw=pow(.5+.5*sin(T*(1.5+hs*3.)+hs*40.),8.);
+    float s=exp(-dot(d,d)*.3)+(exp(-d.x*1.2)*exp(-d.y*.35)+exp(-d.y*1.2)*exp(-d.x*.35))*.45;
+    return s*tw*step(1.-dens,hs);}
+  `;
+  const MAIN = (body) => `${HEAD}
+  void main(){vec2 fc=gl_FragCoord.xy,uv=fc/R;float asp=R.x/R.y;vec2 p=uv*vec2(asp,1.);vec2 dm=(uv-M)*vec2(asp,1.);vec3 c;
+  ${body}
+  c+=(h21(fc+T)-.5)*.018;gl_FragColor=vec4(c,1.);}`;
+
+  const SHADERS = {
+    /* ink blooms into the words, then glints catch on the wet letters */
+    inkglint: MAIN(`
+      float amt=1.-P;vec2 w=warp(p);float sm=exp(-dot(dm,dm)*24.);
+      vec2 q=uv+w*amt*amt+w*.025+vec2(-dm.y,dm.x)*sm*.22*V;
+      float big=texture2D(C,q).r,med=texture2D(B,q).r,sh=texture2D(X,q).r;
+      float d=mix(big*1.7,mix(med*1.25,sh,smoothstep(.78,1.,P)),smoothstep(.2,.85,P));
+      d*=smoothstep(-.15,.4,P);d*=.68+.64*fbm(q*vec2(asp,1.)*13.+T*.08);d=clamp(d,0.,1.);
+      c=mix(pearl(uv),inkCol(d),smoothstep(.02,.62,d));
+      c+=vec3(.8,.88,1.)*glint(fc,13.,.3)*smoothstep(.55,.95,P)*smoothstep(.4,.8,sh)*1.3;`),
+    /* the page starts drowned in ink, which pulls back into the letters */
+    reverse: MAIN(`
+      float amt=1.-P;vec2 w=warp(p);vec2 q=uv+w*amt*.6+w*.02;
+      float sh=texture2D(X,q).r,med=texture2D(B,q).r;
+      float n=fbm(p*1.3+w*2.+vec2(0.,T*.02));float th=P*1.5-.25;
+      float cover=smoothstep(th-.06,th+.06,n)*(1.-exp(-dot(dm,dm)*40.)*.5*V);
+      float letters=clamp(mix(med*1.3,sh,smoothstep(.75,1.,P)),0.,1.)*smoothstep(.3,.7,P);
+      float d=max(cover,letters);d*=.82+.36*fbm(q*vec2(asp,1.)*12.+T*.06);d=clamp(d,0.,1.);
+      c=mix(pearl(uv),inkCol(d),smoothstep(.02,.6,d));
+      c+=vec3(.25,.3,.8)*cover*(1.-cover)*4.*.25;`),
+    /* smoke rises from below and curls into the words */
+    smoke: MAIN(`
+      float amt=1.-P;vec2 w=warp(p*.8+vec2(0.,-T*.05));
+      vec2 q=uv+w*amt*.7*vec2(1.,1.4)+vec2(0.,amt*.2)+w*.03;
+      float big=texture2D(C,q).r,med=texture2D(B,q).r,sh=texture2D(X,q).r;
+      float d=mix(big*1.5,mix(med*1.15,sh*1.15,smoothstep(.85,1.,P)),smoothstep(.15,.9,P));
+      float wisps=smoothstep(.45,.9,fbm(p*vec2(2.5,1.2)+w*2.5-vec2(0.,T*.12)))*smoothstep(.7,0.,uv.y)*amt;
+      d=d*smoothstep(-.1,.35,P)+wisps*.8;d*=.6+.8*fbm(q*vec2(asp,1.)*7.+vec2(0.,-T*.2));d=clamp(d,0.,1.);
+      vec3 sk=mix(vec3(.58,.63,.75),vec3(.08,.11,.24),smoothstep(.3,.95,d));
+      c=mix(pearl(uv),sk,smoothstep(0.,.8,d)*.96);`),
+    /* blue watercolour spreads through wet paper and dries with darker edges */
+    water: MAIN(`
+      vec3 paper=vec3(.975,.97,.955)*(.97+.05*fbm(fc*.35));
+      float amt=1.-P;vec2 q=uv+warp(p)*.02*(.5+amt);
+      float big=texture2D(C,q).r,med=texture2D(B,q).r;
+      float dd=mix(big*1.35,med,smoothstep(.1,.9,P))+(fbm(p*18.+3.)-.5)*.22*(1.-P*.5);
+      float a=smoothstep(.36,.42,dd)*smoothstep(-.1,.5,P);
+      float rim=a*(1.-smoothstep(.42,.7,dd));
+      float alpha=(.45+.45*rim)*(.8+.4*fbm(fc*.25+7.))*a*(.8+.3*P);
+      c=paper*mix(vec3(1.),vec3(.1,.28,.85),clamp(alpha,0.,1.));`),
+    /* beads of liquid chrome roll together into mirrored letters */
+    mercury: `${HEAD}
+      float F(vec2 uv){float vb=texture2D(B,uv).r,vs=texture2D(X,uv).r;
+        float v=mix(vb,vs*.8+vb*.2,smoothstep(.88,1.,P));
+        float beads=fbm(uv*vec2(R.x/R.y,1.)*7.+vec2(T*.05,-T*.03));
+        float dm=length((uv-M)*vec2(R.x/R.y,1.));
+        return v*1.25*smoothstep(0.,.65,P)+(beads-.55)*1.8*(1.-P)+.1*V*exp(-dm*dm*60.);}
+      void main(){vec2 fc=gl_FragCoord.xy,uv=fc/R;vec2 px=1.5/R;
+        float f=F(uv),fx=F(uv+vec2(px.x,0)),fy=F(uv+vec2(0,px.y));float a=smoothstep(.47,.53,f);
+        vec3 n=normalize(vec3(-(fx-f)*30.,-(fy-f)*30.,1.));vec3 r=reflect(vec3(0,0,-1),n);
+        float hz=r.y+.25*r.x+.05*sin(T*.3);
+        vec3 env=mix(vec3(.1,.13,.24),vec3(.97,.98,1.),smoothstep(-.08,.06,hz));
+        env=mix(env,vec3(.5,.58,.85),smoothstep(.3,.9,hz)*.5);
+        env+=pow(max(dot(r,normalize(vec3(-.4,.6,.7))),0.),40.)*.8;
+        float shade=smoothstep(.2,.5,F(uv+vec2(-.004,.012)));
+        vec3 c=mix(pearl(uv)*(1.-.12*shade*(1.-a)),env,a);
+        c+=(h21(fc+T)-.5)*.018;gl_FragColor=vec4(c,1.);}`,
+    /* frost grows on a night-blue window and forms the words */
+    frost: MAIN(`
+      vec3 night=mix(vec3(.02,.04,.12),vec3(.07,.12,.3),uv.y*.8+fbm(p*1.5+T*.02)*.4);
+      float med=texture2D(B,uv).r,big=texture2D(C,uv).r,sh=texture2D(X,uv).r;
+      float cr=ridge(p*9.);
+      float field=mix(big*1.4,mix(med,sh,smoothstep(.8,1.,P)),smoothstep(.2,.9,P));
+      float a=smoothstep(.3,.5,field*1.3+cr*.35-.12-(1.-P)*.4);
+      float edge=smoothstep(.62,1.05,length(uv-.5)*1.45+cr*.25)*smoothstep(0.,.6,P)*.7;
+      float frost=max(a*(.55+.45*cr),edge*cr);
+      frost*=1.-exp(-dot(dm,dm)*50.)*.7*V;
+      c=mix(night,mix(vec3(.55,.66,.95),vec3(.96,.98,1.),cr),frost);
+      c+=vec3(.85,.92,1.)*glint(fc,11.,.35)*a*1.2;`),
+    /* the words press into heavy cotton paper, then ink fills them; the light follows the pointer */
+    press: MAIN(`
+      vec3 paper=vec3(.965,.958,.94)*(.975+.04*fbm(fc*.3))+.015*(fbm(vec2(fc.x*.05,fc.y*.9))-.5);
+      float depth=smoothstep(0.,.7,P);vec2 e=1.5/R;
+      float h=texture2D(D,uv).r,hx=texture2D(D,uv+vec2(e.x,0.)).r,hy=texture2D(D,uv+vec2(0.,e.y)).r;
+      vec3 n=normalize(vec3((hx-h)*depth*6.,(hy-h)*depth*6.,1.));
+      vec3 L=normalize(vec3(-(uv-M)*vec2(asp,1.)*1.6,.55));
+      float sh=dot(n,L)-L.z;
+      c=paper+sh*.55-h*depth*.05;
+      float ink=smoothstep(.5,1.,P)*smoothstep(.35,.65,texture2D(X,uv).r);
+      c=mix(c,vec3(.03,.06,.2)*(.85+.3*(sh+.5))*(.92+.1*fbm(fc*.5)),ink*.93);`),
+    /* a mosaic of glass tiles, each scrambled and turned, settles until the words line up */
+    mosaic: MAIN(`
+      float cp=R.y/11.;vec2 g=fc/cp;vec2 i=floor(g),f=fract(g);
+      float F1=8.,F2=8.;vec2 id=vec2(0.),sp=vec2(0.);
+      for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 b=vec2(float(x),float(y));
+        vec2 o=vec2(h21(i+b),h21(i+b+17.3));o=.5+.38*sin(T*.25+6.28*o);
+        float d=length(b+o-f);if(d<F1){F2=F1;F1=d;id=i+b;sp=i+b+o;}else if(d<F2)F2=d;}
+      float hs=h21(id+5.);float e=smoothstep(0.,1.,clamp((P-hs*.4)/.6,0.,1.));
+      float ang=(hs-.5)*2.6*(1.-e);vec2 pc=sp*cp;vec2 rel=fc-pc;
+      rel=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*rel;
+      vec2 su=(pc+rel)/R+(vec2(h21(id+1.),h21(id+2.))-.5)*.5*(1.-e)+(vec2(h21(id+9.),h21(id+11.))-.5)*.004;
+      float sh=texture2D(X,su).r;float edge=F2-F1;
+      vec3 base=pearl(uv)*(.95+.09*hs);
+      c=mix(base,mix(vec3(.04,.08,.28),vec3(.1,.29,.88),hs*.6),smoothstep(.3,.7,sh));
+      c=mix(c,vec3(1.),smoothstep(.022,.0,edge)*.75);c+=smoothstep(.12,.0,edge)*.04;
+      c+=pow(max(0.,sin(dot(uv,vec2(3.,2.))*3.-T*.6+hs*6.)),12.)*.06;
+      c+=exp(-dot(dm,dm)*30.)*.05;`),
+    /* a beam of light sweeps across a dark page and leaves the words glowing */
+    light: MAIN(`
+      vec3 bg=mix(vec3(.01,.02,.07),vec3(.04,.07,.2),uv.y*.6+.2*fbm(p*2.+T*.03));
+      float sweep=P*1.4-.2;float rev=smoothstep(sweep,sweep-.12,uv.x);
+      float sh=texture2D(X,uv).r,med=texture2D(B,uv).r,big=texture2D(C,uv).r;
+      vec3 lt=vec3(.6,.75,1.)*big*.55+vec3(.35,.55,1.)*med*.6+vec3(.95,.97,1.)*sh;
+      float near=exp(-dot(dm,dm)*14.);
+      c=bg+lt*rev*(1.+near*.5);
+      float hd=uv.x-sweep;float inT=texture2D(C,vec2(sweep,uv.y)).r;
+      c+=vec3(.5,.65,1.)*exp(-hd*hd*400.)*inT*1.4*(1.-smoothstep(.9,1.,P));
+      c+=vec3(.3,.45,1.)*exp(-pow((uv.y-.5)*7.,2.))*exp(-abs(hd)*4.)*.18*(1.-smoothstep(.85,1.,P));
+      c+=vec3(.7,.8,1.)*glint(fc,17.,.06)*.5;`),
+  };
+
+  function glCtx(cv, frag) {
+    const g = cv.getContext('webgl', { antialias: false });
+    if (!g) return null;
+    const mk = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(o)); return o; };
+    const pr = g.createProgram();
+    g.attachShader(pr, mk(g.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    g.attachShader(pr, mk(g.FRAGMENT_SHADER, 'precision highp float;\n' + frag)); g.linkProgram(pr); g.useProgram(pr);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    const a = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
+    const locs = {}; const U = (n) => (n in locs ? locs[n] : (locs[n] = g.getUniformLocation(pr, n)));
+    const texs = [];
+    return {
+      set(n, ...v) { const l = U(n); if (l === null) return; v.length === 1 ? g.uniform1f(l, v[0]) : g.uniform2f(l, v[0], v[1]); },
+      tex(name, unit, canvas) {
+        g.activeTexture(g.TEXTURE0 + unit);
+        const t = texs[unit] || (texs[unit] = g.createTexture());
+        g.bindTexture(g.TEXTURE_2D, t); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
+        g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, canvas);
+        [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T].forEach((p) => g.texParameteri(g.TEXTURE_2D, p, g.CLAMP_TO_EDGE));
+        g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+        const l = U(name); if (l !== null) g.uniform1i(l, unit);
+      },
+      draw() { g.viewport(0, 0, cv.width, cv.height); g.drawArrays(g.TRIANGLES, 0, 3); },
+    };
+  }
+
+  function shaderEffect(stage, frag) {
+    const cv = stage.querySelector('canvas'); const r = glCtx(cv, frag); if (!r) return null;
+    const m = { x: .6, y: .5, tx: .6, ty: .5, v: 0 };
+    stage.addEventListener('pointermove', (e) => {
+      const b = stage.getBoundingClientRect(); const nx = (e.clientX - b.left) / b.width, ny = 1 - (e.clientY - b.top) / b.height;
+      m.v = Math.min(1, m.v + Math.hypot(nx - m.tx, ny - m.ty) * 6); m.tx = nx; m.ty = ny;
+    });
+    const size = () => {
+      const d = Math.min(1.5, devicePixelRatio || 1) * .75;
+      cv.width = Math.round(stage.clientWidth * d); cv.height = Math.round(stage.clientHeight * d);
+      [['X', 0], ['B', .06], ['C', .22], ['D', .025]].forEach(([n, b], i) => r.tex(n, i, textCanvas(cv.width, cv.height, b)));
+    };
+    size(); addEventListener('resize', size);
+    return (t, p) => {
+      m.x += (m.tx - m.x) * .07; m.y += (m.ty - m.y) * .07; m.v *= .95;
+      r.set('R', cv.width, cv.height); r.set('T', t); r.set('P', p); r.set('M', m.x, m.y); r.set('V', m.v); r.draw();
+    };
+  }
+
+  /* ---------- particle effects: points sampled from the caption ---------- */
+  function particleEffect(stage, cfg) {
+    const cv = stage.querySelector('canvas'), x = cv.getContext('2d');
+    const m = { x: -999, y: -999 };
+    stage.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); m.x = e.clientX - b.left; m.y = e.clientY - b.top; });
+    stage.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+    const s = { pts: [] };
+    const build = () => {
+      s.dpr = Math.min(2, devicePixelRatio || 1); s.W = stage.clientWidth; s.H = stage.clientHeight;
+      cv.width = s.W * s.dpr; cv.height = s.H * s.dpr;
+      const data = textCanvas(s.W, s.H, 0).getContext('2d').getImageData(0, 0, s.W, s.H).data;
+      s.inside = (px, py) => data[((py | 0) * s.W + (px | 0)) * 4] > 128;
+      const step = cfg.step(s.W, s.H), tg = [];
+      for (let yy = 0; yy < s.H; yy += step) for (let xx = 0; xx < s.W; xx += step) if (s.inside(xx, yy) && Math.random() < (cfg.keep || 1)) tg.push([xx, yy]);
+      s.pts = tg.map(([tx, ty]) => ({ tx, ty, r: Math.random(), r2: Math.random(), r3: Math.random(), ox: 0, oy: 0 }));
+      cfg.init && cfg.init(s);
+    };
+    build(); addEventListener('resize', build);
+    s.push = (q, px, py, rad = 95, k = 5) => {
+      const dx = px - m.x, dy = py - m.y, d2 = dx * dx + dy * dy;
+      if (d2 < rad * rad) { const d = Math.sqrt(d2) + .01, f = (1 - d / rad) * k; q.ox += dx / d * f; q.oy += dy / d * f; }
+      q.ox *= .88; q.oy *= .88;
+    };
+    s.m = m;
+    return (t, p) => { x.setTransform(s.dpr, 0, 0, s.dpr, 0, 0); x.clearRect(0, 0, s.W, s.H); cfg.frame(x, s, t, p); };
+  }
+
+  const PARTICLES = {
+    /* flakes of blue leaf drift down, turning and catching light, and press flat into the letters */
+    leaf: { step: (W, H) => Math.max(3, Math.round(Math.sqrt(W * H / 800000) * 4)),
+      init(s) { for (const q of s.pts) { q.sx = q.tx + (q.r - .5) * s.W * .7; q.sy = -30 - q.r2 * s.H * .9; q.del = q.r3 * .4; q.rot = q.r * 6.28; q.spin = .6 + q.r2 * 1.8; q.sz = 3.5 + q.r3 * 3; } },
+      frame(x, s, t, p) {
+        for (const q of s.pts) {
+          const e = ease(clamp((p - q.del) / .55));
+          let px = q.sx + (q.tx - q.sx) * e + Math.sin(t * q.spin + q.rot) * 50 * (1 - e), py = q.sy + (q.ty - q.sy) * e;
+          s.push(q, px, py, 80, 4); px += q.ox; py += q.oy;
+          const rot = q.rot + t * q.spin * 1.6 * (1 - e), flat = Math.abs(Math.cos(rot)) * (1 - e) + e;
+          const sh = e > .98 ? .5 + .5 * Math.sin(t * 1.3 - q.tx * .014 + q.ty * .01) : .5 + .5 * Math.cos(rot * 2);
+          const lit = Math.pow(sh, 3);
+          x.setTransform(s.dpr * Math.cos(rot * .3), s.dpr * Math.sin(rot * .3), -s.dpr * Math.sin(rot * .3), s.dpr * Math.cos(rot * .3), px * s.dpr, py * s.dpr);
+          x.fillStyle = `rgb(${18 + 150 * lit | 0},${36 + 160 * lit | 0},${110 + 145 * lit | 0})`;
+          const w = q.sz * (.15 + .85 * flat); x.fillRect(-w / 2, -q.sz * .4, w, q.sz * .8);
+        }
+      } },
+    /* fine sand pours in and builds the letters from the bottom up; the pointer brushes channels through it */
+    sand: { step: () => 2,
+      init(s) { for (const q of s.pts) { q.sx = q.tx + (q.r - .5) * 30; q.sy = -10 - q.r2 * 90; q.del = (1 - q.ty / s.H) * .5 + q.r3 * .08; q.tone = q.r * q.r; } },
+      frame(x, s, t, p) {
+        const cols = ['#11162f', '#2a3352', '#4b5578', '#1a4be0'];
+        for (const q of s.pts) {
+          const k = clamp((p - q.del) / .32), e = k * k;
+          let px = q.sx + (q.tx - q.sx) * Math.min(1, k * 1.6), py = q.sy + (q.ty - q.sy) * e;
+          if (k >= 1) { s.push(q, px, py, 60, 3); px += q.ox; py += q.oy; }
+          x.fillStyle = cols[q.tone < .45 ? 0 : q.tone < .75 ? 1 : q.tone < .93 ? 2 : 3];
+          x.globalAlpha = k > 0 && k < 1 ? .55 : .9; x.fillRect(px, py, 1.6, 1.6);
+        }
+        x.globalAlpha = 1;
+      } },
+    /* a murmuration of tiny marks sweeps across the screen and settles into the letters */
+    flock: { step: (W, H) => Math.max(2, Math.round(Math.sqrt(W * H / 800000) * 2.5)),
+      init(s) { for (const q of s.pts) { q.hx = q.r - .5; q.hy = q.r2 - .5; q.del = q.r3 * .3; } },
+      frame(x, s, t, p) {
+        const cx = s.W * (.5 + .28 * Math.sin(t * .23)), cy = s.H * (.45 + .15 * Math.sin(t * .31 + 1)), a = Math.sin(t * .17) * .6, ca = Math.cos(a), sa = Math.sin(a);
+        x.fillStyle = 'rgba(14,20,48,.82)';
+        for (const q of s.pts) {
+          const e = ease(clamp((p - q.del) / .6));
+          let ox = q.hx * s.W * .55 * (1 + .35 * Math.sin(t * .7 + q.hy * 6)), oy = q.hy * s.H * .2 * (1 + .6 * Math.sin(t * .9 + q.hx * 5)) + Math.sin(q.hx * 8 + t * 1.3) * s.H * .06;
+          const fx = cx + ox * ca - oy * sa, fy = cy + ox * sa + oy * ca;
+          let px = fx + (q.tx - fx) * e, py = fy + (q.ty - fy) * e;
+          s.push(q, px, py, 90, 5); px += q.ox; py += q.oy;
+          x.fillRect(px, py, 1.7, 1.7);
+        }
+      } },
+    /* stars across a night sky join up with fine lines into constellations that spell the caption */
+    stars: { step: (W, H) => Math.max(6, Math.round(Math.sqrt(W * H / 800000) * 7)), keep: .75,
+      init(s) {
+        const P = s.pts, lim = (s.W / 120) ** 2 * 2.8;
+        for (const q of P) { q.hx = q.r * s.W; q.hy = q.r2 * s.H; q.del = q.r3 * .35; q.nb = []; }
+        for (let i = 0; i < P.length; i++) {
+          const near = [];
+          for (let j = 0; j < P.length; j++) { if (i === j) continue; const d = (P[i].tx - P[j].tx) ** 2 + (P[i].ty - P[j].ty) ** 2; if (d < lim) near.push([d, j]); }
+          near.sort((u, v) => u[0] - v[0]); P[i].nb = near.slice(0, 2).map((n) => n[1]).filter((j) => j > i);
+        }
+        s.bg = Array.from({ length: 220 }, () => ({ x: Math.random() * s.W, y: Math.random() * s.H, r: Math.random() }));
+      },
+      frame(x, s, t, p) {
+        for (const b of s.bg) { x.fillStyle = `rgba(200,215,255,${.15 + .35 * (.5 + .5 * Math.sin(t * 2 + b.r * 30)) * b.r})`; x.fillRect(b.x, b.y, 1.2, 1.2); }
+        for (const q of s.pts) {
+          q.e = ease(clamp((p - q.del) / .6));
+          const hx = q.hx + Math.sin(t * .2 + q.r * 9) * 20, hy = q.hy + Math.cos(t * .17 + q.r2 * 9) * 20;
+          q.px = hx + (q.tx - hx) * q.e; q.py = hy + (q.ty - hy) * q.e;
+        }
+        x.lineWidth = .8;
+        for (const q of s.pts) for (const j of q.nb) {
+          const o = s.pts[j], a = clamp((Math.min(q.e, o.e) - .75) / .25) * .55;
+          if (a > 0) { x.strokeStyle = `rgba(150,180,255,${a})`; x.beginPath(); x.moveTo(q.px, q.py); x.lineTo(o.px, o.py); x.stroke(); }
+        }
+        for (const q of s.pts) {
+          const dm = Math.hypot(q.px - s.m.x, q.py - s.m.y), near = dm < 110 ? 1 - dm / 110 : 0;
+          if (near > 0) { x.strokeStyle = `rgba(150,180,255,${near * .35})`; x.beginPath(); x.moveTo(q.px, q.py); x.lineTo(s.m.x, s.m.y); x.stroke(); }
+          const tw = .6 + .4 * Math.sin(t * 2.4 + q.r * 40), big = q.r3 > .9;
+          if (big || near > 0) { x.fillStyle = `rgba(120,160,255,${.25 * tw + near * .3})`; x.beginPath(); x.arc(q.px, q.py, 4 + near * 3, 0, 6.283); x.fill(); }
+          x.fillStyle = `rgba(235,242,255,${.7 + .3 * tw})`; x.fillRect(q.px - 1, q.py - 1, big ? 2.4 : 1.8, big ? 2.4 : 1.8);
+        }
+      } },
+    /* glints fall like rain, streaking down, and collect into the words */
+    rain: { step: (W, H) => Math.max(2, Math.round(Math.sqrt(W * H / 800000) * 2.6)),
+      init(s) { for (const q of s.pts) { q.sx = q.tx + (q.r - .5) * 12; q.sy = -40 - q.r2 * s.H * 1.1; q.del = q.r3 * .5; } },
+      frame(x, s, t, p) {
+        x.lineCap = 'round';
+        for (const q of s.pts) {
+          const k = clamp((p - q.del) / .38), e = 1 - Math.pow(1 - k, 3);
+          let px = q.sx + (q.tx - q.sx) * e, py = q.sy + (q.ty - q.sy) * e;
+          if (k >= 1) { s.push(q, px, py, 70, 4); px += q.ox; py += q.oy; }
+          const len = k > 0 && k < 1 ? (1 - k) * 46 : 0, blue = q.r < .7;
+          if (len > 1) { x.strokeStyle = blue ? 'rgba(26,75,224,.35)' : 'rgba(17,22,48,.3)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(px, py - len); x.lineTo(px, py); x.stroke(); }
+          if (k > .9 && k < 1) { x.strokeStyle = `rgba(26,75,224,${(1 - k) * 4})`; x.lineWidth = .7; x.beginPath(); x.arc(px, py, (k - .9) * 70, 0, 6.283); x.stroke(); }
+          const tw = .6 + .4 * Math.sin(t * 3 + q.r2 * 50);
+          x.fillStyle = blue ? `rgba(26,75,224,${.65 + .35 * tw})` : `rgba(17,22,48,${.75 + .25 * tw})`;
+          x.fillRect(px - .9, py - .9, 1.8, 1.8);
+        }
+      } },
+    /* iron filings across the page snap into line around the words; the pointer is a second magnet */
+    filings: { step: () => 9999,
+      init(s) {
+        const step = Math.max(6, Math.round(Math.sqrt(s.W * s.H / 800000) * 6.5));
+        const blur = textCanvas(s.W, s.H, .22).getContext('2d').getImageData(0, 0, s.W, s.H).data;
+        const v = (px, py) => blur[(Math.min(s.H - 1, Math.max(0, py)) * s.W + Math.min(s.W - 1, Math.max(0, px))) * 4] / 255;
+        s.cells = [];
+        for (let y = step / 2; y < s.H; y += step) for (let xx = step / 2; xx < s.W; xx += step) {
+          const px = xx | 0, py = y | 0, gx = v(px + 3, py) - v(px - 3, py), gy = v(px, py + 3) - v(px, py - 3);
+          s.cells.push({ x: px, y: py, in: s.inside(px, py), ang: Math.atan2(gy, gx) + Math.PI / 2, mag: Math.min(1, Math.hypot(gx, gy) * 9 + v(px, py) * .6), r: Math.random(), r2: Math.random() });
+        }
+      },
+      frame(x, s, t, p) {
+        const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+        for (const c of s.cells) {
+          const e = ease(clamp((p - c.r2 * .3) / .6));
+          // far from the words the pull is weak, so filings lie loose along a gentle drift
+          const loose = Math.sin(c.x * .006 + t * .1) + Math.cos(c.y * .008) + (c.r - .5) * 1.2, w = clamp(c.mag * 3.5);
+          let target = c.in ? -.62 : Math.atan2(Math.sin(c.ang) * w + Math.sin(loose) * (1 - w), Math.cos(c.ang) * w + Math.cos(loose) * (1 - w));
+          const dx = c.x - s.m.x, dy = c.y - s.m.y, dm = Math.hypot(dx, dy);
+          if (dm < 170) { const k = (1 - dm / 170) ** 1.5; const ma = Math.atan2(dy, dx); target = Math.atan2(Math.sin(target) * (1 - k) + Math.sin(ma) * k, Math.cos(target) * (1 - k) + Math.cos(ma) * k); }
+          const rnd = c.r * Math.PI * 2 + Math.sin(t * .6 + c.r2 * 9) * .3 * (1 - e);
+          const a = Math.atan2(Math.sin(rnd) * (1 - e) + Math.sin(target) * e, Math.cos(rnd) * (1 - e) + Math.cos(target) * e);
+          const L = c.in ? 4.6 * (.4 + .6 * e) : 3.2, ca = Math.cos(a) * L, sa = Math.sin(a) * L;
+          const bin = c.in && e > .5 ? 3 : c.mag > .55 ? 2 : c.mag > .2 ? 1 : 0;
+          paths[bin].moveTo(c.x - ca, c.y - sa); paths[bin].lineTo(c.x + ca, c.y + sa);
+        }
+        x.lineCap = 'round';
+        [['rgba(40,50,90,.16)', 1], ['rgba(40,50,90,.32)', 1], ['rgba(30,45,110,.55)', 1.1], ['#1a3fc4', 1.5]].forEach(([col, w], i) => { x.strokeStyle = col; x.lineWidth = w; x.stroke(paths[i]); });
+      } },
+  };
+
+  const LIST = [
+    ['inkglint', 'Ink + glints', 'shader'], ['reverse', 'Ink reversed', 'shader'], ['smoke', 'Smoke', 'shader'], ['water', 'Watercolour', 'shader'],
+    ['mercury', 'Mercury', 'shader'], ['frost', 'Frost', 'shader'], ['press', 'Letterpress', 'shader'], ['mosaic', 'Glass mosaic', 'shader'],
+    ['light', 'Light', 'shader'], ['leaf', 'Blue leaf', 'p', 'bg-pearl'], ['sand', 'Sand', 'p', 'bg-pearl'], ['flock', 'Flock', 'p', 'bg-pearl'],
+    ['stars', 'Constellation', 'p', 'bg-night'], ['rain', 'Glint rain', 'p', 'bg-pearl'], ['filings', 'Filings', 'p', 'bg-pearl'],
+  ];
+  const main = document.getElementById('fx'), nav = document.querySelector('.switch');
+  const effects = [];
+  for (const [id, name, kind, bg] of LIST) {
+    const sec = document.createElement('section'); sec.className = 'fx'; sec.id = id;
+    sec.innerHTML = `<div class="stage ${bg || ''}"><canvas aria-hidden="true"></canvas><h2 class="sr">${CAPTION}</h2></div>`;
+    main.append(sec);
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = name; nav.append(a);
+    const stage = sec.querySelector('.stage');
+    const frame = kind === 'shader' ? shaderEffect(stage, SHADERS[id]) : particleEffect(stage, PARTICLES[id]);
+    if (!frame) continue;
+    const e = { sec, frame, p: 0, vis: false, a };
+    new IntersectionObserver(([en]) => { e.vis = en.isIntersecting; }, { rootMargin: '100px 0px' }).observe(sec);
+    effects.push(e);
+  }
+
+  const hold = parseFloat(new URLSearchParams(location.search).get('p'));
+  const progress = (s) => { const r = s.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+  const step = (now, force) => {
+    const t = now / 1000, mid = innerHeight / 2;
+    for (const e of effects) {
+      const target = !isNaN(hold) ? hold : reduce ? 1 : progress(e.sec);
+      e.p = force ? target : e.p + (target - e.p) * .08;
+      const r = e.sec.getBoundingClientRect();
+      if (e.vis || (force && r.top < innerHeight && r.bottom > 0)) e.frame(t, e.p);
+      const on = r.top <= mid && r.bottom > mid;
+      if (on !== e.a.classList.contains('on')) { e.a.classList.toggle('on', on); if (on) nav.scrollTo({ left: e.a.offsetLeft - nav.clientWidth / 2 + e.a.offsetWidth / 2, behavior: 'smooth' }); }
+    }
+  };
+  window.fxStep = (t = 5000) => step(t, true);
+  (function loop(now) { requestAnimationFrame(loop); step(now); })(0);
+})();
+</script>
+</body>
+</html>

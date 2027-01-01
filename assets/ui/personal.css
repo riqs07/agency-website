@@ -1,0 +1,50 @@
+/* Personal page: help with everyday life, and small apps built for one person, a family or a group.
+   Each half is a liquid panel (painted by covers.js) holding an example; the app switches between three people. */
+main#top > section.section { height: auto; min-height: 0; padding-block: clamp(56px, 7vw, 96px); }
+main#top > section.section > .wrap { height: auto; }
+main#top > section.tr-intro { padding-block: clamp(96px, 12vw, 160px) clamp(40px, 5vw, 64px); }
+.tr-intro h1 { max-width: 18ch; margin-top: var(--s-4); }
+.tr-intro .hero__lead { max-width: 46ch; margin: var(--s-5) 0 var(--s-6); }
+footer.closing { height: auto; min-height: 0; padding-top: var(--s-8); }
+footer.closing > .wrap { height: auto; display: block; }
+
+main#top .wrap.ps-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+main#top .wrap.ps-row--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.ps-row--flip .ps-text { order: 2; }
+.ps-text { display: grid; gap: 22px; justify-items: start; }
+.ps-text h2 { margin: 0; font: var(--display-weight, 400) clamp(36px, 4.4vw, 64px)/1.04 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.ps-text p { max-width: 40ch; margin: 0; font-size: 17px; line-height: 1.6; color: var(--p-muted); }
+
+.ps-stage { width: 100%; position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: clamp(460px, 44vw, 620px); padding: clamp(20px, 4vw, 56px); border-radius: 30px;
+  background: #e9ecf8; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05); }
+.ps-stage > canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.ps-chat { width: 100%; max-width: 500px; }
+.ps-chat .tr-chat__body { gap: 18px; }
+
+/* who the app is for */
+.ps-who { display: flex; flex-wrap: wrap; gap: 8px; }
+.ps-who button { height: 44px; padding: 0 18px; font: 400 17px/1 var(--font-display); color: var(--p-ink); background: none; border: 1px solid rgb(0 0 0 / .18); border-radius: 999px; cursor: pointer; }
+.ps-who button[aria-pressed="true"] { color: #fff; background: #12162b; border-color: #12162b; }
+.ps-who button:focus-visible, .ps-app li button:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+
+/* the example app */
+.ps-app { width: min(100%, 330px); min-height: 440px; padding: 30px 22px 24px; background: #fff; border-radius: 38px; box-shadow: 0 0 0 8px rgb(255 255 255 / .45), 0 50px 80px -40px rgb(10 26 92 / .55); }
+.ps-app[hidden] { display: none; }
+.ps-app h3 { margin: 0 0 4px; font: 400 32px/1.05 var(--font-display); letter-spacing: -.03em; }
+.ps-app > p { margin: 0 0 20px; font-size: 15px; color: var(--p-muted); }
+.ps-app ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ps-app li button { width: 100%; display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: center; padding: 13px 14px; font: inherit; text-align: left; color: var(--p-ink); background: #f4f4f1; border: 0; border-radius: 16px; cursor: pointer; }
+.ps-app li i { width: 24px; height: 24px; border: 1.5px solid rgb(0 0 0 / .28); border-radius: 50%; }
+.ps-app li b { display: block; font-size: 16px; font-weight: 500; line-height: 1.3; }
+.ps-app li small { font-size: 14px; color: var(--p-muted); }
+.ps-app li button[aria-pressed="true"] i { border-color: #12162b; background: #12162b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.4' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.ps-app li button[aria-pressed="true"] b { text-decoration: line-through; opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .ps-app.is-in { animation: ps-in .55s cubic-bezier(.19, .84, .22, 1); }
+  @keyframes ps-in { from { opacity: 0; transform: translateY(28px) scale(.97); } }
+}
+@media (max-width: 899px) {
+  main#top .wrap.ps-row, main#top .wrap.ps-row--flip { grid-template-columns: 1fr; }
+  .ps-row--flip .ps-text { order: 0; }
+  .ps-stage { min-height: 0; padding-block: 36px; }
+}

@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/system.css">
-<link rel="stylesheet" href="../assets/ui/theme.css?v=7">
+<link rel="stylesheet" href="../assets/system.css?v=2">
+<link rel="stylesheet" href="../assets/ui/theme.css?v=10">
 <link rel="stylesheet" href="../assets/motion/motion.css">
 <link rel="stylesheet" href="../assets/ui/prompt.css">
 <link rel="stylesheet" href="../assets/ui/learn.css">
@@ -37,13 +37,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does RAG stand for in AI?", "acceptedAnswer": {"@type": "Answer", "text": "RAG stands for retrieval-augmented generation. The AI first retrieves the passages from your documents that match a question, then generates an answer based on those passages."}}, {"@type": "Question", "name": "Is RAG the same as training AI on my documents?", "acceptedAnswer": {"@type": "Answer", "text": "No. RAG does not change the model. It searches your documents each time a question comes in and hands the relevant parts to the model, so you can update a file and the next answer uses the new version."}}, {"@type": "Question", "name": "Does RAG stop AI from making things up?", "acceptedAnswer": {"@type": "Answer", "text": "It reduces made-up answers a lot, because the AI answers from your documents instead of memory. It can still pull the wrong passage or misread the right one, so test it with real questions and check the sources it shows."}}, {"@type": "Question", "name": "Do I need a developer to use RAG?", "acceptedAnswer": {"@type": "Answer", "text": "Not for most uses. Uploading files to a Claude Project or custom GPT, or using a website chatbot that learns from your FAQ, gives you RAG without writing code. Custom systems built on large document collections usually need a developer."}}]}</script>
 </head>
 <body>
-<header class="nav">
+<header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <a class="nav__logo" href="../index.html">Steele Software</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="../training.html">Training</a></div>
-      <div class="nav__item"><a class="nav__link" href="../resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="../enablement.html">Enablement</a></div>
+      <div class="nav__item nav__item--drop"><a class="nav__link" href="../resources.html">Resources<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu nav__drop"><div class="menu-col"><a href="../resources.html">All guides<span>Every free guide in one place</span></a><a href="../resources.html#basics">How AI works<span>What it is and why it slips up</span></a><a href="../resources.html#prompting">Getting good answers<span>Prompts that get specific results</span></a><a href="../resources.html#tools">Choosing tools and staying safe<span>Which app, which plan, what to keep out</span></a><a href="../resources.html#tasks">Everyday tasks<span>Descriptions, a morning brief and more</span></a><a href="../real-estate.html">For real estate agents<span>Listings, follow-ups and fair housing</span></a></div></div></div>
       <div class="nav__item"><a class="nav__link" href="../about.html">About</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="../index.html#book">Book a free session</a></div>
@@ -162,7 +163,7 @@ When you give a price, policy or date, mention which document it came from.</pre
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="../index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+          <a class="nav__logo" href="../index.html">Steele Software</a>
           <p class="footer__lede">AI training for Triangle small businesses</p>
         </div>
         <div class="span-2 footer__col"><h3>Training</h3><ul><li><a href="../training.html#levels">Levels</a></li></ul></div>

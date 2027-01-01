@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/theme.css?v=7">
+<link rel="stylesheet" href="assets/system.css?v=2">
+<link rel="stylesheet" href="assets/ui/theme.css?v=10">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
@@ -29,7 +29,9 @@
 <link rel="stylesheet" href="assets/fx/fx.css">
 <link rel="stylesheet" href="assets/ui/hero.css?v=9">
 <link rel="stylesheet" href="assets/ui/training.css?v=1">
-<link rel="stylesheet" href="assets/ui/training-v2.css?v=22">
+<link rel="stylesheet" href="assets/ui/play.css?v=2">
+<link rel="stylesheet" href="assets/ui/show.css?v=2">
+<link rel="stylesheet" href="assets/ui/training-v2.css?v=23">
 <style>
 :root {
   --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
@@ -78,13 +80,14 @@
      palette card-pastels, type hanken, radius soft
      moments: photo-chapters in #process -->
 
-<header class="nav is-clear">
+<header class="nav nav--centre is-clear">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+    <a class="nav__logo" href="index.html">Steele Software</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="training.html" aria-current="page">Training</a></div>
-      <div class="nav__item"><a class="nav__link" href="resources.html">Resources</a></div>
+      <div class="nav__item"><a class="nav__link" href="enablement.html">Enablement</a></div>
+      <div class="nav__item nav__item--drop"><a class="nav__link" href="resources.html">Resources<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu nav__drop"><div class="menu-col"><a href="resources.html">All guides<span>Every free guide in one place</span></a><a href="resources.html#basics">How AI works<span>What it is and why it slips up</span></a><a href="resources.html#prompting">Getting good answers<span>Prompts that get specific results</span></a><a href="resources.html#tools">Choosing tools and staying safe<span>Which app, which plan, what to keep out</span></a><a href="resources.html#tasks">Everyday tasks<span>Descriptions, a morning brief and more</span></a><a href="real-estate.html">For real estate agents<span>Listings, follow-ups and fair housing</span></a></div></div></div>
       <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
     </nav>
     <div class="nav__actions">
@@ -100,9 +103,66 @@
   <section class="section tr-intro" data-surface data-detail="ripple" aria-labelledby="tr-h">
     <canvas aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1 id="tr-h">One-to-one AI training at your level</h1>
-      <p class="hero__lead">First we find your starting point. Then you train at your level, whether you are new to AI or ready to build with it.</p>
+      <h1 id="tr-h">Get your business working with AI</h1>
+      <p class="hero__lead">Training for business owners and their teams, on the work you already do: quotes, customer replies, weekly admin. You start at your level and keep the skills.</p>
       <div class="btn-row"><a class="btn btn--primary" href="index.html#book">Book a free session</a><a class="btn btn--secondary" href="#levels">See the levels</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="week" aria-labelledby="week-h">
+    <div class="wrap wk">
+      <div class="wk__ask">
+        <h2 class="pl-h" id="week-h">Where does your week go?</h2>
+        <p>Set the hours to match yours. Be honest.</p>
+        <ul class="wk__jobs">
+          <li data-hours="3"><span>Answering emails and texts</span><button type="button" aria-label="Less time: Answering emails and texts">−</button><output>3 h</output><button type="button" aria-label="More time: Answering emails and texts">+</button></li>
+          <li data-hours="1.5"><span>Writing quotes and proposals</span><button type="button" aria-label="Less time: Writing quotes and proposals">−</button><output>1.5 h</output><button type="button" aria-label="More time: Writing quotes and proposals">+</button></li>
+          <li data-hours="1"><span>Chasing invoices</span><button type="button" aria-label="Less time: Chasing invoices">−</button><output>1 h</output><button type="button" aria-label="More time: Chasing invoices">+</button></li>
+          <li data-hours="1"><span>Posting on social</span><button type="button" aria-label="Less time: Posting on social">−</button><output>1 h</output><button type="button" aria-label="More time: Posting on social">+</button></li>
+          <li data-hours="1"><span>Scheduling and reminders</span><button type="button" aria-label="Less time: Scheduling and reminders">−</button><output>1 h</output><button type="button" aria-label="More time: Scheduling and reminders">+</button></li>
+        </ul>
+      </div>
+      <div class="pl-panel wk__sum" data-tint="l3" data-seed="16"><canvas aria-hidden="true"></canvas>
+        <p class="wk__n">7.5</p>
+        <p class="wk__say" aria-live="polite">hours a week on the small stuff. That’s about 47 working days a year.</p>
+        <a class="btn btn--primary" href="index.html#book">Let’s win some back</a>
+        <small>Counting 50 working weeks and 8-hour days.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE clips: made-up examples. Replace with real client stories as they come in, then change the line under the heading. -->
+  <section class="section" id="clips" aria-labelledby="clips-h">
+    <div class="wrap">
+      <div class="sh-head"><h2 class="pl-h" id="clips-h">Three jobs, before lunch</h2><p>Sample sessions, about 20 seconds each. The businesses are made up. The work will look familiar.</p></div>
+      <div class="films">
+        <div class="film__box" data-tint="start" data-seed="31"><canvas aria-hidden="true"></canvas>
+          <div class="film" data-film data-tone="start">
+            <div class="fs is-on"><p class="fs__cap">You already have the notes. That’s the hard part done.</p><div class="fs__art"><div class="nt"><p class="a" style="--n:0">Deck, 12 x 16</p><p class="a" style="--n:1">Old one OUT</p><p class="a" style="--n:2">Cedar? ask</p><p class="a" style="--n:3">Wants it by June</p></div></div></div>
+            <div class="fs"><p class="fs__cap">You learn to ask for it properly.</p><div class="fs__art"><div class="cl tr-chat"><div class="tr-chat__body"><p class="a cl__bubble" style="--n:0">Turn these notes into a quote in my usual format. Leave a blank where I haven’t given you a price.</p><p class="a cl__serif" style="--n:2">Here’s the draft. I left cedar blank, since your notes say you still need to ask.</p></div></div></div></div>
+            <div class="fs"><p class="fs__cap">Out comes a quote that looks like yours.</p><div class="fs__art"><div class="pg"><h4>Quote for Dana</h4><ul><li class="a" style="--n:1"><b>Remove old deck</b><span>$600</span></li><li class="a" style="--n:2"><b>Build 12 x 16 deck</b><span>$4,200</span></li><li class="a" style="--n:3"><b>Cedar upgrade</b><span>To confirm</span></li><li class="a" style="--n:4"><b>Finish by</b><span>June 1</span></li></ul></div></div></div>
+            <div class="fs"><p class="fs__cap">You check it. You send it. Always in that order.</p><div class="fs__art"><div class="sc"><p class="sc__t">Before it goes</p><p class="sc__s">The habit we practice</p><ul class="sc__rows"><li class="a ok" style="--n:1"><span>Prices are mine<small></small></span><em>Yes</em></li><li class="a ok" style="--n:2"><span>Dates work<small></small></span><em>Yes</em></li><li class="a ok" style="--n:3"><span>Sounds like me<small></small></span><em>Yes</em></li></ul></div></div></div>
+          </div>
+          <div class="film" data-film data-tone="l1" hidden>
+            <div class="fs is-on"><p class="fs__cap">Monday, 8 am. Forty-three unread.</p><div class="fs__art"><div class="sc"><p class="sc__t">Inbox</p><p class="sc__s">43 unread</p><ul class="sc__rows"><li class="a " style="--n:1"><span>Re: Re: Re: Friday<small>Dana</small></span><em>7:58</em></li><li class="a " style="--n:2"><span>Quick question<small>Marcus</small></span><em>7:41</em></li><li class="a due" style="--n:3"><span>URGENT?<small>The supplier</small></span><em>6:12</em></li></ul></div></div></div>
+            <div class="fs"><p class="fs__cap">Ask for the version you’d want from an assistant.</p><div class="fs__art"><div class="cl tr-chat"><div class="tr-chat__body"><p class="a cl__bubble" style="--n:0">Which of these need me today? Say why in one line each, and draft the replies.</p><p class="a cl__serif" style="--n:2">Three do. Dana needs a yes on Friday, the supplier is out of tile, and Marcus wants to pay you.</p></div></div></div></div>
+            <div class="fs"><p class="fs__cap">Three that matter, with replies drafted.</p><div class="fs__art"><div class="pg"><h4>Needs you today</h4><ul><li class="a" style="--n:1"><b>Dana</b><span>Confirm Friday</span></li><li class="a" style="--n:2"><b>Supplier</b><span>Pick another tile</span></li><li class="a" style="--n:3"><b>Marcus</b><span>Send the invoice</span></li></ul></div></div></div>
+            <div class="fs"><p class="fs__cap">Coffee’s still hot.</p><div class="fs__art"><div class="ph a" style="--n:1"><i aria-hidden="true">3</i><p><b>Three replies ready</b>Read them, fix a word, send.</p></div></div></div>
+          </div>
+          <div class="film" data-film data-tone="l3" hidden>
+            <div class="fs is-on"><p class="fs__cap">One decent photo from Friday’s job.</p><div class="fs__art"><div class="nt"><p class="a" style="--n:0">Blue kitchen, done!</p><p class="a" style="--n:1">Customer cried (happy)</p><p class="a" style="--n:2">Took 9 days</p><p class="a" style="--n:3">Post this??</p></div></div></div>
+            <div class="fs"><p class="fs__cap">Tell it who’s reading, and what you’d never say.</p><div class="fs__art"><div class="cl tr-chat"><div class="tr-chat__body"><p class="a cl__bubble" style="--n:0">Write three posts about this kitchen. Neighbors, not designers. Never say “stunning”.</p><p class="a cl__serif" style="--n:2">Got it. One about the nine days, one about the blue, and one that asks people a question.</p></div></div></div></div>
+            <div class="fs"><p class="fs__cap">Three posts. Not one “stunning”.</p><div class="fs__art"><div class="pg"><h4>This week</h4><ul><li class="a" style="--n:1"><b>Tuesday</b><span>“Nine days. One very blue kitchen.”</span></li><li class="a" style="--n:2"><b>Thursday</b><span>“She picked the blue. We were nervous.”</span></li><li class="a" style="--n:3"><b>Saturday</b><span>“What color would you dare?”</span></li></ul></div></div></div>
+            <div class="fs"><p class="fs__cap">Social media, finished for the week.</p><div class="fs__art"><div class="ph a" style="--n:1"><i aria-hidden="true">✓</i><p><b>Three posts scheduled</b>Tuesday, Thursday, Saturday.</p></div></div></div>
+          </div>
+          <div class="film__bar"><button class="film__play" type="button" aria-label="Play"><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg><svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button><div class="film__segs"></div></div>
+        </div>
+        <div class="film__list" role="group" aria-label="Choose a clip">
+          <button type="button" data-film-pick aria-pressed="true"><b>Quotes from the truck</b><span>Turn rough job notes into a clear quote in your own format, then check it before it goes.</span></button>
+          <button type="button" data-film-pick aria-pressed="false"><b>Monday’s inbox</b><span>Get the short version, answer what matters, and let the rest wait its turn.</span></button>
+          <button type="button" data-film-pick aria-pressed="false"><b>One photo, a week of posts</b><span>Start with a photo from Friday’s job and leave with posts that don’t sound like a robot.</span></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -142,6 +202,21 @@
           <ul><li>Jobs that run every day on their own</li><li>A simple tool of your own</li></ul>
           <div class="tp-tools"><span>Daily tasks</span><span>Hands-off jobs</span><span>Simple tools</span><p>Running on its own, or built by you</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE before-and-afters: made-up businesses. Replace with real client work as it comes in, then change the line under the heading. -->
+  <section class="section ba" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sh-head"><h2 class="pl-h" id="work-h">From sticky note to sorted</h2><p>Made-up businesses, everyday problems. Pick the one closest to yours.</p></div>
+      <div class="ps-who" role="group" aria-label="Kind of business"><button type="button" data-ba-pick="salon" data-tone="l1" aria-pressed="true">Hair salon</button><button type="button" data-ba-pick="cafe" data-tone="l3" aria-pressed="false">Café</button><button type="button" data-ba-pick="agent" data-tone="start" aria-pressed="false">Real estate</button><button type="button" data-ba-pick="shop" data-tone="l2" aria-pressed="false">Online shop</button><button type="button" data-ba-pick="rentals" data-tone="clients" aria-pressed="false">Rentals</button></div>
+      <div class="pl-panel ba__box" data-tint="l1" data-seed="37"><canvas aria-hidden="true"></canvas>
+        <div class="ba__one" data-ba="salon"><div class="nt"><p class="a" style="--n:0">Tina no show AGAIN</p><p class="a" style="--n:1">Text everyone Thurs?</p><p class="a" style="--n:2">New policy, be nice</p><p class="a" style="--n:3">24 hrs notice</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><div class="pg"><h4>Reminder text</h4><p>Hi Tina, you’re booked with us Thursday at 2. Reply YES to keep it.</p><p>Need to move it? Just tell us 24 hours ahead so we can offer the chair to someone else. See you soon!</p></div><p class="ba__learn">You learn to turn a rant into a message you’d be happy to receive.</p></div>
+        <div class="ba__one" data-ba="cafe" hidden><div class="nt"><p class="a" style="--n:0">Oat milk ran out Sat</p><p class="a" style="--n:1">Too many muffins Mon</p><p class="a" style="--n:2">Rain = soup</p><p class="a" style="--n:3">Order by Weds!!</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><div class="pg"><h4>Wednesday order</h4><ul><li class="a" style="--n:1"><b>Oat milk</b><span>Up from 8 to 12</span></li><li class="a" style="--n:2"><b>Muffins, Monday</b><span>Down from 40 to 28</span></li><li class="a" style="--n:3"><b>Soup stock</b><span>Double if rain</span></li><li class="a" style="--n:4"><b>Send by</b><span>Wednesday, noon</span></li></ul></div><p class="ba__learn">You learn to use last week’s notes to plan next week’s order.</p></div>
+        <div class="ba__one" data-ba="agent" hidden><div class="nt"><p class="a" style="--n:0">3 bed, big yard</p><p class="a" style="--n:1">Kitchen redone 2023</p><p class="a" style="--n:2">Quiet street</p><p class="a" style="--n:3">Loud train tho</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><div class="pg"><h4>Three bedrooms and a big backyard</h4><p>The kitchen was redone in 2023, and the back door opens onto a yard with room for a garden.</p><p>Before it’s posted: decide how to mention the train.</p></div><p class="ba__learn">You learn to get honest copy, and to catch what it leaves out.</p></div>
+        <div class="ba__one" data-ba="shop" hidden><div class="nt"><p class="a" style="--n:0">2 stars: “late”</p><p class="a" style="--n:1">5 stars: “love it”</p><p class="a" style="--n:2">1 star: wrong size</p><p class="a" style="--n:3">Reply to ALL</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><div class="pg"><h4>Reply to the wrong size</h4><p>Hi Jo, that’s our mistake. The right size is going out tomorrow, and you can keep or donate the other one.</p><p>Sorry for the hassle, and thanks for telling us.</p></div><p class="ba__learn">You learn to answer a bad review calmly, on the day you least feel like it.</p></div>
+        <div class="ba__one" data-ba="rentals" hidden><div class="nt"><p class="a" style="--n:0">4B sink again</p><p class="a" style="--n:1">2A noise</p><p class="a" style="--n:2">Who has the ladder</p><p class="a" style="--n:3">Lease ends?? 3C</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg><div class="pg"><h4>Today, in order</h4><ul><li class="a" style="--n:1"><b>4B, leaking sink</b><span>Call plumber now</span></li><li class="a" style="--n:2"><b>3C, lease ending</b><span>Email this week</span></li><li class="a" style="--n:3"><b>2A, noise</b><span>Send house rules</span></li><li class="a" style="--n:4"><b>Ladder</b><span>Ask at 1A</span></li></ul></div><p class="ba__learn">You learn to turn a pile of messages into a list with an order to it.</p></div>
       </div>
     </div>
   </section>
@@ -232,6 +307,15 @@
       </div>
     </div>
   </section>
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="pl-panel tm" data-tint="l2" data-seed="25"><canvas aria-hidden="true"></canvas>
+        <h2 class="pl-h" id="team-h">One person using AI is handy. The whole office is better.</h2>
+        <p>Book a hands-on workshop for your team, set up in the tools you already share. Everyone leaves with the same prompts and saved instructions, so nobody starts from a blank page.</p>
+        <a class="btn btn--primary" href="index.html#book">Ask about a workshop</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <section class="hx-end" data-surface data-detail="ripple" aria-labelledby="end-h">
@@ -248,7 +332,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>Steele Software</a>
+          <a class="nav__logo" href="index.html">Steele Software</a>
           <p class="footer__lede">AI training for Triangle small businesses</p>
         </div>
         <div class="span-2 footer__col"><h3>Training</h3><ul><li><a href="#levels">Levels</a></li></ul></div>
@@ -278,6 +362,8 @@
 <script type="module" src="assets/fx/fx.js?v=3"></script>
 <script src="assets/ui/covers.js?v=2" defer></script>
 <script src="assets/ui/hero.js?v=5"></script>
+<script src="assets/ui/play.js?v=1"></script>
+<script src="assets/ui/show.js?v=2"></script>
 <script src="assets/ui/levels.js?v=1"></script>
 </body>
 </html>
